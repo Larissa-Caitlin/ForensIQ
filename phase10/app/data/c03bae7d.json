@@ -1,0 +1,4570 @@
+{
+ "pass_id": "c03bae7d-d538-408c-9c99-39323ef437d3",
+ "short_id": "c03bae7d",
+ "dataset": "held_out",
+ "training_set": false,
+ "held_out": true,
+ "api_action_nodes": [
+  {
+   "id": "7a18c2f7-fc0f-4223-b9b1-ccf5ac33c034",
+   "node_type": "api_action",
+   "event_name": "ConsoleLogin",
+   "event_time_utc": "2026-08-10T12:55:19Z",
+   "technique_id": "T1078.004",
+   "technique_name": "Valid Accounts: Cloud Accounts",
+   "tactic": "Initial Access",
+   "technique_confidence": 1.0,
+   "resolution_path": "deterministic",
+   "node_classification_confidence": 0.9959571957588196,
+   "ordering_position": 0,
+   "ordering_source": "timestamp",
+   "timeline_position": 0,
+   "timeline_ordering_source": "timestamp",
+   "placement": "pipeline",
+   "rl_action_name": null
+  },
+  {
+   "id": "534bd4b3-c99a-43fc-b941-db33cc481408",
+   "node_type": "api_action",
+   "event_name": "UpdateInstanceInformation",
+   "event_time_utc": "2026-08-10T13:03:07Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.75,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.793474555015564,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 1,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "71336318-5cbd-489d-88f2-aaa0a47fdff8",
+   "node_type": "api_action",
+   "event_name": "RegisterManagedInstance",
+   "event_time_utc": "2026-08-10T13:03:07Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.575140118598938,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 2,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "38de2112-6123-471e-b3e0-24c86b14dfdc",
+   "node_type": "api_action",
+   "event_name": "UpdateInstanceInformation",
+   "event_time_utc": "2026-08-10T13:03:11Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.78,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.7002415657043457,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 3,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "1a616bc4-9eb0-4837-aef1-3e9376177733",
+   "node_type": "api_action",
+   "event_name": "ListInstanceAssociations",
+   "event_time_utc": "2026-08-10T13:03:12Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.8,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.9377104043960571,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 4,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "69ec88ec-7173-4aaf-a16c-674e60df5073",
+   "node_type": "api_action",
+   "event_name": "DescribeAccountAttributes",
+   "event_time_utc": "2026-08-10T13:03:15Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5180831551551819,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 5,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "14e8375f-ff6c-47a8-864c-8f577ef96188",
+   "node_type": "api_action",
+   "event_name": "DescribeInstanceInformation",
+   "event_time_utc": "2026-08-10T13:03:24Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5180831551551819,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 6,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "32a105a2-abe2-416c-b84c-666f8326bc13",
+   "node_type": "api_action",
+   "event_name": "GetCommandInvocation",
+   "event_time_utc": "2026-08-10T13:03:24Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.88,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.8050217628479004,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 7,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "e2769b1e-cb06-4401-ba16-604d8923bf27",
+   "node_type": "api_action",
+   "event_name": "SendCommand",
+   "event_time_utc": "2026-08-10T13:03:24Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.78,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.873573899269104,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 8,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "3a7a6a77-62dc-4e34-93d2-3cd20bf2c4ab",
+   "node_type": "api_action",
+   "event_name": "GetCommandInvocation",
+   "event_time_utc": "2026-08-10T13:03:29Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.88,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5180831551551819,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 9,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "d101e900-fa9d-4f7c-9eef-882898773019",
+   "node_type": "api_action",
+   "event_name": "GetCallerIdentity",
+   "event_time_utc": "2026-08-10T13:03:33Z",
+   "technique_id": "T1580",
+   "technique_name": "Cloud Infrastructure Discovery",
+   "tactic": "Discovery",
+   "technique_confidence": 0.92,
+   "resolution_path": "rag_fallback",
+   "node_classification_confidence": 0.990575909614563,
+   "ordering_position": 1,
+   "ordering_source": "timestamp",
+   "timeline_position": 10,
+   "timeline_ordering_source": "timestamp",
+   "placement": "pipeline",
+   "rl_action_name": null
+  },
+  {
+   "id": "c57749dd-a387-4d98-b9b0-5640b022bcc9",
+   "node_type": "api_action",
+   "event_name": "ListBuckets",
+   "event_time_utc": "2026-08-10T13:03:34Z",
+   "technique_id": "T1580",
+   "technique_name": "Cloud Infrastructure Discovery",
+   "tactic": "Discovery",
+   "technique_confidence": 1.0,
+   "resolution_path": "deterministic",
+   "node_classification_confidence": 0.8662872910499573,
+   "ordering_position": 2,
+   "ordering_source": "timestamp",
+   "timeline_position": 11,
+   "timeline_ordering_source": "timestamp",
+   "placement": "pipeline",
+   "rl_action_name": null
+  },
+  {
+   "id": "c527de25-5c7e-48b1-a29b-aa62453a329f",
+   "node_type": "api_action",
+   "event_name": "GetAccountSummary",
+   "event_time_utc": "2026-08-10T13:03:35Z",
+   "technique_id": "T1580",
+   "technique_name": "Cloud Infrastructure Discovery",
+   "tactic": "Discovery",
+   "technique_confidence": 1.0,
+   "resolution_path": "deterministic",
+   "node_classification_confidence": 0.9868701100349426,
+   "ordering_position": 3,
+   "ordering_source": "timestamp",
+   "timeline_position": 12,
+   "timeline_ordering_source": "timestamp",
+   "placement": "pipeline",
+   "rl_action_name": null
+  },
+  {
+   "id": "4dd542c0-e901-4e1c-a7cc-ddb653efd47c",
+   "node_type": "api_action",
+   "event_name": "ListRoles",
+   "event_time_utc": "2026-08-10T13:03:36Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5672270059585571,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 13,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "e48cf4f5-8d14-4ffc-b92d-32e69887eda8",
+   "node_type": "api_action",
+   "event_name": "GetCommandInvocation",
+   "event_time_utc": "2026-08-10T13:03:37Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.88,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5180831551551819,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 14,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "e515f980-116f-4a84-8ae7-de80bab94460",
+   "node_type": "api_action",
+   "event_name": "ListUsers",
+   "event_time_utc": "2026-08-10T13:03:38Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.6648833751678467,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 15,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "74f9aea8-6e93-4d46-a1bc-b8f3e695bd1a",
+   "node_type": "api_action",
+   "event_name": "ListInstanceAssociations",
+   "event_time_utc": "2026-08-10T13:03:42Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.8,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.9325352907180786,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 16,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "f0504f4f-d561-4a24-934d-e6ff5d729f6c",
+   "node_type": "api_action",
+   "event_name": "GetCommandInvocation",
+   "event_time_utc": "2026-08-10T13:03:50Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.88,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5180831551551819,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 17,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "3140ae5d-f79a-4122-875f-c8943a7754e8",
+   "node_type": "api_action",
+   "event_name": "UpdateInstanceInformation",
+   "event_time_utc": "2026-08-10T13:10:13Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.6570592522621155,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 18,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "2d5fe744-c136-487f-a7d3-fc21af95a136",
+   "node_type": "api_action",
+   "event_name": "RegisterManagedInstance",
+   "event_time_utc": "2026-08-10T13:10:13Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.575140118598938,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 19,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "ba1a3f89-7f20-4ed8-bed0-01325a8e3587",
+   "node_type": "api_action",
+   "event_name": "UpdateInstanceInformation",
+   "event_time_utc": "2026-08-10T13:10:17Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.589775800704956,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 20,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "ab8891f3-c321-4d4b-bfca-86c35c9f533a",
+   "node_type": "api_action",
+   "event_name": "DescribeAccountAttributes",
+   "event_time_utc": "2026-08-10T13:10:20Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5180831551551819,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 21,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "e513cbc6-1096-4713-a3f5-b222bc59755c",
+   "node_type": "api_action",
+   "event_name": "DescribeInstanceInformation",
+   "event_time_utc": "2026-08-10T13:10:29Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5180831551551819,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 22,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "ea323a7a-66b6-4733-a31d-93dfd65358e7",
+   "node_type": "api_action",
+   "event_name": "SendCommand",
+   "event_time_utc": "2026-08-10T13:10:29Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.82,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.873573899269104,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 23,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "f403f787-6634-44ff-a456-c855f9e1c136",
+   "node_type": "api_action",
+   "event_name": "GetCommandInvocation",
+   "event_time_utc": "2026-08-10T13:10:29Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.78,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.8050217628479004,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 24,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "8e3ac559-6cfb-409a-a430-9cf89e7eb1ec",
+   "node_type": "api_action",
+   "event_name": "GetCallerIdentity",
+   "event_time_utc": "2026-08-10T13:10:35Z",
+   "technique_id": "T1552.005",
+   "technique_name": "Unsecured Credentials: Cloud Instance Metadata API",
+   "tactic": "Credential Access",
+   "technique_confidence": 0.95,
+   "resolution_path": "rag_fallback",
+   "node_classification_confidence": 0.8323057889938354,
+   "ordering_position": 4,
+   "ordering_source": "delivery_order_tiebreak",
+   "timeline_position": 25,
+   "timeline_ordering_source": "delivery_order_tiebreak",
+   "placement": "pipeline",
+   "rl_action_name": null
+  },
+  {
+   "id": "5a20e770-c818-4295-9889-58c853c75863",
+   "node_type": "api_action",
+   "event_name": "DescribeInstances",
+   "event_time_utc": "2026-08-10T13:10:35Z",
+   "technique_id": "T1552.005",
+   "technique_name": "Unsecured Credentials: Cloud Instance Metadata API",
+   "tactic": "Credential Access",
+   "technique_confidence": 0.9,
+   "resolution_path": "rag_fallback",
+   "node_classification_confidence": 0.8554509282112122,
+   "ordering_position": 5,
+   "ordering_source": "delivery_order_tiebreak",
+   "timeline_position": 26,
+   "timeline_ordering_source": "delivery_order_tiebreak",
+   "placement": "pipeline",
+   "rl_action_name": null
+  },
+  {
+   "id": "32a8908a-3d39-4774-b9f6-d56228116acb",
+   "node_type": "api_action",
+   "event_name": "ListInstanceAssociations",
+   "event_time_utc": "2026-08-10T13:10:35Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.68,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.8125386238098145,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 27,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "36d45f24-1031-4521-8ebd-9e1f9fda542d",
+   "node_type": "api_action",
+   "event_name": "GetCommandInvocation",
+   "event_time_utc": "2026-08-10T13:10:35Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.55,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5180831551551819,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 28,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "596e642c-59fc-4364-aedf-baec34cf4ea2",
+   "node_type": "api_action",
+   "event_name": "DescribeAccountAttributes",
+   "event_time_utc": "2026-08-10T13:17:08Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5180831551551819,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 29,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "504393ff-d6e8-44cf-8513-57e5b073e219",
+   "node_type": "api_action",
+   "event_name": "DescribeAccountAttributes",
+   "event_time_utc": "2026-08-10T13:22:23Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5180831551551819,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 30,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "0c1fed7d-d3b1-4e92-a719-e3c4ed7e2640",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:29Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 31,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "27130a61-05dd-4eec-b24b-04a6e3098843",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:29Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 31,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "32c01d3e-16fd-4f00-a64b-f33043cd4924",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:29Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 31,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "3b4b5171-48cd-4652-b0fb-c316fb36384a",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:29Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 31,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "630e32ec-fbf3-4ca1-b4da-6f1548131998",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:29Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 31,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "65086fea-8c4e-4b20-bca3-3b112fd91051",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:29Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 31,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "68b3066c-9389-46e2-aaab-bd9b06a69b48",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:29Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 31,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "798318d8-00d2-4d71-925e-85def3e06def",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:29Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 31,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "907a4451-a253-43f8-acdf-a2cf88683bdc",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:29Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 31,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "94f7d872-4cf4-465e-9213-d418d0783337",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:29Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 31,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "ce11c24c-9d8d-4e2a-aff1-5f68e945f511",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:29Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 31,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "f1fcaaa3-e731-4a15-b296-48fc9e3757f0",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:29Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 31,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "7a3846f5-0337-43e1-9508-eeb3a983e228",
+   "node_type": "api_action",
+   "event_name": "ListObjects",
+   "event_time_utc": "2026-08-10T13:22:29Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 32,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "1660dfbd-48eb-4344-904f-bfcba31bf544",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:30Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 33,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "203530c1-2f1c-45fe-adcd-65dd70925fef",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:30Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 33,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "47089d6d-66f0-46d7-9ef9-b5a4825bf21e",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:30Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 33,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "54ed8b7c-1059-45b7-9ac4-7bfa9ba33e01",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:30Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 33,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "56984c93-3a2d-4c9b-bb42-d73d7eab0b8c",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:30Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 33,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "7970d950-21df-4065-ab92-0271bbcd309d",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:30Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 33,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "9f46d5a3-6c5c-4e46-8904-1534c59fa2c4",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:30Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 33,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "bb2efa6e-d686-4600-b4dd-76babdc7aa00",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:30Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 33,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "c1c75042-9a04-42db-8b9d-40728e04ea9f",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:30Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 33,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "c2d6ac45-72ff-4c3a-9e81-65030c9e4308",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:30Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 33,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "c52d67dc-92e9-4da0-89f3-678e9a49843a",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:30Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 33,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "c6e82a90-a571-4686-972a-2998bb8d0862",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:30Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 33,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "cf455221-26cc-4e5b-916e-9becce9b94b3",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:30Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 33,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "f268b2e6-56ba-4e98-a4f8-fa492f311e7e",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:30Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 33,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "fa2ef30a-532e-468f-bfb5-995b85747dc6",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:30Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 33,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "5249a43b-0361-4c2e-9d77-ccf10be8fbe5",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:31Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 34,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "5e4fb298-6b97-4df8-9697-fd1e33f5e066",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:31Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 34,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "61f4efd6-2caa-4e56-98d5-b92ad5a577c9",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:31Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 34,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "673c65f9-3027-4970-bd68-62eceede2c2a",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:31Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 34,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "704cb1b5-6b06-45fe-adac-1a35499f0fdf",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:31Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 34,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "715dad7e-7c54-493d-9d0f-d04c72537e50",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:31Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 34,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "735b1824-63d7-4cb2-bcc4-42ea1fb6a133",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:31Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 34,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "9e7e8e74-6ead-4235-91f1-fa34f31c029d",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:31Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 34,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "9f9b79a3-2efe-46e7-a26e-396142725867",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:31Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 34,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "a861882a-528e-4c58-8fc6-a2566755e44e",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:31Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 34,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "bafaeab3-f6b6-4c46-aa54-2fa18374091c",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:31Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 34,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "c454506b-cf17-475c-b29c-29d0f878270d",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:31Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 34,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "da8c6687-a104-4b51-8c7c-d085c692d875",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:31Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 34,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "e28e867e-7a43-4be6-ae08-23eb0613b9f6",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:31Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 34,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "e38cd9b8-6bd7-4de6-be09-be2dab02f1a7",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:31Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 34,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "f52814b4-88f2-44d7-8200-433283c8a8cc",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:31Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 34,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "f8691369-a8b7-43ba-8038-b29acddf0caf",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:31Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 34,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "098a013e-00be-4aa8-ac28-b912aba84c9b",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:32Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 35,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "0b5d04c8-5fed-4600-935b-3f0df895e64d",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:32Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 35,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "141c8ca9-8691-453f-a690-86a7544d8618",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:32Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 35,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "1d3a9994-941c-4b6a-9577-8fb99e7c6de2",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:32Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 35,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "528f0c21-ba59-4591-94ed-1cc5a7cad133",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:32Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 35,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "64d45dde-0d50-44c0-af2d-81985eb1b7da",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:32Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 35,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "a4cb30a4-af11-4504-b79f-0eb1683bcf5f",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:32Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 35,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "b299af29-b9ef-470a-953c-f10c9b04d1e8",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:32Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 35,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "b4bbd892-7a9b-4afb-8ba1-ba4a3201f08f",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:32Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 35,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "c74ea161-5ed3-474e-9582-3cfbefaab2e7",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:32Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 35,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "e2a9f106-a7cf-4f90-a5a8-55bfb2f7aac3",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:32Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 35,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "5eedc89e-c95f-446f-af15-efb9eb3e7543",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:32Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 36,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "84de09c2-c9d7-4c5e-ba8b-07308911e61a",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:32Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 36,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "9452442d-e58a-499a-9dcb-2eacee9596b8",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:32Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 36,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "9b580984-0b72-473c-a966-d3710ef81be7",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:32Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 36,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "b8b87620-365c-4dc1-bad3-e5201517f70e",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:32Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 36,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "ecfe79fc-1be0-476b-84c5-a9a906fe5039",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:32Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 36,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "fc8e9b9f-4b23-4752-b6f9-72109558e79b",
+   "node_type": "api_action",
+   "event_name": "GetObject",
+   "event_time_utc": "2026-08-10T13:22:32Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 36,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "7c45046a-156e-454b-b7bc-35b6ba3fb768",
+   "node_type": "api_action",
+   "event_name": "ListObjectVersions",
+   "event_time_utc": "2026-08-10T13:22:32Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5779147744178772,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 37,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "0fd00ffe-f469-47d5-aa16-51d99b07dba2",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:33Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 38,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "1a810cbd-752a-4df8-b5f8-ac7692c8482b",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:33Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 38,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "392f45f0-add5-484c-aca5-f6a932565e5a",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:33Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 38,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "4256e3f9-34ef-4fc3-82e5-0edc5441e514",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:33Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 38,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "4a0df154-62e0-412b-af24-0f64abbf97c5",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:33Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 38,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "526a0eda-b5a3-498c-8955-f1bbd1807b02",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:33Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 38,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "5d80ed67-f532-4f85-82b6-133fe36c5f80",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:33Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 38,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "651c9221-ccb7-410d-ad58-b097295177c1",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:33Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 38,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "72ee316b-9ae6-4a47-a11a-e22e30fd5c04",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:33Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 38,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "7c05c8ae-0ff9-47af-8c1e-b2234fc37ca3",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:33Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 38,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "8da22a63-b7d5-42fd-b468-037c236129fe",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:33Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 38,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "9ec96c82-c0fb-41d0-a55b-bb8c8a70ef6a",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:33Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 38,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "bb15f354-5dff-4e9e-a3a4-59e0afaad038",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:33Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 38,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "c417c4e7-cea3-47be-b88a-c5bfafb7bbaf",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:33Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 38,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "c540cfda-9092-49d4-94f5-cebaaaa2aec2",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:33Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 38,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "c71df58c-2aa3-4bcd-8c24-46cc42086c63",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:33Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 38,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "cc980ae5-8e3d-4144-a777-20111855db5f",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:33Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 38,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "d538b532-c910-4a68-b34e-916fcdd7b426",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:33Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 38,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "da9fb7e6-7b45-4d3a-98b5-aab53d9ce2d4",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:33Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 38,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "e47b790c-90cf-4745-adad-1e1fe061f298",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:33Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 38,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "eba5b463-328d-41f8-ad93-0367627010cf",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:33Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 38,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "f5781a05-0c00-4297-998e-fea3e022dede",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:33Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 38,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "09f180c6-219e-4011-84c6-a12de0f94cf9",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:34Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 39,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "208fed7f-ef68-4a88-abdf-2045c3c46b58",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:34Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 39,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "2db2d363-939a-4364-97ee-e88e000910f9",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:34Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 39,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "3816b076-261a-4a61-985c-aca9f1d10020",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:34Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 39,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "427cc8a3-5e8f-422f-9de7-35e7555aae61",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:34Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 39,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "56952411-5a00-4210-b2c3-b94f6aa870c5",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:34Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 39,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "62b8e20a-018d-4969-88c3-818d3d98063e",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:34Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 39,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "71378bfd-2381-4f8f-9481-e09ea258b015",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:34Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 39,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "7b1b90ec-9475-4362-9d24-35403fd99dbc",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:34Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 39,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "b06fdaa2-8872-4df2-9250-d0d30f43e11b",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:34Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 39,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "b0f05ccb-c063-4e84-9a1b-916a12d29b01",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:34Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 39,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "b75bba5a-0923-4c01-904b-16f16f04b0e7",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:34Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 39,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "c494d6e6-d281-45c9-bf59-a11cb7a71015",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:34Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 39,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "c98e00bc-9140-4391-8546-7f91c229b889",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:34Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 39,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "d85f7f11-70c1-4080-b764-a09882d7fea6",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:34Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 39,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "df0e9deb-285b-4676-ac8a-f103d0e5e046",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:34Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 39,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "e3109f0a-e99c-4663-b6c1-d175f0be15a9",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:34Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 39,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "f3dec7db-4bd7-4f8e-9bf0-4a7bb5756f9f",
+   "node_type": "api_action",
+   "event_name": "DeleteObject",
+   "event_time_utc": "2026-08-10T13:22:34Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 39,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  },
+  {
+   "id": "e78de944-fbcb-4d39-8e4a-f15b0e8b73d8",
+   "node_type": "api_action",
+   "event_name": "PutObject",
+   "event_time_utc": "2026-08-10T13:22:35Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5278637409210205,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 40,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": null
+  }
+ ],
+ "entity_nodes": [
+  {
+   "id": "arn:aws:iam::475554723963:user/stratus-red-team-nmfalu-xdwnpkwzmk",
+   "node_type": "iam_principal",
+   "label": "stratus-red-team-nmfalu-xdwnpkwzmk",
+   "principal_type": "IAMUser",
+   "account_id": "475554723963",
+   "name": "stratus-red-team-nmfalu-xdwnpkwzmk"
+  },
+  {
+   "id": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-enumerate-role/i-014b5e93fbab374a3",
+   "node_type": "iam_principal",
+   "label": "i-014b5e93fbab374a3",
+   "principal_type": "AssumedRole",
+   "account_id": "475554723963",
+   "name": null
+  },
+  {
+   "id": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "node_type": "iam_principal",
+   "label": "forensiq-dev",
+   "principal_type": "IAMUser",
+   "account_id": "475554723963",
+   "name": "forensiq-dev"
+  },
+  {
+   "id": "arn:aws:sts::475554723963:assumed-role/aws:ec2-instance/i-096de11513c81663f",
+   "node_type": "iam_principal",
+   "label": "i-096de11513c81663f",
+   "principal_type": "AssumedRole",
+   "account_id": "475554723963",
+   "name": null
+  },
+  {
+   "id": "arn:aws:sts::475554723963:assumed-role/aws:ec2-instance/i-014b5e93fbab374a3",
+   "node_type": "iam_principal",
+   "label": "i-014b5e93fbab374a3",
+   "principal_type": "AssumedRole",
+   "account_id": "475554723963",
+   "name": null
+  },
+  {
+   "id": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-steal-credentials-role/i-096de11513c81663f",
+   "node_type": "iam_principal",
+   "label": "i-096de11513c81663f",
+   "principal_type": "AssumedRole",
+   "account_id": "475554723963",
+   "name": null
+  },
+  {
+   "id": "arn:aws:iam::475554723963:role/aws:ec2-instance|2026-08-10T13:08:35Z",
+   "node_type": "session",
+   "label": "aws:ec2-instance|2026-08-10T13:08:35Z",
+   "session_type": "sts-assume-role",
+   "source_ip": "13.232.207.135",
+   "mfa_authenticated": false,
+   "is_stolen_credential_session": false
+  },
+  {
+   "id": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-enumerate-role|2026-08-10T13:01:11Z",
+   "node_type": "session",
+   "label": "stratus-red-team-ec2-enumerate-role|2026-08-10T13:01:11Z",
+   "session_type": "sts-assume-role",
+   "source_ip": "13.205.14.67",
+   "mfa_authenticated": false,
+   "is_stolen_credential_session": false
+  },
+  {
+   "id": "arn:aws:iam::475554723963:role/aws:ec2-instance|2026-08-10T13:01:11Z",
+   "node_type": "session",
+   "label": "aws:ec2-instance|2026-08-10T13:01:11Z",
+   "session_type": "sts-assume-role",
+   "source_ip": "13.205.14.67",
+   "mfa_authenticated": false,
+   "is_stolen_credential_session": false
+  },
+  {
+   "id": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-steal-credentials-role|2026-08-10T13:08:35Z",
+   "node_type": "session",
+   "label": "stratus-red-team-ec2-steal-credentials-role|2026-08-10T13:08:35Z",
+   "session_type": "sts-assume-role",
+   "source_ip": "13.232.207.135",
+   "mfa_authenticated": false,
+   "is_stolen_credential_session": false
+  },
+  {
+   "id": "console|arn:aws:iam::475554723963:user/stratus-red-team-nmfalu-xdwnpkwzmk|2026-08-10T12:55:19Z",
+   "node_type": "session",
+   "label": "stratus-red-team-nmfalu-xdwnpkwzmk|2026-08-10T12:55:19Z",
+   "session_type": "console",
+   "source_ip": "223.178.80.193",
+   "mfa_authenticated": false,
+   "is_stolen_credential_session": false
+  },
+  {
+   "id": "i-096de11513c81663f",
+   "node_type": "ec2_instance",
+   "label": "i-096de11513c81663f",
+   "region": "ap-south-1",
+   "is_synthetic_target": false
+  },
+  {
+   "id": "i-014b5e93fbab374a3",
+   "node_type": "ec2_instance",
+   "label": "i-014b5e93fbab374a3",
+   "region": "ap-south-1",
+   "is_synthetic_target": false
+  },
+  {
+   "id": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "node_type": "s3_bucket",
+   "label": "stratus-red-team-ransomware-bucket-qtvbjx",
+   "region": "ap-south-1",
+   "is_synthetic_target": false
+  }
+ ],
+ "context_edges": [
+  {
+   "source": "7a18c2f7-fc0f-4223-b9b1-ccf5ac33c034",
+   "target": "arn:aws:iam::475554723963:user/stratus-red-team-nmfalu-xdwnpkwzmk",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "7a18c2f7-fc0f-4223-b9b1-ccf5ac33c034",
+   "target": "console|arn:aws:iam::475554723963:user/stratus-red-team-nmfalu-xdwnpkwzmk|2026-08-10T12:55:19Z",
+   "edge_type": "CREATES"
+  },
+  {
+   "source": "534bd4b3-c99a-43fc-b941-db33cc481408",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-enumerate-role/i-014b5e93fbab374a3",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "534bd4b3-c99a-43fc-b941-db33cc481408",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-enumerate-role|2026-08-10T13:01:11Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "38de2112-6123-471e-b3e0-24c86b14dfdc",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-enumerate-role/i-014b5e93fbab374a3",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "38de2112-6123-471e-b3e0-24c86b14dfdc",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-enumerate-role|2026-08-10T13:01:11Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "69ec88ec-7173-4aaf-a16c-674e60df5073",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "1a616bc4-9eb0-4837-aef1-3e9376177733",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-enumerate-role/i-014b5e93fbab374a3",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "1a616bc4-9eb0-4837-aef1-3e9376177733",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-enumerate-role|2026-08-10T13:01:11Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "1a616bc4-9eb0-4837-aef1-3e9376177733",
+   "target": "i-014b5e93fbab374a3",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "14e8375f-ff6c-47a8-864c-8f577ef96188",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "32a105a2-abe2-416c-b84c-666f8326bc13",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "e2769b1e-cb06-4401-ba16-604d8923bf27",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "71336318-5cbd-489d-88f2-aaa0a47fdff8",
+   "target": "arn:aws:sts::475554723963:assumed-role/aws:ec2-instance/i-014b5e93fbab374a3",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "71336318-5cbd-489d-88f2-aaa0a47fdff8",
+   "target": "arn:aws:iam::475554723963:role/aws:ec2-instance|2026-08-10T13:01:11Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "3a7a6a77-62dc-4e34-93d2-3cd20bf2c4ab",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "d101e900-fa9d-4f7c-9eef-882898773019",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-enumerate-role/i-014b5e93fbab374a3",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "d101e900-fa9d-4f7c-9eef-882898773019",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-enumerate-role|2026-08-10T13:01:11Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "c57749dd-a387-4d98-b9b0-5640b022bcc9",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-enumerate-role/i-014b5e93fbab374a3",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "c57749dd-a387-4d98-b9b0-5640b022bcc9",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-enumerate-role|2026-08-10T13:01:11Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "74f9aea8-6e93-4d46-a1bc-b8f3e695bd1a",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-enumerate-role/i-014b5e93fbab374a3",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "74f9aea8-6e93-4d46-a1bc-b8f3e695bd1a",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-enumerate-role|2026-08-10T13:01:11Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "74f9aea8-6e93-4d46-a1bc-b8f3e695bd1a",
+   "target": "i-014b5e93fbab374a3",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "f0504f4f-d561-4a24-934d-e6ff5d729f6c",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "e48cf4f5-8d14-4ffc-b92d-32e69887eda8",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "c527de25-5c7e-48b1-a29b-aa62453a329f",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-enumerate-role/i-014b5e93fbab374a3",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "c527de25-5c7e-48b1-a29b-aa62453a329f",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-enumerate-role|2026-08-10T13:01:11Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "4dd542c0-e901-4e1c-a7cc-ddb653efd47c",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-enumerate-role/i-014b5e93fbab374a3",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "4dd542c0-e901-4e1c-a7cc-ddb653efd47c",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-enumerate-role|2026-08-10T13:01:11Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "e515f980-116f-4a84-8ae7-de80bab94460",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-enumerate-role/i-014b5e93fbab374a3",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "e515f980-116f-4a84-8ae7-de80bab94460",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-enumerate-role|2026-08-10T13:01:11Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "3140ae5d-f79a-4122-875f-c8943a7754e8",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-steal-credentials-role/i-096de11513c81663f",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "3140ae5d-f79a-4122-875f-c8943a7754e8",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-steal-credentials-role|2026-08-10T13:08:35Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "ba1a3f89-7f20-4ed8-bed0-01325a8e3587",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-steal-credentials-role/i-096de11513c81663f",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "ba1a3f89-7f20-4ed8-bed0-01325a8e3587",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-steal-credentials-role|2026-08-10T13:08:35Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "ab8891f3-c321-4d4b-bfca-86c35c9f533a",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "e513cbc6-1096-4713-a3f5-b222bc59755c",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "8e3ac559-6cfb-409a-a430-9cf89e7eb1ec",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-steal-credentials-role/i-096de11513c81663f",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "8e3ac559-6cfb-409a-a430-9cf89e7eb1ec",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-steal-credentials-role|2026-08-10T13:08:35Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "5a20e770-c818-4295-9889-58c853c75863",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-steal-credentials-role/i-096de11513c81663f",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "5a20e770-c818-4295-9889-58c853c75863",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-steal-credentials-role|2026-08-10T13:08:35Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "2d5fe744-c136-487f-a7d3-fc21af95a136",
+   "target": "arn:aws:sts::475554723963:assumed-role/aws:ec2-instance/i-096de11513c81663f",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "2d5fe744-c136-487f-a7d3-fc21af95a136",
+   "target": "arn:aws:iam::475554723963:role/aws:ec2-instance|2026-08-10T13:08:35Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "32a8908a-3d39-4774-b9f6-d56228116acb",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-steal-credentials-role/i-096de11513c81663f",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "32a8908a-3d39-4774-b9f6-d56228116acb",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-steal-credentials-role|2026-08-10T13:08:35Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "32a8908a-3d39-4774-b9f6-d56228116acb",
+   "target": "i-096de11513c81663f",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "36d45f24-1031-4521-8ebd-9e1f9fda542d",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "ea323a7a-66b6-4733-a31d-93dfd65358e7",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "f403f787-6634-44ff-a456-c855f9e1c136",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "596e642c-59fc-4364-aedf-baec34cf4ea2",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "5e4fb298-6b97-4df8-9697-fd1e33f5e066",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "5e4fb298-6b97-4df8-9697-fd1e33f5e066",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "bafaeab3-f6b6-4c46-aa54-2fa18374091c",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "bafaeab3-f6b6-4c46-aa54-2fa18374091c",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "673c65f9-3027-4970-bd68-62eceede2c2a",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "673c65f9-3027-4970-bd68-62eceede2c2a",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "da8c6687-a104-4b51-8c7c-d085c692d875",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "da8c6687-a104-4b51-8c7c-d085c692d875",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "47089d6d-66f0-46d7-9ef9-b5a4825bf21e",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "47089d6d-66f0-46d7-9ef9-b5a4825bf21e",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "f52814b4-88f2-44d7-8200-433283c8a8cc",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "f52814b4-88f2-44d7-8200-433283c8a8cc",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "203530c1-2f1c-45fe-adcd-65dd70925fef",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "203530c1-2f1c-45fe-adcd-65dd70925fef",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "1660dfbd-48eb-4344-904f-bfcba31bf544",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "1660dfbd-48eb-4344-904f-bfcba31bf544",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "c6e82a90-a571-4686-972a-2998bb8d0862",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "c6e82a90-a571-4686-972a-2998bb8d0862",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "9f9b79a3-2efe-46e7-a26e-396142725867",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "9f9b79a3-2efe-46e7-a26e-396142725867",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "715dad7e-7c54-493d-9d0f-d04c72537e50",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "715dad7e-7c54-493d-9d0f-d04c72537e50",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "9e7e8e74-6ead-4235-91f1-fa34f31c029d",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "9e7e8e74-6ead-4235-91f1-fa34f31c029d",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "0fd00ffe-f469-47d5-aa16-51d99b07dba2",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "0fd00ffe-f469-47d5-aa16-51d99b07dba2",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "e47b790c-90cf-4745-adad-1e1fe061f298",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "e47b790c-90cf-4745-adad-1e1fe061f298",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "392f45f0-add5-484c-aca5-f6a932565e5a",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "392f45f0-add5-484c-aca5-f6a932565e5a",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "c540cfda-9092-49d4-94f5-cebaaaa2aec2",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "c540cfda-9092-49d4-94f5-cebaaaa2aec2",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "b8b87620-365c-4dc1-bad3-e5201517f70e",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "b8b87620-365c-4dc1-bad3-e5201517f70e",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "9452442d-e58a-499a-9dcb-2eacee9596b8",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "9452442d-e58a-499a-9dcb-2eacee9596b8",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "9b580984-0b72-473c-a966-d3710ef81be7",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "9b580984-0b72-473c-a966-d3710ef81be7",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "84de09c2-c9d7-4c5e-ba8b-07308911e61a",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "84de09c2-c9d7-4c5e-ba8b-07308911e61a",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "c454506b-cf17-475c-b29c-29d0f878270d",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "c454506b-cf17-475c-b29c-29d0f878270d",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "735b1824-63d7-4cb2-bcc4-42ea1fb6a133",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "735b1824-63d7-4cb2-bcc4-42ea1fb6a133",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "f8691369-a8b7-43ba-8038-b29acddf0caf",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "f8691369-a8b7-43ba-8038-b29acddf0caf",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "5249a43b-0361-4c2e-9d77-ccf10be8fbe5",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "5249a43b-0361-4c2e-9d77-ccf10be8fbe5",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "c2d6ac45-72ff-4c3a-9e81-65030c9e4308",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "c2d6ac45-72ff-4c3a-9e81-65030c9e4308",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "56984c93-3a2d-4c9b-bb42-d73d7eab0b8c",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "56984c93-3a2d-4c9b-bb42-d73d7eab0b8c",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "c1c75042-9a04-42db-8b9d-40728e04ea9f",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "c1c75042-9a04-42db-8b9d-40728e04ea9f",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "54ed8b7c-1059-45b7-9ac4-7bfa9ba33e01",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "54ed8b7c-1059-45b7-9ac4-7bfa9ba33e01",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "68b3066c-9389-46e2-aaab-bd9b06a69b48",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "68b3066c-9389-46e2-aaab-bd9b06a69b48",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "27130a61-05dd-4eec-b24b-04a6e3098843",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "27130a61-05dd-4eec-b24b-04a6e3098843",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "0c1fed7d-d3b1-4e92-a719-e3c4ed7e2640",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "0c1fed7d-d3b1-4e92-a719-e3c4ed7e2640",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "f1fcaaa3-e731-4a15-b296-48fc9e3757f0",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "f1fcaaa3-e731-4a15-b296-48fc9e3757f0",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "ce11c24c-9d8d-4e2a-aff1-5f68e945f511",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "ce11c24c-9d8d-4e2a-aff1-5f68e945f511",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "32c01d3e-16fd-4f00-a64b-f33043cd4924",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "32c01d3e-16fd-4f00-a64b-f33043cd4924",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "65086fea-8c4e-4b20-bca3-3b112fd91051",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "65086fea-8c4e-4b20-bca3-3b112fd91051",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "a861882a-528e-4c58-8fc6-a2566755e44e",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "a861882a-528e-4c58-8fc6-a2566755e44e",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "e38cd9b8-6bd7-4de6-be09-be2dab02f1a7",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "e38cd9b8-6bd7-4de6-be09-be2dab02f1a7",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "704cb1b5-6b06-45fe-adac-1a35499f0fdf",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "704cb1b5-6b06-45fe-adac-1a35499f0fdf",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "a4cb30a4-af11-4504-b79f-0eb1683bcf5f",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "a4cb30a4-af11-4504-b79f-0eb1683bcf5f",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "b299af29-b9ef-470a-953c-f10c9b04d1e8",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "b299af29-b9ef-470a-953c-f10c9b04d1e8",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "c74ea161-5ed3-474e-9582-3cfbefaab2e7",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "c74ea161-5ed3-474e-9582-3cfbefaab2e7",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "1d3a9994-941c-4b6a-9577-8fb99e7c6de2",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "1d3a9994-941c-4b6a-9577-8fb99e7c6de2",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "e2a9f106-a7cf-4f90-a5a8-55bfb2f7aac3",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "e2a9f106-a7cf-4f90-a5a8-55bfb2f7aac3",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "528f0c21-ba59-4591-94ed-1cc5a7cad133",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "528f0c21-ba59-4591-94ed-1cc5a7cad133",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "b4bbd892-7a9b-4afb-8ba1-ba4a3201f08f",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "b4bbd892-7a9b-4afb-8ba1-ba4a3201f08f",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "098a013e-00be-4aa8-ac28-b912aba84c9b",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "098a013e-00be-4aa8-ac28-b912aba84c9b",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "141c8ca9-8691-453f-a690-86a7544d8618",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "141c8ca9-8691-453f-a690-86a7544d8618",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "0b5d04c8-5fed-4600-935b-3f0df895e64d",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "0b5d04c8-5fed-4600-935b-3f0df895e64d",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "64d45dde-0d50-44c0-af2d-81985eb1b7da",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "64d45dde-0d50-44c0-af2d-81985eb1b7da",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "7970d950-21df-4065-ab92-0271bbcd309d",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "7970d950-21df-4065-ab92-0271bbcd309d",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "f268b2e6-56ba-4e98-a4f8-fa492f311e7e",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "f268b2e6-56ba-4e98-a4f8-fa492f311e7e",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "c52d67dc-92e9-4da0-89f3-678e9a49843a",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "c52d67dc-92e9-4da0-89f3-678e9a49843a",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "907a4451-a253-43f8-acdf-a2cf88683bdc",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "907a4451-a253-43f8-acdf-a2cf88683bdc",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "630e32ec-fbf3-4ca1-b4da-6f1548131998",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "630e32ec-fbf3-4ca1-b4da-6f1548131998",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "bb2efa6e-d686-4600-b4dd-76babdc7aa00",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "bb2efa6e-d686-4600-b4dd-76babdc7aa00",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "7a3846f5-0337-43e1-9508-eeb3a983e228",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "7a3846f5-0337-43e1-9508-eeb3a983e228",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "798318d8-00d2-4d71-925e-85def3e06def",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "798318d8-00d2-4d71-925e-85def3e06def",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "3b4b5171-48cd-4652-b0fb-c316fb36384a",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "3b4b5171-48cd-4652-b0fb-c316fb36384a",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "94f7d872-4cf4-465e-9213-d418d0783337",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "94f7d872-4cf4-465e-9213-d418d0783337",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "5eedc89e-c95f-446f-af15-efb9eb3e7543",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "5eedc89e-c95f-446f-af15-efb9eb3e7543",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "7c45046a-156e-454b-b7bc-35b6ba3fb768",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "7c45046a-156e-454b-b7bc-35b6ba3fb768",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "cf455221-26cc-4e5b-916e-9becce9b94b3",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "cf455221-26cc-4e5b-916e-9becce9b94b3",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "9f46d5a3-6c5c-4e46-8904-1534c59fa2c4",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "9f46d5a3-6c5c-4e46-8904-1534c59fa2c4",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "fa2ef30a-532e-468f-bfb5-995b85747dc6",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "fa2ef30a-532e-468f-bfb5-995b85747dc6",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "61f4efd6-2caa-4e56-98d5-b92ad5a577c9",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "61f4efd6-2caa-4e56-98d5-b92ad5a577c9",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "e28e867e-7a43-4be6-ae08-23eb0613b9f6",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "e28e867e-7a43-4be6-ae08-23eb0613b9f6",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "fc8e9b9f-4b23-4752-b6f9-72109558e79b",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "fc8e9b9f-4b23-4752-b6f9-72109558e79b",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "ecfe79fc-1be0-476b-84c5-a9a906fe5039",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "ecfe79fc-1be0-476b-84c5-a9a906fe5039",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "4256e3f9-34ef-4fc3-82e5-0edc5441e514",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "4256e3f9-34ef-4fc3-82e5-0edc5441e514",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "526a0eda-b5a3-498c-8955-f1bbd1807b02",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "526a0eda-b5a3-498c-8955-f1bbd1807b02",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "bb15f354-5dff-4e9e-a3a4-59e0afaad038",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "bb15f354-5dff-4e9e-a3a4-59e0afaad038",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "4a0df154-62e0-412b-af24-0f64abbf97c5",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "4a0df154-62e0-412b-af24-0f64abbf97c5",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "72ee316b-9ae6-4a47-a11a-e22e30fd5c04",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "72ee316b-9ae6-4a47-a11a-e22e30fd5c04",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "7c05c8ae-0ff9-47af-8c1e-b2234fc37ca3",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "7c05c8ae-0ff9-47af-8c1e-b2234fc37ca3",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "5d80ed67-f532-4f85-82b6-133fe36c5f80",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "5d80ed67-f532-4f85-82b6-133fe36c5f80",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "651c9221-ccb7-410d-ad58-b097295177c1",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "651c9221-ccb7-410d-ad58-b097295177c1",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "eba5b463-328d-41f8-ad93-0367627010cf",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "eba5b463-328d-41f8-ad93-0367627010cf",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "9ec96c82-c0fb-41d0-a55b-bb8c8a70ef6a",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "9ec96c82-c0fb-41d0-a55b-bb8c8a70ef6a",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "da9fb7e6-7b45-4d3a-98b5-aab53d9ce2d4",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "da9fb7e6-7b45-4d3a-98b5-aab53d9ce2d4",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "c417c4e7-cea3-47be-b88a-c5bfafb7bbaf",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "c417c4e7-cea3-47be-b88a-c5bfafb7bbaf",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "c71df58c-2aa3-4bcd-8c24-46cc42086c63",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "c71df58c-2aa3-4bcd-8c24-46cc42086c63",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "f5781a05-0c00-4297-998e-fea3e022dede",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "f5781a05-0c00-4297-998e-fea3e022dede",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "cc980ae5-8e3d-4144-a777-20111855db5f",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "cc980ae5-8e3d-4144-a777-20111855db5f",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "8da22a63-b7d5-42fd-b468-037c236129fe",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "8da22a63-b7d5-42fd-b468-037c236129fe",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "1a810cbd-752a-4df8-b5f8-ac7692c8482b",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "1a810cbd-752a-4df8-b5f8-ac7692c8482b",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "c98e00bc-9140-4391-8546-7f91c229b889",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "c98e00bc-9140-4391-8546-7f91c229b889",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "e3109f0a-e99c-4663-b6c1-d175f0be15a9",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "e3109f0a-e99c-4663-b6c1-d175f0be15a9",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "71378bfd-2381-4f8f-9481-e09ea258b015",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "71378bfd-2381-4f8f-9481-e09ea258b015",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "b75bba5a-0923-4c01-904b-16f16f04b0e7",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "b75bba5a-0923-4c01-904b-16f16f04b0e7",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "7b1b90ec-9475-4362-9d24-35403fd99dbc",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "7b1b90ec-9475-4362-9d24-35403fd99dbc",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "09f180c6-219e-4011-84c6-a12de0f94cf9",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "09f180c6-219e-4011-84c6-a12de0f94cf9",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "d538b532-c910-4a68-b34e-916fcdd7b426",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "d538b532-c910-4a68-b34e-916fcdd7b426",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "427cc8a3-5e8f-422f-9de7-35e7555aae61",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "427cc8a3-5e8f-422f-9de7-35e7555aae61",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "2db2d363-939a-4364-97ee-e88e000910f9",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "2db2d363-939a-4364-97ee-e88e000910f9",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "62b8e20a-018d-4969-88c3-818d3d98063e",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "62b8e20a-018d-4969-88c3-818d3d98063e",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "56952411-5a00-4210-b2c3-b94f6aa870c5",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "56952411-5a00-4210-b2c3-b94f6aa870c5",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "b06fdaa2-8872-4df2-9250-d0d30f43e11b",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "b06fdaa2-8872-4df2-9250-d0d30f43e11b",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "208fed7f-ef68-4a88-abdf-2045c3c46b58",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "208fed7f-ef68-4a88-abdf-2045c3c46b58",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "b0f05ccb-c063-4e84-9a1b-916a12d29b01",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "b0f05ccb-c063-4e84-9a1b-916a12d29b01",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "3816b076-261a-4a61-985c-aca9f1d10020",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "3816b076-261a-4a61-985c-aca9f1d10020",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "c494d6e6-d281-45c9-bf59-a11cb7a71015",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "c494d6e6-d281-45c9-bf59-a11cb7a71015",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "f3dec7db-4bd7-4f8e-9bf0-4a7bb5756f9f",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "f3dec7db-4bd7-4f8e-9bf0-4a7bb5756f9f",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "d85f7f11-70c1-4080-b764-a09882d7fea6",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "d85f7f11-70c1-4080-b764-a09882d7fea6",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "df0e9deb-285b-4676-ac8a-f103d0e5e046",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "df0e9deb-285b-4676-ac8a-f103d0e5e046",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "e78de944-fbcb-4d39-8e4a-f15b0e8b73d8",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "e78de944-fbcb-4d39-8e4a-f15b0e8b73d8",
+   "target": "arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "504393ff-d6e8-44cf-8513-57e5b073e219",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  }
+ ],
+ "all_flagged_nodes": [
+  {
+   "id": "098a013e-00be-4aa8-ac28-b912aba84c9b",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "09f180c6-219e-4011-84c6-a12de0f94cf9",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "0b5d04c8-5fed-4600-935b-3f0df895e64d",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "0c1fed7d-d3b1-4e92-a719-e3c4ed7e2640",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "0fd00ffe-f469-47d5-aa16-51d99b07dba2",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "141c8ca9-8691-453f-a690-86a7544d8618",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "14e8375f-ff6c-47a8-864c-8f577ef96188",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "1660dfbd-48eb-4344-904f-bfcba31bf544",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "1a616bc4-9eb0-4837-aef1-3e9376177733",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "1a810cbd-752a-4df8-b5f8-ac7692c8482b",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "1d3a9994-941c-4b6a-9577-8fb99e7c6de2",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "203530c1-2f1c-45fe-adcd-65dd70925fef",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "208fed7f-ef68-4a88-abdf-2045c3c46b58",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "27130a61-05dd-4eec-b24b-04a6e3098843",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "2d5fe744-c136-487f-a7d3-fc21af95a136",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "2db2d363-939a-4364-97ee-e88e000910f9",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "3140ae5d-f79a-4122-875f-c8943a7754e8",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "32a105a2-abe2-416c-b84c-666f8326bc13",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "32a8908a-3d39-4774-b9f6-d56228116acb",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "32c01d3e-16fd-4f00-a64b-f33043cd4924",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "36d45f24-1031-4521-8ebd-9e1f9fda542d",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "3816b076-261a-4a61-985c-aca9f1d10020",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "38de2112-6123-471e-b3e0-24c86b14dfdc",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "392f45f0-add5-484c-aca5-f6a932565e5a",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "3a7a6a77-62dc-4e34-93d2-3cd20bf2c4ab",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "3b4b5171-48cd-4652-b0fb-c316fb36384a",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "4256e3f9-34ef-4fc3-82e5-0edc5441e514",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "427cc8a3-5e8f-422f-9de7-35e7555aae61",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "47089d6d-66f0-46d7-9ef9-b5a4825bf21e",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "4a0df154-62e0-412b-af24-0f64abbf97c5",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "4dd542c0-e901-4e1c-a7cc-ddb653efd47c",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "504393ff-d6e8-44cf-8513-57e5b073e219",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "5249a43b-0361-4c2e-9d77-ccf10be8fbe5",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "526a0eda-b5a3-498c-8955-f1bbd1807b02",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "528f0c21-ba59-4591-94ed-1cc5a7cad133",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "534bd4b3-c99a-43fc-b941-db33cc481408",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "54ed8b7c-1059-45b7-9ac4-7bfa9ba33e01",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "56952411-5a00-4210-b2c3-b94f6aa870c5",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "56984c93-3a2d-4c9b-bb42-d73d7eab0b8c",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "596e642c-59fc-4364-aedf-baec34cf4ea2",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "5a20e770-c818-4295-9889-58c853c75863",
+   "technique_id": "T1552.005",
+   "resolution_path": "rag_fallback"
+  },
+  {
+   "id": "5d80ed67-f532-4f85-82b6-133fe36c5f80",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "5e4fb298-6b97-4df8-9697-fd1e33f5e066",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "5eedc89e-c95f-446f-af15-efb9eb3e7543",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "61f4efd6-2caa-4e56-98d5-b92ad5a577c9",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "62b8e20a-018d-4969-88c3-818d3d98063e",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "630e32ec-fbf3-4ca1-b4da-6f1548131998",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "64d45dde-0d50-44c0-af2d-81985eb1b7da",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "65086fea-8c4e-4b20-bca3-3b112fd91051",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "651c9221-ccb7-410d-ad58-b097295177c1",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "673c65f9-3027-4970-bd68-62eceede2c2a",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "68b3066c-9389-46e2-aaab-bd9b06a69b48",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "69ec88ec-7173-4aaf-a16c-674e60df5073",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "704cb1b5-6b06-45fe-adac-1a35499f0fdf",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "71336318-5cbd-489d-88f2-aaa0a47fdff8",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "71378bfd-2381-4f8f-9481-e09ea258b015",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "715dad7e-7c54-493d-9d0f-d04c72537e50",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "72ee316b-9ae6-4a47-a11a-e22e30fd5c04",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "735b1824-63d7-4cb2-bcc4-42ea1fb6a133",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "74f9aea8-6e93-4d46-a1bc-b8f3e695bd1a",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "7970d950-21df-4065-ab92-0271bbcd309d",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "798318d8-00d2-4d71-925e-85def3e06def",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "7a18c2f7-fc0f-4223-b9b1-ccf5ac33c034",
+   "technique_id": "T1078.004",
+   "resolution_path": "deterministic"
+  },
+  {
+   "id": "7a3846f5-0337-43e1-9508-eeb3a983e228",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "7b1b90ec-9475-4362-9d24-35403fd99dbc",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "7c05c8ae-0ff9-47af-8c1e-b2234fc37ca3",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "7c45046a-156e-454b-b7bc-35b6ba3fb768",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "84de09c2-c9d7-4c5e-ba8b-07308911e61a",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "8da22a63-b7d5-42fd-b468-037c236129fe",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "8e3ac559-6cfb-409a-a430-9cf89e7eb1ec",
+   "technique_id": "T1552.005",
+   "resolution_path": "rag_fallback"
+  },
+  {
+   "id": "907a4451-a253-43f8-acdf-a2cf88683bdc",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "9452442d-e58a-499a-9dcb-2eacee9596b8",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "94f7d872-4cf4-465e-9213-d418d0783337",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "9b580984-0b72-473c-a966-d3710ef81be7",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "9e7e8e74-6ead-4235-91f1-fa34f31c029d",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "9ec96c82-c0fb-41d0-a55b-bb8c8a70ef6a",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "9f46d5a3-6c5c-4e46-8904-1534c59fa2c4",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "9f9b79a3-2efe-46e7-a26e-396142725867",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "a4cb30a4-af11-4504-b79f-0eb1683bcf5f",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "a861882a-528e-4c58-8fc6-a2566755e44e",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "ab8891f3-c321-4d4b-bfca-86c35c9f533a",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "b06fdaa2-8872-4df2-9250-d0d30f43e11b",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "b0f05ccb-c063-4e84-9a1b-916a12d29b01",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "b299af29-b9ef-470a-953c-f10c9b04d1e8",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "b4bbd892-7a9b-4afb-8ba1-ba4a3201f08f",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "b75bba5a-0923-4c01-904b-16f16f04b0e7",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "b8b87620-365c-4dc1-bad3-e5201517f70e",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "ba1a3f89-7f20-4ed8-bed0-01325a8e3587",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "bafaeab3-f6b6-4c46-aa54-2fa18374091c",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "bb15f354-5dff-4e9e-a3a4-59e0afaad038",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "bb2efa6e-d686-4600-b4dd-76babdc7aa00",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "c1c75042-9a04-42db-8b9d-40728e04ea9f",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "c2d6ac45-72ff-4c3a-9e81-65030c9e4308",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "c417c4e7-cea3-47be-b88a-c5bfafb7bbaf",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "c454506b-cf17-475c-b29c-29d0f878270d",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "c494d6e6-d281-45c9-bf59-a11cb7a71015",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "c527de25-5c7e-48b1-a29b-aa62453a329f",
+   "technique_id": "T1580",
+   "resolution_path": "deterministic"
+  },
+  {
+   "id": "c52d67dc-92e9-4da0-89f3-678e9a49843a",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "c540cfda-9092-49d4-94f5-cebaaaa2aec2",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "c57749dd-a387-4d98-b9b0-5640b022bcc9",
+   "technique_id": "T1580",
+   "resolution_path": "deterministic"
+  },
+  {
+   "id": "c6e82a90-a571-4686-972a-2998bb8d0862",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "c71df58c-2aa3-4bcd-8c24-46cc42086c63",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "c74ea161-5ed3-474e-9582-3cfbefaab2e7",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "c98e00bc-9140-4391-8546-7f91c229b889",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "cc980ae5-8e3d-4144-a777-20111855db5f",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "ce11c24c-9d8d-4e2a-aff1-5f68e945f511",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "cf455221-26cc-4e5b-916e-9becce9b94b3",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "d101e900-fa9d-4f7c-9eef-882898773019",
+   "technique_id": "T1580",
+   "resolution_path": "rag_fallback"
+  },
+  {
+   "id": "d538b532-c910-4a68-b34e-916fcdd7b426",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "d85f7f11-70c1-4080-b764-a09882d7fea6",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "da8c6687-a104-4b51-8c7c-d085c692d875",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "da9fb7e6-7b45-4d3a-98b5-aab53d9ce2d4",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "df0e9deb-285b-4676-ac8a-f103d0e5e046",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "e2769b1e-cb06-4401-ba16-604d8923bf27",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "e28e867e-7a43-4be6-ae08-23eb0613b9f6",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "e2a9f106-a7cf-4f90-a5a8-55bfb2f7aac3",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "e3109f0a-e99c-4663-b6c1-d175f0be15a9",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "e38cd9b8-6bd7-4de6-be09-be2dab02f1a7",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "e47b790c-90cf-4745-adad-1e1fe061f298",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "e48cf4f5-8d14-4ffc-b92d-32e69887eda8",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "e513cbc6-1096-4713-a3f5-b222bc59755c",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "e515f980-116f-4a84-8ae7-de80bab94460",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "e78de944-fbcb-4d39-8e4a-f15b0e8b73d8",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "ea323a7a-66b6-4733-a31d-93dfd65358e7",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "eba5b463-328d-41f8-ad93-0367627010cf",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "ecfe79fc-1be0-476b-84c5-a9a906fe5039",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "f0504f4f-d561-4a24-934d-e6ff5d729f6c",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "f1fcaaa3-e731-4a15-b296-48fc9e3757f0",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "f268b2e6-56ba-4e98-a4f8-fa492f311e7e",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "f3dec7db-4bd7-4f8e-9bf0-4a7bb5756f9f",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "f403f787-6634-44ff-a456-c855f9e1c136",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "f52814b4-88f2-44d7-8200-433283c8a8cc",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "f5781a05-0c00-4297-998e-fea3e022dede",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "f8691369-a8b7-43ba-8038-b29acddf0caf",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "fa2ef30a-532e-468f-bfb5-995b85747dc6",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "fc8e9b9f-4b23-4752-b6f9-72109558e79b",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  }
+ ],
+ "custody": [
+  {
+   "stage_index": 12,
+   "stage_name": "phase8_heldout_evaluation",
+   "chain_hash": "81d01e3b97b20232f2db2320d37f66bbc62f32ef915dc4e9f736e1e65436c694",
+   "signature": "J0155L7T/33PW8fC/tgb94si0so6Y3rRskyvWcKQo42Q8i+bn/6XT0hrMfDdDgZAY9V5J+WlQBIkZRK5F+bDBw=="
+  }
+ ]
+}

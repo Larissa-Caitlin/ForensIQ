@@ -1,0 +1,108 @@
+{
+  "run_config": {
+    "seed": 42,
+    "resolution_prob": 0.35,
+    "n_nodes_total": 32812,
+    "n_decisions_total": 44155,
+    "n_first_sight": 32812,
+    "n_resolution": 11343,
+    "current_alpha": 1.0,
+    "current_beta": 1.0,
+    "current_gamma": 0.1
+  },
+  "ground_truth_base_rate": {
+    "n_labeled_positive": 2940,
+    "n_total": 32812,
+    "fraction": 0.08960136535413873
+  },
+  "episode_coverage": {
+    "n_episodes_touched": 2319,
+    "n_episodes_with_positive_event": 284
+  },
+  "latency_raw_seconds_by_action": {
+    "ADMIT": {
+      "count": 22201,
+      "min": 0.0,
+      "max": 172161.0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "p90": 6203.0,
+      "p95": 37202.0,
+      "mean": 4785.098464033152
+    },
+    "DEFER": {
+      "count": 13029,
+      "min": 0.0,
+      "max": 166926.0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 901.0,
+      "p90": 16838.0,
+      "p95": 54783.0,
+      "mean": 7039.869138076599
+    },
+    "DISCARD": {
+      "count": 8925,
+      "min": 0.0,
+      "max": 157636.0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "p90": 10751.0,
+      "p95": 47526.0,
+      "mean": 5740.812997198879
+    },
+    "ALL_ACTIONS": {
+      "count": 44155,
+      "min": 0.0,
+      "max": 172161.0,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 9.0,
+      "p90": 9886.0,
+      "p95": 46736.0,
+      "mean": 5643.600543539803
+    },
+    "NONZERO_ONLY": {
+      "count": 11259,
+      "min": 1.0,
+      "max": 172161.0,
+      "p25": 1514.0,
+      "p50": 5224.0,
+      "p75": 28818.0,
+      "p90": 70248.0,
+      "p95": 113541.0,
+      "mean": 22132.798827604583
+    }
+  },
+  "tp_fp_component_summary": {
+    "n_admit_decisions": 22201,
+    "n_admit_tp": 2007,
+    "n_admit_fp": 11279,
+    "admit_tp_fraction": 0.09040133327327597,
+    "admit_fp_fraction": 0.5080401783703437,
+    "n_labeled_positive_decisions_encountered": 3785,
+    "labeled_positive_decision_fraction": 0.0857207564262258
+  },
+  "gamma_back_calculation": {
+    "median_nonzero_latency_seconds": 5224.0,
+    "p75_nonzero_latency_seconds": 28818.0,
+    "recommendations": {
+      "gamma_for_full_parity_at_median": 0.000191,
+      "gamma_for_minor_shaping_10pct_at_median": 1.9e-05,
+      "gamma_for_full_parity_at_p75": 3.5e-05,
+      "gamma_for_minor_shaping_10pct_at_p75": 3e-06
+    },
+    "current_gamma_times_median_nonzero_latency": 522.4
+  },
+  "normalization_recommendation": {
+    "nonzero_latency_max_over_median_ratio": 32.955781010719754,
+    "nonzero_latency_p95_over_median_ratio": 21.734494640122513,
+    "heavy_tail_threshold_used": 5.0,
+    "is_heavy_tailed": true,
+    "recommendation": "log1p",
+    "reasoning": "p95/median ratio (21.73) exceeds the 5.0 heavy-tail threshold -- a single fixed GAMMA rescale would force a choice between correctly weighting the typical (median) case and being dominated by rare long-dwell outliers at p95+. log1p(latency_seconds) compresses the long tail while preserving ordering and near-linear behavior for small values, avoiding that trade-off."
+  },
+  "note": "DIAGNOSTIC ONLY. ALPHA/BETA/GAMMA in reward.py were NOT changed by this script. The recommendation above is for a follow-up change to review and apply explicitly."
+}

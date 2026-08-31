@@ -1,0 +1,73 @@
+{
+  "run_config": {
+    "seed": 42,
+    "resolution_prob": 0.35,
+    "n_decisions_total": 44155,
+    "alpha": 1.0,
+    "beta": 1.0,
+    "gamma_before": 0.1,
+    "gamma_after": 0.0117,
+    "formula_before": "GAMMA * latency_seconds (linear)",
+    "formula_after": "GAMMA * log1p(latency_seconds)"
+  },
+  "raw_latency_reproduced_identically": true,
+  "zero_latency_gets_exact_zero_penalty": true,
+  "before_raw_seconds_scale": {
+    "nonzero_latency_percentiles": {
+      "count": 11259,
+      "min": 1.0,
+      "max": 172161.0,
+      "p25": 1514.0,
+      "p50": 5224.0,
+      "p75": 28818.0,
+      "p90": 70248.0,
+      "p95": 113541.0,
+      "mean": 22132.798827604583
+    },
+    "p95_over_median_ratio": 21.734494640122513,
+    "max_over_median_ratio": 32.955781010719754,
+    "gamma_times_median": 522.4
+  },
+  "after_log1p_weighted_scale": {
+    "latency_penalty_term_all_decisions": {
+      "count": 44155,
+      "min": 0.0,
+      "max": 0.14105743672396487,
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.026940245588030338,
+      "p90": 0.10762801969019646,
+      "p95": 0.12580180962781232,
+      "mean": 0.025349206423991022
+    },
+    "latency_penalty_term_nonzero_only": {
+      "count": 11259,
+      "min": 0.00810982201255136,
+      "max": 0.14105743672396487,
+      "p25": 0.0856810973999386,
+      "p50": 0.10016615789894624,
+      "p75": 0.12014484499865505,
+      "p90": 0.13056967582096501,
+      "p95": 0.1361871586706324,
+      "mean": 0.099413288005269
+    },
+    "p95_over_median_ratio": 1.3596124831704772,
+    "max_over_median_ratio": 1.408234474424708,
+    "median_as_fraction_of_tp_fp_unit": 0.10016615789894624,
+    "p95_as_fraction_of_tp_fp_unit": 0.1361871586706324,
+    "max_as_fraction_of_tp_fp_unit": 0.14105743672396487,
+    "tail_still_dominant": false
+  },
+  "final_reward_distribution_after": {
+    "count": 44155,
+    "min": -1.141057436723965,
+    "max": 1.0,
+    "p25": -1.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "mean": -0.23533675030350637
+  },
+  "note": "GAMMA=0.0117 is a first calibrated estimate derived from Step 3's diagnostic percentiles, not validated against real training dynamics. No RL training loop, policy, or optimizer code in this step."
+}

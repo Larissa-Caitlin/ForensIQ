@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ForensIQ — AI-Driven Cloud Attack Reconstruction Using Heterogeneous Graph Neural Networks</title>
+<meta name="description" content="A cloud forensic system that reconstructs the causal timeline of an attack from real AWS CloudTrail logs, maps it to MITRE ATT&CK, and produces a cryptographically signed, court-defensible chain of custody.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <a class="brand" href="#top">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="4" cy="16" r="2.2" stroke="#49c7d1" stroke-width="1.4"/><circle cx="16" cy="16" r="2.2" stroke="#d3a75c" stroke-width="1.4"/><path d="M6 15L14 15" stroke="#8b96a3" stroke-width="1.4"/><circle cx="10" cy="5" r="2.5" stroke="#eef1f6" stroke-width="1.4"/><path d="M9 7L6.5 13.5M11 7L13.5 13.5" stroke="#8b96a3" stroke-width="1.2"/></svg>
+    ForensIQ
+  </a>
+  <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
+    <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+  <div class="links" id="navLinks">
+    <a href="#gap">The Gap</a>
+    <a href="#pipeline">How It Works</a>
+    <a href="#results">Results</a>
+    <a href="#comparison">Comparison</a>
+  </div>
+</nav>
+
+<header id="top" class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">
+        <svg class="chainlink" width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="11" cy="5" r="4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        Cloud forensics &middot; graph neural networks &middot; cryptographic evidence
+      </div>
+      <h1>Reconstructing <em>who did what, in what order</em> — and proving it held up.</h1>
+      <p class="lede">ForensIQ reconstructs the causal timeline of a cloud attack from real AWS CloudTrail logs,
+      maps every resolved step to MITRE ATT&amp;CK, and seals the entire process in a cryptographically signed
+      chain of custody. Reconstruction, real-world validation, taxonomy alignment, and evidentiary integrity —
+      delivered together, which no prior system does.</p>
+      <div class="cta-row">
+        <a class="btn btn-seal" href="#paper">Read the paper</a>
+        <a class="btn btn-outline" href="#github">View on GitHub</a>
+      </div>
+      <div class="hero-status">
+        <span><b>24</b> genuine AWS incidents</span>
+        <span><b>33,506</b> graph nodes</span>
+        <span><b>5</b> MITRE ATT&amp;CK techniques</span>
+        <span><b>13/13</b> custody entries verified</span>
+      </div>
+    </div>
+
+    <div class="hero-figure-wrap chain-motif">
+      <svg class="chain-figure" viewBox="0 0 640 185" role="img" aria-labelledby="heroFigTitle">
+        <title id="heroFigTitle">Five node types converge into an ordered, hash-linked timeline, ending in a verified cryptographic seal.</title>
+        <path class="converge-line assemble assemble-1" d="M59,62 L170,100"/>
+        <path class="converge-line assemble assemble-2" d="M49,120 L170,100"/>
+        <path class="converge-line assemble assemble-3" d="M70,168 L170,100"/>
+        <path class="converge-line assemble assemble-4" d="M110,62 L170,100"/>
+        <path class="converge-line assemble assemble-5" d="M110,140 L170,100"/>
+
+        <circle cx="50" cy="60" r="9" class="node-glyph node-api assemble assemble-1"/>
+        <rect x="31" y="111" width="18" height="18" class="node-glyph node-iam assemble assemble-2"/>
+        <polygon points="70,168 61,186 79,186" class="node-glyph node-session assemble assemble-3"/>
+        <polygon points="110,38 122,50 110,62 98,50" class="node-glyph node-s3 assemble assemble-4"/>
+        <polygon points="110,140 112.4,146.5 119.5,146.5 113.8,150.7 115.9,157.5 110,153.5 104.1,157.5 106.2,150.7 100.5,146.5 107.6,146.5" class="node-glyph node-ec2 assemble assemble-5"/>
+
+        <line x1="190" y1="100" x2="560" y2="100" class="spine-line"/>
+        <circle cx="230" cy="100" r="7" class="step-dot"/>
+        <circle cx="300" cy="100" r="7" class="step-dot"/>
+        <circle cx="370" cy="100" r="7" class="step-dot"/>
+        <circle cx="440" cy="100" r="7" class="step-dot"/>
+        <circle cx="510" cy="100" r="7" class="step-dot"/>
+
+        <g class="link-glyph" transform="translate(265,100)"><circle class="ring" cx="-3" cy="0" r="5"/><circle class="ring" cx="3" cy="0" r="5"/></g>
+        <g class="link-glyph" transform="translate(335,100)"><circle class="ring" cx="-3" cy="0" r="5"/><circle class="ring" cx="3" cy="0" r="5"/></g>
+        <g class="link-glyph" transform="translate(405,100)"><circle class="ring" cx="-3" cy="0" r="5"/><circle class="ring" cx="3" cy="0" r="5"/></g>
+        <g class="link-glyph" transform="translate(475,100)"><circle class="ring" cx="-3" cy="0" r="5"/><circle class="ring" cx="3" cy="0" r="5"/></g>
+
+        <g class="assemble-seal">
+          <circle cx="600" cy="100" r="27" class="seal-outer"/>
+          <path d="M588,100 L597,109 L614,89" class="seal-check"/>
+          <text x="600" y="147" text-anchor="middle" class="seal-label">VERIFIED</text>
+        </g>
+      </svg>
+      <div class="hero-figure-cap">IAM &middot; S3 &middot; EC2 &middot; API action &middot; session — five node types, ordered into one hash-chained, signed sequence</div>
+    </div>
+  </div>
+</header>
+
+<section id="gap">
+  <div class="wrap">
+    <div class="chain-divider chain-motif"><span class="line"></span><svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><circle class="ring" cx="5" cy="5" r="4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle class="ring" cx="11" cy="5" r="4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="line"></span></div>
+    <div class="section-head reveal">
+      <span class="section-index" aria-hidden="true">01</span>
+      <h2 id="gap-title">The <span class="hl-alert">gap</span> in prior work</h2>
+      <p>Four field-level shortcomings, none solved in isolation by any single technique — the argument is that
+      all four have to hold at once.</p>
+    </div>
+    <div class="gap-grid reveal-stagger">
+      <div class="gap-card">
+        <span class="gap-tag">Gap 01</span>
+        <h3>No causal timeline reconstruction</h3>
+        <p>Existing systems classify individual events. They don't order them or establish which event caused
+        which — an attack is treated as a bag of alerts, not a sequence.</p>
+      </div>
+      <div class="gap-card">
+        <span class="gap-tag">Gap 02</span>
+        <h3>Evaluated on simulated logs only</h3>
+        <p>Published results are validated against synthetic or simulated telemetry, not logs generated by a
+        genuine cloud incident.</p>
+      </div>
+      <div class="gap-card">
+        <span class="gap-tag">Gap 03</span>
+        <h3>No MITRE ATT&amp;CK alignment</h3>
+        <p>Detections aren't mapped to a recognized technique taxonomy, so findings can't be cross-referenced
+        against the standard the security community already shares.</p>
+      </div>
+      <div class="gap-card">
+        <span class="gap-tag">Gap 04</span>
+        <h3>No chain of custody</h3>
+        <p>Without a cryptographic record of how a finding was produced, the output isn't admissible as
+        evidence — it's an assertion, not proof.</p>
+      </div>
+    </div>
+    <p class="gap-thesis reveal"><b>No prior system delivers all four together.</b> A system can reconstruct a timeline
+    without proving it. It can prove custody of an output that was never ordered into a timeline. ForensIQ's
+    claim is the conjunction, not any one property in isolation.</p>
+  </div>
+</section>
+
+<section id="pipeline">
+  <div class="wrap">
+    <div class="chain-divider chain-motif"><span class="line"></span><svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><circle class="ring" cx="5" cy="5" r="4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle class="ring" cx="11" cy="5" r="4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="line"></span></div>
+    <div class="section-head reveal">
+      <span class="section-index" aria-hidden="true">02</span>
+      <h2>How it <span class="hl-trace">works</span></h2>
+      <p>Eight stages, each one a real, separately-verifiable link in the same chain the hero figure shows —
+      not eight independent tools stitched together after the fact.</p>
+    </div>
+    <div class="pipeline-figure-wrap chain-motif">
+      <svg class="pipeline-figure" viewBox="0 0 1180 165" role="img" aria-labelledby="pipeFigTitle">
+        <title id="pipeFigTitle">Eight-stage ForensIQ pipeline, from CloudTrail collection to D3 visualization, with cryptographic sealing applied continuously.</title>
+
+        <g class="stage-group">
+          <rect x="10" y="44" width="125" height="72" rx="9" class="stage-box"/>
+          <text x="72" y="76" text-anchor="middle" class="stage-label">CloudTrail</text>
+          <text x="72" y="92" text-anchor="middle" class="stage-label">Collection</text>
+          <text x="72" y="106" text-anchor="middle" class="stage-sub">Stratus Red Team</text>
+        </g>
+
+        <g class="stage-link-glyph" transform="translate(145,80)"><circle class="ring" cx="-3" cy="0" r="5"/><circle class="ring" cx="3" cy="0" r="5"/></g>
+
+        <g class="stage-group">
+          <rect x="155" y="44" width="125" height="72" rx="9" class="stage-box"/>
+          <text x="217" y="82" text-anchor="middle" class="stage-label">Schema</text>
+          <text x="217" y="98" text-anchor="middle" class="stage-label">Normalization</text>
+        </g>
+
+        <g class="stage-link-glyph" transform="translate(290,80)"><circle class="ring" cx="-3" cy="0" r="5"/><circle class="ring" cx="3" cy="0" r="5"/></g>
+
+        <g class="stage-group">
+          <rect x="300" y="44" width="125" height="72" rx="9" class="stage-box"/>
+          <text x="362" y="76" text-anchor="middle" class="stage-label">Heterogeneous</text>
+          <text x="362" y="92" text-anchor="middle" class="stage-label">Graph</text>
+          <text x="362" y="106" text-anchor="middle" class="stage-sub">5 node types</text>
+        </g>
+
+        <g class="stage-link-glyph" transform="translate(435,80)"><circle class="ring" cx="-3" cy="0" r="5"/><circle class="ring" cx="3" cy="0" r="5"/></g>
+
+        <g class="stage-group">
+          <rect x="445" y="44" width="125" height="72" rx="9" class="stage-box"/>
+          <text x="507" y="76" text-anchor="middle" class="stage-label">RL Sequential</text>
+          <text x="507" y="92" text-anchor="middle" class="stage-label">Triage</text>
+          <text x="507" y="106" text-anchor="middle" class="stage-sub">admit/defer/discard</text>
+        </g>
+
+        <g class="stage-link-glyph" transform="translate(580,80)"><circle class="ring" cx="-3" cy="0" r="5"/><circle class="ring" cx="3" cy="0" r="5"/></g>
+
+        <g class="stage-group">
+          <rect x="590" y="44" width="125" height="72" rx="9" class="stage-box"/>
+          <text x="652" y="82" text-anchor="middle" class="stage-label">HGNN</text>
+          <text x="652" y="98" text-anchor="middle" class="stage-sub">type-specific</text>
+          <text x="652" y="108" text-anchor="middle" class="stage-sub">message passing</text>
+        </g>
+
+        <g class="stage-link-glyph" transform="translate(725,80)"><circle class="ring" cx="-3" cy="0" r="5"/><circle class="ring" cx="3" cy="0" r="5"/></g>
+
+        <g class="stage-group">
+          <rect x="735" y="44" width="125" height="72" rx="9" class="stage-box"/>
+          <text x="797" y="76" text-anchor="middle" class="stage-label">MITRE ATT&amp;CK</text>
+          <text x="797" y="92" text-anchor="middle" class="stage-label">Mapping</text>
+          <text x="797" y="106" text-anchor="middle" class="stage-sub">lookup &rarr; RAG fallback</text>
+        </g>
+
+        <g class="stage-link-glyph is-custody-link" transform="translate(870,80)"><circle class="ring" cx="-3" cy="0" r="5"/><circle class="ring" cx="3" cy="0" r="5"/></g>
+
+        <g class="stage-group">
+          <rect x="880" y="44" width="125" height="72" rx="9" class="stage-box is-custody"/>
+          <text x="942" y="76" text-anchor="middle" class="stage-label">Cryptographic</text>
+          <text x="942" y="92" text-anchor="middle" class="stage-label">Seal</text>
+          <text x="942" y="106" text-anchor="middle" class="stage-sub">SHA-256 + Ed25519</text>
+        </g>
+
+        <g class="stage-link-glyph" transform="translate(1015,80)"><circle class="ring" cx="-3" cy="0" r="5"/><circle class="ring" cx="3" cy="0" r="5"/></g>
+
+        <g class="stage-group">
+          <rect x="1025" y="44" width="125" height="72" rx="9" class="stage-box"/>
+          <text x="1087" y="76" text-anchor="middle" class="stage-label">D3</text>
+          <text x="1087" y="92" text-anchor="middle" class="stage-label">Visualization</text>
+          <text x="1087" y="106" text-anchor="middle" class="stage-sub">presentation only</text>
+        </g>
+      </svg>
+    </div>
+    <div class="pipeline-notes reveal-stagger">
+      <p class="pipeline-note"><b>RL triage runs upstream of the HGNN.</b> It admits, defers, or discards each
+      event based on session history; its reward balances reconstruction accuracy, false-positive rate, and
+      latency — it is a filter, not the technique classifier.</p>
+      <p class="pipeline-note"><b>MITRE mapping tries a deterministic lookup first.</b> A RAG/LLM fallback only
+      engages when the deterministic path can't resolve a technique — the model is a fallback, not the primary
+      decision-maker.</p>
+      <p class="pipeline-note"><b>Sealing is continuous, not a final step.</b> SHA-256 hash chaining and Ed25519
+      signing are applied at every stage above, not appended once at the end — the seal in the diagram is where
+      the chain culminates, not where it starts.</p>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="chain-divider chain-motif"><span class="line"></span><svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><circle class="ring" cx="5" cy="5" r="4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle class="ring" cx="11" cy="5" r="4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="line"></span></div>
+    <div class="section-head reveal">
+      <span class="section-index" aria-hidden="true">03</span>
+      <h2>Results, on <span class="hl-trace">held-out</span> incidents</h2>
+      <p>Reported exactly as measured, including the tradeoffs — a system built for evidentiary use has to be
+      legible about where it's weak, not just where it's strong.</p>
+    </div>
+
+    <div class="results-grid reveal-stagger">
+      <div class="stat-block">
+        <div class="num tone-seal">1.000</div>
+        <div class="lbl">Node identification precision — a designed property of a closed-world,
+        confidence-gated pipeline, not an inflated claim</div>
+      </div>
+      <div class="stat-block">
+        <div class="num tone-alert">0.141</div>
+        <div class="lbl">Node identification recall — the honest cost of that same precision-first design;
+        see below for why</div>
+      </div>
+      <div class="stat-block">
+        <div class="num">5</div>
+        <div class="lbl">MITRE ATT&amp;CK techniques covered: T1078.004, T1580, T1552.005, T1136.003, T1485</div>
+      </div>
+      <div class="stat-block">
+        <div class="num tone-seal">13/13</div>
+        <div class="lbl">Custody-chain ledger entries verified — SHA-256 hash chain + Ed25519 signatures</div>
+      </div>
+    </div>
+
+    <div class="honesty-panel reveal">
+      <div class="honesty-head"><span class="mark">&#9888; Read this before the numbers above</span></div>
+      <ul class="honesty-list">
+        <li><strong>T1136.003 shows a genuine, stable generalization gap on held-out data</strong> — not sampling
+        noise, a real limitation of the current pipeline on that technique.</li>
+        <li><strong>T1485's low recall is a threshold-interaction artifact, not a modeling failure:</strong> 96%
+        of its false negatives were correctly classified by the underlying model but fell below the
+        RAG-eligibility confidence gate before ever reaching the mapping stage.</li>
+        <li><strong>Ordering/reconstruction agreement</strong> (Kendall's tau / pairwise order agreement) is
+        reported as a novel evaluation axis — there is no prior baseline that reports a comparable reconstruction
+        metric to benchmark against.</li>
+      </ul>
+      <p class="novel-note">Precision/recall figures above are computed on the 5-held-out-incident evaluation
+      split, disjoint from the 19 incidents used in development.</p>
+    </div>
+  </div>
+</section>
+
+<section id="comparison">
+  <div class="wrap">
+    <div class="chain-divider chain-motif"><span class="line"></span><svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><circle class="ring" cx="5" cy="5" r="4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle class="ring" cx="11" cy="5" r="4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="line"></span></div>
+    <div class="section-head reveal">
+      <span class="section-index" aria-hidden="true">04</span>
+      <h2>How this <span class="hl-seal">compares</span></h2>
+      <p>Factual differentiation from the closest prior work — not a scorecard designed to flatter.</p>
+    </div>
+    <table class="compare-table reveal">
+      <thead>
+        <tr><th>System</th><th>What it does</th><th>What it doesn't</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="name">Alharthi 2024<br><span style="font-weight:400;color:var(--paper-faint);font-size:12px;">(base paper)</span></td>
+          <td>An exploratory classifier evaluated on simulated logs, reporting a preliminary
+          false-positive-reduction figure.</td>
+          <td>No reconstruction metric of any kind is reported.</td>
+        </tr>
+        <tr>
+          <td class="name">Ferazza et al. 2026</td>
+          <td>The closest overall comparator — graph-based analysis of attack activity.</td>
+          <td>Homogeneous graphs over Linux syslogs, no RL triage stage, no cryptographic custody.</td>
+        </tr>
+        <tr>
+          <td class="name">Adediran et al. 2026</td>
+          <td>Classifies individual raw cloud events.</td>
+          <td>No session, graph, or temporal context — each event is judged independently. Graph-based
+          reconstruction is explicitly listed as their own future work.</td>
+        </tr>
+        <tr>
+          <td class="name" style="color:var(--seal-bright);">ForensIQ</td>
+          <td class="us">Causal reconstruction + real-incident validation + MITRE alignment + cryptographic
+          custody, together, on genuine AWS CloudTrail logs.</td>
+          <td class="us">0.141 recall on held-out data (stated above, not hidden); no prior baseline exists for
+          the ordering-agreement axis.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="principle">
+  <div class="wrap">
+    <div class="principle-callout reveal">
+      <svg class="icon" width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+        <rect x="7" y="15" width="20" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M11 15V11a6 6 0 0112 0v4" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="17" cy="21" r="2" fill="currentColor"/>
+      </svg>
+      <div>
+        <h3>LLMs are locked out of the decision path — on purpose.</h3>
+        <p>The RL agent and the HGNN never call an LLM. A language model is used exactly once, as a fallback at
+        the MITRE-mapping layer, and only when the deterministic lookup can't resolve a technique. This is a
+        reliability and auditability choice, not a limitation to work around — every decision that determines
+        <em>whether</em> and <em>how</em> an event enters the reconstructed timeline is made by an inspectable,
+        deterministic or trained-and-frozen component.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wrap">
+    <div class="status-strip reveal">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div class="phases" aria-hidden="true">
+          <span class="phase-dot"></span><span class="phase-dot"></span><span class="phase-dot"></span>
+          <span class="phase-dot"></span><span class="phase-dot"></span><span class="phase-dot"></span>
+          <span class="phase-dot"></span><span class="phase-dot"></span><span class="phase-dot"></span>
+        </div>
+        <span class="status-text">Phases 0–8 + visualization layer: complete</span>
+      </div>
+      <span class="status-text">IEEE conference paper drafted &middot; journal extension planned</span>
+    </div>
+
+    <div class="links-row reveal">
+      <a class="link-card" id="paper" href="#">
+        <svg class="link-icon" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><rect x="4" y="2" width="14" height="18" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M7 7h8M7 11h8M7 15h5" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span><span class="link-title">Read the paper</span><br><span class="link-sub">IEEE conference draft (placeholder link)</span></span>
+      </a>
+      <a class="link-card" id="github" href="#">
+        <svg class="link-icon" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M11 2a9 9 0 00-2.85 17.54c.45.08.61-.2.61-.43v-1.68c-2.5.54-3.03-1.2-3.03-1.2-.41-1.04-1-1.32-1-1.32-.82-.56.06-.55.06-.55.9.06 1.38.93 1.38.93.8 1.37 2.1.97 2.6.75.08-.58.31-.97.57-1.2-2-.23-4.1-1-4.1-4.44 0-.98.35-1.78.92-2.4-.09-.23-.4-1.15.09-2.4 0 0 .75-.24 2.46.92a8.5 8.5 0 014.48 0c1.71-1.16 2.46-.92 2.46-.92.49 1.25.18 2.17.09 2.4.57.62.92 1.42.92 2.4 0 3.45-2.1 4.2-4.1 4.43.32.28.6.82.6 1.66v2.46c0 .24.16.52.62.43A9 9 0 0011 2z" fill="currentColor"/></svg>
+        <span><span class="link-title">View on GitHub</span><br><span class="link-sub">Source, phases 0–8 (placeholder link)</span></span>
+      </a>
+    </div>
+
+    <footer>
+      <p class="author-line">Final-year B.E. CSE (Cyber Security) project &middot; Sathyabama Institute of Science and Technology</p>
+      <p>&copy; ForensIQ. Figures reported reflect the held-out evaluation split described above.</p>
+    </footer>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

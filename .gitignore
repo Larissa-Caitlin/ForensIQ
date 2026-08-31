@@ -1,0 +1,82 @@
+# Python environment
+venv/
+__pycache__/
+*.pyc
+
+# Cryptographic private key -- NEVER commit
+phase7/forensiq_phase7/keys/private/
+
+# Downloaded/generated artifacts scratch dir -- contains real raw CloudTrail
+# files (same account-identifying concern as phase1's ct-logs) plus leftover
+# debug dumps/screenshots, none of it a deliverable.
+logs/
+
+# Raw CloudTrail logs (account-identifying, high volume)
+phase1/ct-logs/
+phase1/ct-logs-final/
+phase1/ct-logs-global/
+phase1/sync-logs/
+
+# Calibration results / campaign metadata -- contain real AWS account ID +
+# IAM access key ID (not the secret key) from the Stratus Red Team lab
+# account, embedded in per-event records. Same account-identifying concern
+# as ct-logs above.
+phase1/calibration-results*.json
+phase1/calibration-log.txt
+phase1/campaign-manifest.jsonl
+
+# Large binary artifacts (graphs, checkpoints, caches)
+phase2/_events_cache.pkl
+phase2/_events_cache_v2.pkl
+
+# Normalized event/node data -- large (35MB, one file alone is 21MB) and,
+# like the raw ct-logs it's derived from, every record embeds the real AWS
+# account ID via raw_event_ref. Regenerable by rerunning phase2's
+# normalization step against the (also-excluded) raw logs.
+phase2/normalized/
+phase3/graph/graph.pt
+phase4/policy_checkpoint.pt
+phase4/policy_checkpoint_v2.pt
+phase5/hgnn_checkpoint_*.pt
+phase8/homogeneous_graph.pt
+
+# Working scratch files / debug output (underscore-prefixed by convention)
+**/_tmp_*
+**/_*.log
+**/_*.png
+**/_*.json
+!phase7/forensiq_phase7/custody_ledger.jsonl
+
+# Documented findings that back stated numbers -- keep tracked even though
+# they match the underscore-scratch pattern above.
+!phase8/_alharthi_10seed_results.json
+!phase8/_alharthi_diagnostics.json
+!phase8/_alharthi_heldout_results.json
+!phase8/_baseline_adediran_100_results.json
+!phase8/_baseline_adediran_results.json
+!phase8/_baseline_alharthi_results.json
+!phase8/_baseline_alharthi_results_seed123.json
+!phase8/_baseline_alharthi_results_seed42.json
+!phase8/_baseline_alharthi_results_seed7.json
+!phase8/_heldout_evaluation_summary.json
+!phase8/_heldout_setup_state.json
+!phase8/_heldout_true_label.json
+!phase3/graph/_build_summary_stats.json
+
+# Landing page build debug screenshots
+landing-page/_shot_*.png
+landing-page/_server.log
+
+# Regenerable API build cache (fingerprint-validated against ct-logs on
+# every restart -- see phase10/api/README.md) -- same category as the
+# already-excluded phase2 event caches.
+phase10/api/_cache/
+
+# Obsolete leftovers from the pre-app-frontend static report generator
+# (build_html.py / extract_incident_data.py), superseded by phase10/app +
+# the live API. Carry the account ID with no current purpose.
+phase10/incident_data.json
+phase10/forensiq_attack_graph_3abf44d8.html
+
+# Leftover listing artifact
+project_files.txt

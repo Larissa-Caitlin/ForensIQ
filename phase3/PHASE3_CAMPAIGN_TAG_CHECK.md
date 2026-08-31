@@ -1,0 +1,89 @@
+# Phase 3 Addendum: Embedded Stratus Campaign Tag Check
+
+Read-only follow-up to `PHASE3_FIELD_INVESTIGATION.md`. Determines whether the embedded `stratus-red-team_<uuid>` tag found in `user_agent` is safe to use as a feature, or whether it leaks ground-truth pass identity. `ground_truth.jsonl` was read (join only, per this task's explicit allowance) — not modified. `campaign-manifest.jsonl` untouched. No graph-construction code, no encoding decisions beyond the yes/no determination below.
+
+---
+
+## 1. Exact field and path
+
+The tag lives inside **`user_agent`** on `nodes_api_action.jsonl` records — there is no separate field for it. It appears as the literal substring `stratus-red-team_` followed by a 36-character UUID, embedded at different positions depending on which tool emitted the call:
+
+- Standalone: the entire `user_agent` value is `stratus-red-team_<uuid>` (Stratus's own direct API calls).
+- Bracketed: `[stratus-red-team_<uuid>]`.
+- Embedded mid-string inside a Terraform UA: `... aws-sdk-go/1.44.261 (go1.19.8; windows; amd64) stratus-red-team_<uuid> HashiCorp-terraform-exec/0.21.0`.
+- Embedded inside an AWS CLI UA via the SDK's `exec-env` token: `... exec-env/stratus-red-team_<uuid> ...`.
+
+Extraction regex used: `stratus-red-team_([0-9a-f-]{36})`. Total records with a match anywhere in `user_agent`: **14050**.
+
+## 2. 15 raw example values (full string, one per distinct tag, different records)
+
+| `node_id` (event_id) | Extracted tag | Full `user_agent` value |
+|---|---|---|
+| `4f89e9d9-8c9a-46da-9c75-209f9ce66d36` | `ba02f1c1-bdb8-48c2-962c-ae0669627b66` | `[APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; windows; amd64) stratus-red-team_ba02f1c1-bdb8-48c2-962c-ae0669627b66 HashiCorp-terraform-exec/0.21.0]` |
+| `72ae2b3b-12f4-460e-992d-4975d5d0b889` | `d337fc59-af9b-41af-a52a-d4cf4c424664` | `[stratus-red-team_d337fc59-af9b-41af-a52a-d4cf4c424664]` |
+| `069d436a-d858-48fb-9da7-a1d0346178c8` | `115c7e37-d6b2-4cf3-8c6d-9f626d0f3586` | `stratus-red-team_115c7e37-d6b2-4cf3-8c6d-9f626d0f3586` |
+| `05403f57-ae02-4c56-b1a5-bf3cb3afbb32` | `02a8ebbb-1b21-4175-aad9-f735afb0146d` | `stratus-red-team_02a8ebbb-1b21-4175-aad9-f735afb0146d` |
+| `8ddb5697-ba14-402a-9587-e76054d99b5b` | `75674323-c5d8-4ac9-a445-fc346a78fd3a` | `APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/dev (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go-v2/1.16.4 os/windows lang/go/1.17.6 md/GOOS/windows md/GOARCH/amd64 api/iam/1.18.4 stratus-red-team_75674323-c5d8-4ac9-a445-fc346a78fd3a HashiCorp-terraform-exec/0.21.0` |
+| `5b699a91-32a8-4b31-8a3e-ccf71cda03d4` | `63ee0301-f3ad-4af0-a5b3-6c739151e097` | `stratus-red-team_63ee0301-f3ad-4af0-a5b3-6c739151e097` |
+| `da68bcd3-48fd-476a-a9ff-d21562b1342a` | `913bc82c-23a9-41d1-8a82-efdc80139026` | `stratus-red-team_913bc82c-23a9-41d1-8a82-efdc80139026` |
+| `e41434c0-540d-4a37-bbc6-2df480db64cd` | `387b9790-81a7-446d-ad1b-eb987662f7c6` | `stratus-red-team_387b9790-81a7-446d-ad1b-eb987662f7c6` |
+| `677dabcc-5d7b-49ae-8a9d-500d28d02240` | `7a3cf4dc-e24a-46d6-a181-b8ed5df2dfa0` | `stratus-red-team_7a3cf4dc-e24a-46d6-a181-b8ed5df2dfa0` |
+| `b291975f-6f3b-4700-a013-ee3e70f91d87` | `f85e4bb0-4cd7-4cd3-87a3-c892d650c2bd` | `APN/1.0 HashiCorp/1.0 Terraform/1.3.10 (+https://www.terraform.io) terraform-provider-aws/4.67.0 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.261 (go1.19.8; windows; amd64) stratus-red-team_f85e4bb0-4cd7-4cd3-87a3-c892d650c2bd HashiCorp-terraform-exec/0.21.0` |
+| `25bf3b20-571d-466a-bdfb-ae80195b90e1` | `e6089697-7c2d-41df-83b4-ba4ed38fbed1` | `stratus-red-team_e6089697-7c2d-41df-83b4-ba4ed38fbed1` |
+| `5f48bb73-5ab7-4bc5-93d6-5be12fb8267b` | `c09f7b44-4b14-4eb9-9e26-415f52d0e297` | `stratus-red-team_c09f7b44-4b14-4eb9-9e26-415f52d0e297` |
+| `99c4935d-5d64-4959-a6b5-bcdbd275e51c` | `a0d678e8-6752-4e21-aadc-9cdf67fad129` | `stratus-red-team_a0d678e8-6752-4e21-aadc-9cdf67fad129` |
+| `73aebdb1-0756-46f5-89f2-bcb7fe18480d` | `ea3a3cf5-0bca-40f7-abdf-c732cd528d8f` | `stratus-red-team_ea3a3cf5-0bca-40f7-abdf-c732cd528d8f` |
+| `6f064ab7-84b1-4ea7-b9cf-c33768f692d4` | `9129bb8c-7c24-4317-a60e-2bcada6f6dec` | `stratus-red-team_9129bb8c-7c24-4317-a60e-2bcada6f6dec` |
+
+## 3. What the tag encodes
+
+**Not a static/constant string.** The literal prefix `stratus-red-team_` is constant (it is Stratus Red Team's own product/UA convention), but the 36-character UUID suffix varies per value — confirmed above by 15 distinct raw examples with 15 different UUIDs.
+
+**Not literally the same identifier as `pass_id`.** None of the 588 distinct tag UUIDs observed anywhere in the dataset match any of the 24 formal `pass_id` strings in `formal-pass-ids.json` character-for-character (0 overlap). This is a separate UUID scheme: `pass_id` is generated by `run_campaign.py` per formal pass; the embedded tag is generated internally by the Stratus Red Team tool itself, apparently per technique detonation, not per pass.
+
+**But it still correlates with pass identity, indirectly and strongly.** Restricting to the 2568 tagged records that fall inside a formal pass's detonate window (joined against `ground_truth.jsonl`): **174 distinct tags** map to **24 distinct formal `pass_id`s**. **0 of 174 tags** are shared across more than one `pass_id`; the remaining 174 are each observed under exactly one `pass_id` only. **24 of 24 pass_ids** used more than one distinct tag (expected: a formal pass runs multiple techniques, e.g. `contained:4` detonates 4 separate techniques, and Stratus mints a fresh execution UUID per technique detonation, not per pass).
+
+### Cross-pass sample (>=30 records, joined against `ground_truth.jsonl` pass windows)
+
+30 records sampled, spanning 24 distinct formal `pass_id`s:
+
+| `pass_id` | `node_id` (event_id) | `event_name` | Extracted tag |
+|---|---|---|---|
+| `02d11a1e-5f86-40fa-ace9-350218b1ed67` | `4e8388c7-9fe8-4b69-8d15-2806cb9392cc` | DescribeAccountAttributes | `d2d7cb74-58da-4a88-9ba2-9822afc0efd8` |
+| `22d60a84-7ed8-4818-ac86-c665506e69be` | `d9ec3cb5-55c4-4c36-b8f4-66968319282a` | DescribeAccountAttributes | `958c7950-6d0d-4e30-8605-0273d99d8f44` |
+| `2b3dd469-1b89-4c5c-8991-496e168df7ac` | `39f1a25e-3943-4149-81e9-6dfea5e6a197` | DescribeAccountAttributes | `ebe87911-2c53-49ac-9bc2-21d0a591846a` |
+| `2bad9ac8-acae-423f-8b09-6b1e39087f3b` | `9619e4b7-ab25-460c-b147-778b85c800ff` | DescribeAccountAttributes | `8b392f2b-974a-4765-9d45-b72fda6cf34a` |
+| `37d40043-3c26-4211-af02-5b5ea8884e1d` | `26ce7e36-2231-4c64-bd72-83cb6c005ba2` | DescribeAccountAttributes | `c08b057b-449b-49b1-accc-c93acf1b3893` |
+| `3abf44d8-3ad8-4293-a645-ca8674dd3c70` | `afa195df-9b53-42d8-90b5-5c3ec0088f7a` | DescribeAccountAttributes | `61ccfae2-54ee-45e9-9d0d-6480c03eca0e` |
+| `3ffce392-95ce-4559-a786-5d35e2b3c605` | `25ed3221-0b0d-4873-8322-59543d9da949` | DescribeAccountAttributes | `32d92123-7160-48fc-b61e-3c4c7bac5c05` |
+| `4acd1cc4-1d3c-4ca8-8b21-65f38cc2f9a8` | `5046acee-1e7a-44f8-bd3b-96817fe668a5` | DescribeAccountAttributes | `5a11d84f-26b3-4900-9539-ae0bbc7ea012` |
+| `4b50e67a-f8e9-4f72-b0cb-b250ea74a1c8` | `186a2d05-429c-4552-8f75-b0f2fd89fd33` | DescribeAccountAttributes | `07788e74-6f34-45e3-aa12-13c8d037b1d5` |
+| `534e3724-06f9-4093-862b-9a278150812c` | `f665ad5a-549d-41bc-bc42-52ea1dba3f08` | DescribeAccountAttributes | `12ce7b38-2e6f-450a-bf28-9b3d8d28a772` |
+| `61935815-0f3e-4012-8921-c64ac974c4fd` | `53fec2cf-ff34-4b6c-9133-d26d4a5bb835` | DescribeAccountAttributes | `05dd64ff-1f91-434c-99c7-e94ed0ed7ffb` |
+| `794cee0d-1793-4b40-a1b8-9444b007b097` | `dab47802-fa1d-460e-9f91-3b5f27eed1a3` | DescribeAccountAttributes | `16af3a92-796c-48be-8c88-ed4c4c26524f` |
+| `80850b51-15bc-42e1-b548-e5fc012353c9` | `33544210-fee2-4586-8387-b01b52497f28` | DescribeAccountAttributes | `0a2306a7-663c-43b8-9052-2a7dbbd2212a` |
+| `883597a6-3d3f-4da1-94a2-cc04cf8cd40d` | `f91cd307-0f4e-4929-8991-9a1b608583c4` | DescribeAccountAttributes | `2afd1e4a-c337-4670-aa3d-d9dcbda61208` |
+| `8bc379a5-1e32-41e6-9fdd-13e19ea2d207` | `8daddc63-f2d0-45b4-9c23-c803213f50c0` | DescribeAccountAttributes | `1ab6328f-dc6a-4203-a8a9-7751b6c7670f` |
+| `8ea794ca-3c50-489c-8d38-2ac3879e9812` | `7840908a-f75c-421a-88a1-2354a6b766e8` | DescribeAccountAttributes | `28421cbf-5456-4455-9a8b-aa9de80b8a4d` |
+| `900a3c88-6f11-43be-b948-9d19d1fc9a0d` | `5720a683-96fd-4fc2-b319-0db51b5594ec` | DescribeAccountAttributes | `5355b922-5345-4493-b1b0-ad41845f7290` |
+| `b2259869-8a1e-4ad6-8ef1-f3f2311f6215` | `9b917d0e-c614-4ac2-b1b8-7eefb53e7f81` | DescribeAccountAttributes | `aacb946b-5fd5-498d-9c78-57a2776c1616` |
+| `b3797aa3-cfbe-40be-ad31-71d0d821020f` | `108692a3-e4f8-44c9-992f-10cc04ce0ad2` | DescribeAccountAttributes | `e6ae90b0-38f4-4ae7-8be4-d516e09679d1` |
+| `b6203e8a-4271-4430-9300-cf398dcc1133` | `007cccf2-aabf-403f-8e92-1980e2912792` | DescribeAccountAttributes | `dd70bce2-e378-4889-8d14-01444624c0a4` |
+| `bd55e423-0cc9-4d23-a223-7684a3d2163c` | `99e6cdc6-0716-4be7-8f64-94d67003b24d` | DescribeAccountAttributes | `e216f52c-4378-40fa-aaeb-abe49f4ae385` |
+| `c03bae7d-d538-408c-9c99-39323ef437d3` | `a1d4c539-8a9c-44e9-a58a-1c3ad36d1fa5` | DescribeAccountAttributes | `2515401e-34a4-48eb-8110-698c83076100` |
+| `c6e353d0-25cc-4aa4-b78d-fc4908958b9b` | `40b1a9f9-ab26-44e4-ae01-b69a49ba7127` | DescribeAccountAttributes | `f9331c34-6de6-4642-8a15-ffa0b26f8a8b` |
+| `cc278148-c76e-4b07-85e7-f17edbed6d32` | `1d7a3005-1edb-4eba-884a-b6b48e29fea2` | DescribeAccountAttributes | `b952bfea-4374-48f1-ab39-91097aac1920` |
+| `02d11a1e-5f86-40fa-ace9-350218b1ed67` | `a2e7625d-e7b1-4012-a67e-e20fa1fe3f8a` | ConsoleLogin | `7d2e183b-8896-49eb-88db-6b6da152875b` |
+| `22d60a84-7ed8-4818-ac86-c665506e69be` | `3833dfcc-c450-4d32-94f4-74ae6e8d9136` | ConsoleLogin | `3fb4f1c1-1263-46a4-855d-30f1eb4c56f1` |
+| `2b3dd469-1b89-4c5c-8991-496e168df7ac` | `a1a92bb8-8f65-446b-b1b5-d9ca03c2fae7` | ConsoleLogin | `f25e1604-e2ce-4061-b7e2-234b676c7849` |
+| `2bad9ac8-acae-423f-8b09-6b1e39087f3b` | `2dd7421c-a12f-4ae9-9fd7-56228825e3b9` | ConsoleLogin | `6532cad7-fbfc-43b5-bd27-2cf174cdbecc` |
+| `37d40043-3c26-4211-af02-5b5ea8884e1d` | `3dd74d39-befe-45d4-8001-1761224ae018` | ConsoleLogin | `33b74f1e-72d4-4248-becb-b3940e6ccb4f` |
+| `3abf44d8-3ad8-4293-a645-ca8674dd3c70` | `16b7531c-52f2-4029-8516-a08385b73086` | ConsoleLogin | `d0d82bca-5672-4a07-a3af-8974c990643c` |
+
+Reading the table: within a single `pass_id`, all its rows in this sample carry the same tag when they belong to the same technique detonation, and a different tag when they belong to a different technique within that same pass. No tag observed under one `pass_id` in this sample recurs under a different `pass_id`.
+
+## 4. Conclusion
+
+**Tag is pass-identifying (technique-execution-identifying) — must not be used as a feature.**
+
+The UUID suffix is not a fixed product marker; it is Stratus Red Team's own per-technique-detonation execution ID, minted fresh for every attack technique run (formal or informal/pilot). Within the formal-pass-labeled subset, it does not repeat across different pass_ids in this sample, and it directly encodes which specific technique execution produced the event — an even finer-grained identifier than `pass_id` itself. A `user_agent`-derived feature (or any encoding of `user_agent` that preserves this substring, e.g. one-hot on raw value, hashing, or embedding without first stripping the tag) would let the model trivially memorize which events belong to a synthetic attack execution, which is exactly the `pass_id` / `is_synthetic_pass_event` leakage the project's ground-truth boundary is designed to prevent. Any `user_agent`-based encoding used in Phase 3 must strip or generalize this token first (e.g. collapse to the tool-category labels from `PHASE3_FIELD_INVESTIGATION.md` section 1b — `terraform`, `stratus_direct`, `aws_cli`, etc. — none of which retain the per-technique UUID) rather than using raw or lightly-normalized `user_agent` values directly.

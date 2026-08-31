@@ -1,0 +1,326 @@
+{
+  "test_batch_size": 20,
+  "test_batch_cost_usd": 1.1602635000000003,
+  "full_population_size": 4496,
+  "projected_full_cost_usd": 260.82723480000004,
+  "predictions": {
+    "00f58e2c-ae48-4c9d-80c9-00294595d868": {
+      "technique_id": "T1552.005",
+      "technique_confidence": 0.82,
+      "resolution_path": "adediran_classified",
+      "query": "EC2 instance credential theft via IAM role assumption and Systems Manager agent communication",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1580",
+        "T1078.004"
+      ],
+      "rationale": "The event carries the hardcoded assumed-role name \"stratus-red-team-ec2-steal-credentials-role\" unique to T1552.005, observed in an SSM UpdateInstanceInformation call from the EC2 instance's IAM role \u2014 a strong match to the credential-theft technique's stage-1 SSM footprint, though confidence is not higher because this single event doesn't yet show the follow-up credential access calls (sts:GetCallerIdentity + ec2:DescribeInstances) that would confirm the full attack sequence.",
+      "cost_usd": 0.1023923,
+      "error": null
+    },
+    "9ace00dc-4cbd-4562-ae5f-f7e51dc781c8": {
+      "technique_id": "T1580",
+      "technique_confidence": 0.96,
+      "resolution_path": "adediran_classified",
+      "query": "IAM account enumeration and reconnaissance from EC2 instance role",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "Event uses hardcoded assumed-role name 'stratus-red-team-ec2-enumerate-role' (unique to T1580), calls GetAccountSummary (part of T1580's 9-call discovery sequence), executed from EC2 instance role with stratus-red-team execution signature; role name alone is the documented reliable discriminator between T1580 and T1552.005.",
+      "cost_usd": 0.068239,
+      "error": null
+    },
+    "16536bcf-8c30-4f58-bbbb-4f171c171784": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 GetObject operation retrieving compressed archive files from S3 bucket for potential data exfiltration",
+      "retrieved_ids": [
+        "T1485",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "The event is a single s3:GetObject read operation retrieving a compressed file, which is ordinary S3 activity. T1485 describes data destruction (DeleteObject calls), T1552.005 describes credential theft via SSM/instance metadata (no SSM present), and T1078.004 describes console login without MFA (this is an API call, not a console login). None of the three techniques describe S3 data retrieval, making this fundamentally inconsistent with all candidates.",
+      "cost_usd": 0.0723023,
+      "error": null
+    },
+    "30711667-9e39-429b-af2a-3aa3afecdd4b": {
+      "technique_id": "T1580",
+      "technique_confidence": 0.88,
+      "resolution_path": "adediran_classified",
+      "query": "EC2 instance using assumed IAM role to call GetCallerIdentity for AWS account and identity enumeration",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "The assumed role name 'stratus-red-team-ec2-enumerate-role' is the definitive distinguishing signal for T1580 Cloud Infrastructure Discovery (versus T1552.005's steal-credentials-role); combined with GetCallerIdentity being the first of the 9-call discovery sequence and EC2 instance credential delivery, this event is consistent with T1580 enumeration activity.",
+      "cost_usd": 0.043898599999999996,
+      "error": null
+    },
+    "65414b18-c669-4063-9e94-767d0d8a3273": {
+      "technique_id": null,
+      "technique_confidence": 0.92,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 data retrieval and exfiltration using IAM user credentials",
+      "retrieved_ids": [
+        "T1078.004",
+        "T1552.005",
+        "T1136.003"
+      ],
+      "rationale": "This event is an S3 GetObject operation using valid IAM credentials. None of the three retrieved techniques describe S3 data retrieval: T1078.004 is console login without MFA, T1552.005 is EC2 instance metadata credential theft (with specific SSM and follow-up API calls), and T1136.003 is backdoor IAM user creation. A single S3 read operation does not match any of these techniques' documented attack patterns.",
+      "cost_usd": 0.0720115,
+      "error": null
+    },
+    "9ed622bd-6569-4a0d-b10c-a93cc8627b44": {
+      "technique_id": "T1580",
+      "technique_confidence": 0.88,
+      "resolution_path": "adediran_classified",
+      "query": "EC2 instance using assumed IAM role credentials to enumerate AWS caller identity via GetCallerIdentity STS API",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "The event uses the hardcoded assumed role name \"stratus-red-team-ec2-enumerate-role\" which is the primary distinguishing signal for T1580 (not T1552.005's \"steal-credentials-role\"), combined with EC2 instance credential delivery and a GetCallerIdentity read-only API call that initiates the discovery sequence.",
+      "cost_usd": 0.0467156,
+      "error": null
+    },
+    "3248d307-015a-4a56-9b65-eb45420f3521": {
+      "technique_id": "T1552.005",
+      "technique_confidence": 0.88,
+      "resolution_path": "adediran_classified",
+      "query": "EC2 instance credential theft and abuse through assumed role exploitation",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1580",
+        "T1078.004"
+      ],
+      "rationale": "The event's assumed role name \"stratus-red-team-ec2-steal-credentials-role\" exactly matches the hardcoded role name documented for T1552.005's credential theft attack, and is the reliable distinguishing signal between T1552.005 and the similar SSM-based T1580 discovery technique.",
+      "cost_usd": 0.0440749,
+      "error": null
+    },
+    "815eb2a6-bf72-48ab-8539-5f2275626967": {
+      "technique_id": null,
+      "technique_confidence": 0.78,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 object deletion via IAM user credentials for potential data destruction or ransomware scenario",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1136.003"
+      ],
+      "rationale": "A single s3:DeleteObject call does not match T1485's detonation pattern, which requires s3:ListObjectVersions enumeration followed by dozens of rapid sequential DeleteObject calls and a ransom-note PutObject. While the bucket name and test context are suggestive, this isolated event lacks the enumeration and bulk deletion mechanics that characterize the technique. The other retrieved techniques are event-type mismatches (console login and IAM user creation, respectively).",
+      "cost_usd": 0.0683888,
+      "error": null
+    },
+    "b13d0aeb-5dc1-4e9d-80e1-06b65cb7ced4": {
+      "technique_id": null,
+      "technique_confidence": 0.78,
+      "resolution_path": "adediran_no_match",
+      "query": "EC2 instance assuming role to exfiltrate or misuse credentials via Systems Manager",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1580",
+        "T1078.004"
+      ],
+      "rationale": "UpdateInstanceInformation is routine SSM agent heartbeat activity lacking the specific attack stages (SendCommand/GetCommandInvocation/DescribeInstanceInformation for stage 1, or sts:GetCallerIdentity/ec2:DescribeInstances for stage 2) that would confirm T1552.005 exploitation; the technique itself acknowledges SSM events alone without these signals may be ordinary EC2 administration.",
+      "cost_usd": 0.0402144,
+      "error": null
+    },
+    "f20b4d43-fa21-417b-a24f-31c186144c31": {
+      "technique_id": null,
+      "technique_confidence": 0.88,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 object retrieval and data exfiltration via IAM credentials",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1485",
+        "T1078.004"
+      ],
+      "rationale": "This is a straightforward S3 GetObject read operation using valid IAM credentials; none of the three retrieved techniques match this pattern (T1552.005 involves credential theft not usage, T1485 involves data destruction not retrieval, T1078.004 involves console login not S3 API calls).",
+      "cost_usd": 0.0672228,
+      "error": null
+    },
+    "22374b6e-528f-4c11-9016-a3b4e6c0b27a": {
+      "technique_id": null,
+      "technique_confidence": 0.92,
+      "resolution_path": "adediran_no_match",
+      "query": "EC2 instance launch with IAM instance profile attachment for privilege escalation and enumeration",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "Event is a failed EC2 instance launch attempt, not execution of any retrieved technique. T1580 and T1552.005 both require specific post-compromise API calls from assumed roles under SSM; this event shows neither. T1078.004 requires ConsoleLogin events. The suspicious naming suggests attack infrastructure setup intent, but the actual event is client-side validation failure unrelated to attack technique execution.",
+      "cost_usd": 0.0481761,
+      "error": null
+    },
+    "1552f2f0-6d7b-4022-a35f-083762843d0d": {
+      "technique_id": null,
+      "technique_confidence": 0.97,
+      "resolution_path": "adediran_no_match",
+      "query": "AWS EC2 route table enumeration and network infrastructure discovery via DescribeRouteTables API",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "This is ordinary Terraform infrastructure management by an IAM user querying EC2 route tables\u2014not part of any attack pattern. The direct IAMUser identity (not assumed role), Terraform user agent, and single targeted read-only call rule out T1580 and T1552.005; eventSource=ec2.amazonaws.com rules out T1078.004.",
+      "cost_usd": 0.04098689999999999,
+      "error": null
+    },
+    "23d74ddb-5e34-4fdf-ada7-c3d71ae379ea": {
+      "technique_id": null,
+      "technique_confidence": 0.97,
+      "resolution_path": "adediran_no_match",
+      "query": "VPC networking resource creation including security group, network ACL, and route table modifications",
+      "retrieved_ids": [
+        "T1078.004",
+        "T1580",
+        "T1552.005"
+      ],
+      "rationale": "Event is an internal AWS service resource-creation action (invokedBy=ec2.amazonaws.com, eventSource=ec2.amazonaws.com), not a console login (T1078.004), discovery reconnaissance pattern (T1580), or credential theft sequence (T1552.005); matches none of the three retrieved techniques.",
+      "cost_usd": 0.06238869999999999,
+      "error": null
+    },
+    "b8264c62-c60e-34e5-8ebb-47a57dfe1b63": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "CloudTrail log tampering and S3 audit bucket modification techniques",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1552.005"
+      ],
+      "rationale": "This is legitimate CloudTrail service activity writing audit logs to its designated S3 bucket; userIdentity confirms AWSService origin, no attack indicators present (no deletes, no console login, no credential theft), and the log file format is properly formatted\u2014ordinary background AWS activity despite matching the search query's topic of audit bucket modifications.",
+      "cost_usd": 0.0689399,
+      "error": null
+    },
+    "9d7d332a-2f1b-4d44-93f2-362d67dc8ff4": {
+      "technique_id": null,
+      "technique_confidence": 0.98,
+      "resolution_path": "adediran_no_match",
+      "query": "EC2 DescribeTags API call for enumerating instance metadata and tags",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1136.003"
+      ],
+      "rationale": "Single read-only DescribeTags call from direct IAMUser (forensiq-dev), not from assumed role, with no SSM involvement, and Terraform in userAgent indicates ordinary infrastructure-as-code activity unrelated to any of the three retrieved attack techniques.",
+      "cost_usd": 0.0680184,
+      "error": null
+    },
+    "9356afe7-686b-3ba6-9462-950673e50931": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 PutObject operation writing encrypted objects to CloudTrail audit logs bucket",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1580"
+      ],
+      "rationale": "Event is normal CloudTrail service operation writing audit logs to its designated bucket; not consistent with data destruction (T1485), console login without MFA (T1078.004), or infrastructure discovery via SSM (T1580).",
+      "cost_usd": 0.06976550000000001,
+      "error": null
+    },
+    "2493a2de-f7b9-40dc-acbe-b38daf0cb8b0": {
+      "technique_id": null,
+      "technique_confidence": 0.85,
+      "resolution_path": "adediran_no_match",
+      "query": "Querying EC2 instance disableApiStop attribute to discover API stop protection status.",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1136.003"
+      ],
+      "rationale": "Single read-only DescribeInstanceAttribute call by an IAMUser querying instance disableApiStop attribute does not match any technique: not the 9-call enumerate pattern (T1580), not SSM-delivered credential theft (T1552.005), and not IAM user creation (T1136.003). Consistent with ordinary Terraform-based infrastructure management.",
+      "cost_usd": 0.0410934,
+      "error": null
+    },
+    "bd1686e3-2f4d-4906-9e4f-f5ad85209c27": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 object tag enumeration for reconnaissance and sensitive data identification",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1580"
+      ],
+      "rationale": "This is a single read-only GetObjectTagging operation via Terraform on a specific S3 object that does not match any retrieved technique\u2014T1485 (destructive operations), T1078.004 (console login), or T1580 (EC2 discovery pattern via SSM)\u2014and represents ordinary infrastructure-as-code activity.",
+      "cost_usd": 0.0445507,
+      "error": null
+    },
+    "ec3b907c-55dd-4abf-90e6-a7d8fbd7b742": {
+      "technique_id": null,
+      "technique_confidence": 0.92,
+      "resolution_path": "adediran_no_match",
+      "query": "EC2 network interface enumeration and reconnaissance through DescribeNetworkInterfaces API",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1136.003"
+      ],
+      "rationale": "Single read-only DescribeNetworkInterfaces call by IAMUser via Terraform from external IP matches none of the attack patterns: not the 9-call SSM-delivered sequence of T1580, not the credential-theft + 2-call pattern of T1552.005, not the IAM user creation sequence of T1136.003; consistent with ordinary infrastructure-as-code management.",
+      "cost_usd": 0.0395716,
+      "error": null
+    },
+    "c7912bd0-04b6-3f24-9e24-f804a4176b76": {
+      "technique_id": "T1580",
+      "technique_confidence": 0.98,
+      "resolution_path": "adediran_classified",
+      "query": "EC2 instance assuming an IAM role to perform enumeration operations",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "The event shows an EC2 instance (via ec2.amazonaws.com service principal) assuming the exact hardcoded role \"stratus-red-team-ec2-enumerate-role\", which is the definitive setup call for T1580's discovery sequence; the assumed-role name is the explicit distinguishing signal documented for this technique.",
+      "cost_usd": 0.0513121,
+      "error": null
+    }
+  },
+  "metrics": {
+    "raw": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 5,
+      "precision": 0.8333333333333334,
+      "recall": 0.5,
+      "f1": 0.625,
+      "n_universe": 20,
+      "n_ground_truth_positive": 10,
+      "detail_counts": {
+        "tp": 5,
+        "fp_wrong_technique": 0,
+        "fp_on_negative": 1,
+        "fn_not_predicted": 0,
+        "fn_unresolved": 5
+      }
+    },
+    "identity_filtered": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 5,
+      "precision": 0.8333333333333334,
+      "recall": 0.5,
+      "f1": 0.625,
+      "n_universe": 20,
+      "n_ground_truth_positive": 10,
+      "detail_counts": {
+        "tp": 5,
+        "fp_wrong_technique": 0,
+        "fp_on_negative": 1,
+        "fn_not_predicted": 0,
+        "fn_unresolved": 5
+      }
+    },
+    "n_ground_truth_positive_excluded_by_identity_filter": 0,
+    "baseline_comparability": "Node-identification (this metric) is the ONLY axis Alharthi (2024) has any counterpart for (binary TP/FP log classifier, no precision/recall/F1 formula defined there, evaluated only qualitatively). No threshold applied here -- measured values only."
+  }
+}

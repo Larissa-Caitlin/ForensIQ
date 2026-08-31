@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ForensIQ — Reconstructed Attack Graph (Training Incident 3abf44d8)</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<style>
+  :root {
+    --surface:        #fcfcfb;
+    --page:           #f4f3f0;
+    --ink:            #0b0b0b;
+    --ink-secondary:  #52514e;
+    --ink-muted:      #898781;
+    --hairline:       #e1e0d9;
+    --border:         rgba(11,11,11,0.12);
+    --panel-shadow:   0 2px 10px rgba(11,11,11,0.08);
+
+    --tech-t1078004:  #2a78d6; /* blue   -- Valid Accounts: Cloud Accounts */
+    --tech-t1580:     #eb6834; /* orange -- Cloud Infrastructure Discovery */
+    --tech-t1552005:  #1baf7a; /* aqua   -- Unsecured Credentials: Cloud Instance Metadata API */
+    --tech-t1485:     #eda100; /* yellow -- Data Destruction */
+    --entity-fill:    #ffffff;
+    --entity-stroke:  #9c9a92;
+
+    --hub-timestamp:  #9c9a92;
+    --hub-burst:      #eb6834;
+    --hub-dot:        #2a78d6;
+    --hub-tdp:        #b8860b;
+
+    --edge-context:   #c3c2b7;
+    --edge-member:    #d8d6cd;
+    --edge-sequence:  #3a3a38;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: var(--page);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    overflow: hidden;
+  }
+
+  #app { position: relative; width: 100vw; height: 100vh; }
+
+  svg#graph { width: 100%; height: 100%; background: var(--surface); cursor: grab; }
+  svg#graph.grabbing { cursor: grabbing; }
+
+  header.banner {
+    position: absolute; top: 0; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+    padding: 10px 18px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--hairline);
+    z-index: 20;
+  }
+  header.banner h1 {
+    font-size: 15px; font-weight: 650; margin: 0; letter-spacing: 0.01em;
+  }
+  header.banner .sub {
+    font-size: 12px; color: var(--ink-secondary); margin-top: 2px;
+  }
+  .training-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase;
+    color: #0d6b0d; background: #e6f4e6; border: 1px solid #b9dfb9;
+    padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  .training-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: #0d6b0d; }
+
+  #legend {
+    position: absolute; top: 62px; left: 12px; z-index: 15;
+    width: 250px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--panel-shadow);
+    padding: 12px 14px 14px;
+    font-size: 11.5px;
+    color: var(--ink-secondary);
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+  }
+  #legend h2 {
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--ink-muted); margin: 12px 0 6px; font-weight: 650;
+  }
+  #legend h2:first-child { margin-top: 0; }
+  .legend-row { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
+  .legend-row .lbl { color: var(--ink); font-size: 11.5px; }
+  .swatch { flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%; }
+  .shape-swatch { flex: 0 0 auto; }
+  .line-swatch { flex: 0 0 auto; width: 22px; height: 0; border-top-width: 2px; border-top-style: solid; }
+  .checkbox-row { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+  .checkbox-row input { margin: 0; }
+  .legend-note { font-size: 10.5px; color: var(--ink-muted); line-height: 1.4; margin-top: 4px; }
+
+  #detail-panel {
+    position: absolute; top: 62px; right: 12px; z-index: 15;
+    width: 300px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--panel-shadow);
+    padding: 14px 16px;
+    font-size: 12px;
+    display: none;
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+  }
+  #detail-panel.open { display: block; }
+  #detail-panel .close-btn {
+    position: absolute; top: 8px; right: 10px; cursor: pointer;
+    color: var(--ink-muted); font-size: 16px; line-height: 1; border: none; background: none;
+  }
+  #detail-panel h3 { margin: 0 0 2px; font-size: 13.5px; }
+  #detail-panel .id-line { font-size: 10px; color: var(--ink-muted); word-break: break-all; margin-bottom: 10px; }
+  #detail-panel dl { margin: 0; }
+  #detail-panel dt { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); margin-top: 8px; }
+  #detail-panel dd { margin: 1px 0 0; font-size: 12.5px; color: var(--ink); }
+  #detail-panel .conf-bar-track { background: var(--hairline); border-radius: 3px; height: 6px; margin-top: 4px; overflow: hidden; }
+  #detail-panel .conf-bar-fill { height: 100%; border-radius: 3px; background: var(--ink); }
+
+  #tooltip {
+    position: absolute; z-index: 30; pointer-events: none;
+    background: var(--ink); color: #fff;
+    padding: 6px 9px; border-radius: 6px; font-size: 11.5px;
+    max-width: 260px; line-height: 1.35;
+    opacity: 0; transition: opacity 0.08s ease;
+  }
+  #tooltip strong { font-weight: 650; }
+  #tooltip .muted { color: #c9c9c6; }
+
+  #footer-hint {
+    position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+    z-index: 15; font-size: 11px; color: var(--ink-muted);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 999px; padding: 5px 14px;
+    box-shadow: var(--panel-shadow);
+  }
+
+  .node-label {
+    font-size: 9px; fill: var(--ink-secondary); pointer-events: none;
+    font-weight: 600;
+  }
+  .step-label { font-size: 10px; fill: var(--ink-muted); pointer-events: none; text-anchor: middle; }
+</style>
+</head>
+<body>
+<div id="app">
+  <svg id="graph"></svg>
+
+  <header class="banner">
+    <div>
+      <h1>ForensIQ — Reconstructed Attack Graph</h1>
+      <div class="sub">Incident <span id="pid-label"></span> &middot; nodes colored by MITRE technique &middot; sequence follows Phase 6 <code>ordering_position</code></div>
+    </div>
+    <span class="training-badge"><span class="dot"></span>Training set — not held-out</span>
+  </header>
+
+  <div id="legend">
+    <h2>MITRE technique (node fill)</h2>
+    <div id="legend-techniques"></div>
+
+    <h2>Node type (shape)</h2>
+    <div id="legend-shapes"></div>
+
+    <h2>Resolution path (node border)</h2>
+    <div class="legend-row"><span class="shape-swatch"><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="none" stroke="#0b0b0b" stroke-width="2"/></svg></span><span class="lbl">deterministic (MITRE lookup table)</span></div>
+    <div class="legend-row"><span class="shape-swatch"><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="none" stroke="#0b0b0b" stroke-width="2" stroke-dasharray="2,2"/></svg></span><span class="lbl">rag_fallback (RAG-resolved)</span></div>
+
+    <h2>Sequence step marker (ordering_source)</h2>
+    <div id="legend-hubs"></div>
+
+    <h2>Edges</h2>
+    <div class="legend-row"><span class="line-swatch" style="border-color: var(--edge-sequence); border-top-width:2.5px;"></span><span class="lbl">causal sequence (ordering_position)</span></div>
+    <div class="legend-row"><span class="line-swatch" style="border-color: var(--edge-context); border-top-style: dashed;"></span><span class="lbl">structural context (PERFORMED_BY / TARGETS / ISSUED_IN / CREATES)</span></div>
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="toggle-context" checked>
+      <label for="toggle-context" class="lbl">Show structural context edges</label>
+    </div>
+    <div class="checkbox-row">
+      <input type="checkbox" id="toggle-labels" checked>
+      <label for="toggle-labels" class="lbl">Show event-name labels</label>
+    </div>
+
+    <p class="legend-note">Drag to pan, scroll to zoom, drag a node to reposition it. Click any node for full detail; hover for a quick summary.</p>
+  </div>
+
+  <div id="detail-panel">
+    <button class="close-btn" id="detail-close">&times;</button>
+    <h3 id="detail-title"></h3>
+    <div class="id-line" id="detail-id"></div>
+    <dl id="detail-body"></dl>
+  </div>
+
+  <div id="tooltip"></div>
+
+  <div id="footer-hint">Force-directed layout &middot; left→right = chronological sequence position &middot; 3abf44d8-3ad8-4293-a645-ca8674dd3c70</div>
+</div>
+
+<script>
+const DATA = __INCIDENT_DATA_JSON__;
+
+document.getElementById('pid-label').textContent = DATA.pass_id;
+
+const TECHNIQUE_COLOR = {
+  'T1078.004': 'var(--tech-t1078004)',
+  'T1580':     'var(--tech-t1580)',
+  'T1552.005': 'var(--tech-t1552005)',
+  'T1485':     'var(--tech-t1485)',
+};
+const TECHNIQUE_NAME = {};
+DATA.api_action_nodes.forEach(n => { TECHNIQUE_NAME[n.technique_id] = n.technique_name; });
+
+const HUB_COLOR = {
+  timestamp: 'var(--hub-timestamp)',
+  burst_unordered: 'var(--hub-burst)',
+  delivery_order_tiebreak: 'var(--hub-dot)',
+  technique_documented_precedence: 'var(--hub-tdp)',
+};
+const HUB_LABEL = {
+  timestamp: 'timestamp (unambiguous)',
+  burst_unordered: 'burst_unordered (simultaneous cluster)',
+  delivery_order_tiebreak: 'delivery_order_tiebreak',
+  technique_documented_precedence: 'technique_documented_precedence',
+};
+
+const SYMBOL_BY_TYPE = {
+  api_action: d3.symbolCircle,
+  iam_principal: d3.symbolSquare,
+  session: d3.symbolTriangle,
+  s3_bucket: d3.symbolDiamond,
+  ec2_instance: d3.symbolStar,
+};
+const TYPE_LABEL = {
+  api_action: 'API action (classified event)',
+  iam_principal: 'IAM principal',
+  session: 'Session',
+  s3_bucket: 'S3 bucket',
+  ec2_instance: 'EC2 instance',
+};
+
+// ---------------------------------------------------------------------
+// Build legend
+// ---------------------------------------------------------------------
+const legendTechEl = document.getElementById('legend-techniques');
+Object.keys(TECHNIQUE_COLOR).forEach(t => {
+  const row = document.createElement('div');
+  row.className = 'legend-row';
+  row.innerHTML = `<span class="swatch" style="background:${TECHNIQUE_COLOR[t]}"></span><span class="lbl">${t} — ${TECHNIQUE_NAME[t]}</span>`;
+  legendTechEl.appendChild(row);
+});
+
+const legendShapeEl = document.getElementById('legend-shapes');
+Object.keys(SYMBOL_BY_TYPE).forEach(t => {
+  const gen = d3.symbol().type(SYMBOL_BY_TYPE[t]).size(90);
+  const row = document.createElement('div');
+  row.className = 'legend-row';
+  row.innerHTML = `<span class="shape-swatch"><svg width="16" height="16"><g transform="translate(8,8)"><path d="${gen()}" fill="#6b6a65"></path></g></svg></span><span class="lbl">${TYPE_LABEL[t]}</span>`;
+  legendShapeEl.appendChild(row);
+});
+
+const legendHubEl = document.getElementById('legend-hubs');
+Object.keys(HUB_COLOR).forEach(s => {
+  const row = document.createElement('div');
+  row.className = 'legend-row';
+  row.innerHTML = `<span class="swatch" style="background:${HUB_COLOR[s]}; border-radius:3px;"></span><span class="lbl">${HUB_LABEL[s]}</span>`;
+  legendHubEl.appendChild(row);
+});
+
+// ---------------------------------------------------------------------
+// Build node/edge model
+// ---------------------------------------------------------------------
+const positions = [...new Set(DATA.api_action_nodes.map(n => n.ordering_position))].sort((a,b) => a-b);
+const hubNodes = positions.map(p => {
+  const members = DATA.api_action_nodes.filter(n => n.ordering_position === p);
+  return {
+    id: 'hub-' + p,
+    kind: 'hub',
+    position: p,
+    ordering_source: members[0].ordering_source,
+    member_count: members.length,
+  };
+});
+
+const apiNodes = DATA.api_action_nodes.map(n => ({ ...n, kind: 'api_action' }));
+const entityNodes = DATA.entity_nodes.map(n => ({ ...n, kind: 'entity' }));
+const allNodes = [...hubNodes, ...apiNodes, ...entityNodes];
+
+const sequenceLinks = [];
+for (let i = 0; i < positions.length - 1; i++) {
+  sequenceLinks.push({ source: 'hub-' + positions[i], target: 'hub-' + positions[i+1], kind: 'sequence', step: positions[i+1] });
+}
+const memberLinks = apiNodes.map(n => ({ source: n.id, target: 'hub-' + n.ordering_position, kind: 'member' }));
+const contextLinks = DATA.context_edges.map(e => ({ source: e.source, target: e.target, kind: 'context', edge_type: e.edge_type }));
+
+// ---------------------------------------------------------------------
+// Layout / simulation
+// ---------------------------------------------------------------------
+const svg = d3.select('#graph');
+const width = () => window.innerWidth;
+const height = () => window.innerHeight;
+
+const zoomLayer = svg.append('g').attr('id', 'zoom-layer');
+svg.call(d3.zoom().scaleExtent([0.3, 4]).on('zoom', (ev) => {
+  zoomLayer.attr('transform', ev.transform);
+}));
+svg.on('mousedown.grab', () => svg.classed('grabbing', true));
+svg.on('mouseup.grab', () => svg.classed('grabbing', false));
+
+const xScale = d3.scaleLinear()
+  .domain([positions[0], positions[positions.length - 1]]);
+
+function computeXScale() {
+  const leftMargin = 300; // clears the fixed legend panel (~260px wide) so step 0 isn't hidden under it
+  const rightMargin = 90;
+  xScale.range([leftMargin, Math.max(width() - rightMargin, leftMargin + 400)]);
+}
+computeXScale();
+
+hubNodes.forEach(h => { h.fx = xScale(h.position); h.fy = height() / 2; });
+apiNodes.forEach(n => { n.x = xScale(n.ordering_position) + (Math.random() - 0.5) * 40; n.y = height() / 2 + (Math.random() - 0.5) * 200; });
+entityNodes.forEach(n => { n.x = width() / 2 + (Math.random() - 0.5) * 200; n.y = height() / 2 + (Math.random() - 0.5) * 300; });
+
+const linkForce = d3.forceLink([...sequenceLinks, ...memberLinks, ...contextLinks])
+  .id(d => d.id)
+  .distance(l => l.kind === 'sequence' ? 60 : (l.kind === 'member' ? 30 : 55))
+  .strength(l => l.kind === 'sequence' ? 0 : (l.kind === 'member' ? 0.55 : 0.15));
+
+const sim = d3.forceSimulation(allNodes)
+  .force('link', linkForce)
+  .force('charge', d3.forceManyBody().strength(d => d.kind === 'hub' ? 0 : (d.kind === 'entity' ? -110 : -55)))
+  .force('collide', d3.forceCollide().radius(d => d.kind === 'hub' ? 4 : (d.kind === 'entity' ? 17 : 11)).iterations(3))
+  .force('x', d3.forceX(d => d.kind === 'api_action' ? xScale(d.ordering_position) : (width()/2)).strength(d => d.kind === 'api_action' ? 0.45 : (d.kind === 'hub' ? 0 : 0.02)))
+  .force('y', d3.forceY(height() / 2).strength(d => d.kind === 'hub' ? 0 : 0.02))
+  .alpha(1)
+  .alphaDecay(0.015);
+
+// ---------------------------------------------------------------------
+// Draw
+// ---------------------------------------------------------------------
+const defs = svg.append('defs');
+defs.append('marker')
+  .attr('id', 'arrow-sequence')
+  .attr('viewBox', '0 -5 10 10')
+  .attr('refX', 9).attr('refY', 0)
+  .attr('markerWidth', 7).attr('markerHeight', 7)
+  .attr('orient', 'auto')
+  .append('path').attr('d', 'M0,-5L10,0L0,5').attr('fill', 'var(--edge-sequence)');
+
+const contextLinkSel = zoomLayer.append('g').attr('class', 'context-links')
+  .selectAll('line').data(contextLinks).join('line')
+  .attr('stroke', 'var(--edge-context)')
+  .attr('stroke-width', 1)
+  .attr('stroke-dasharray', '3,3')
+  .attr('opacity', 0.55);
+
+const memberLinkSel = zoomLayer.append('g').attr('class', 'member-links')
+  .selectAll('line').data(memberLinks).join('line')
+  .attr('stroke', 'var(--edge-member)')
+  .attr('stroke-width', 1)
+  .attr('opacity', 0.6);
+
+const sequenceLinkSel = zoomLayer.append('g').attr('class', 'sequence-links')
+  .selectAll('line').data(sequenceLinks).join('line')
+  .attr('stroke', 'var(--edge-sequence)')
+  .attr('stroke-width', 2.5)
+  .attr('marker-end', 'url(#arrow-sequence)')
+  .attr('opacity', 0.85);
+
+const stepLabelSel = zoomLayer.append('g').attr('class', 'step-labels')
+  .selectAll('text').data(hubNodes).join('text')
+  .attr('class', 'step-label')
+  .text(d => 'step ' + d.position);
+
+const hubSel = zoomLayer.append('g').attr('class', 'hubs')
+  .selectAll('circle').data(hubNodes).join('circle')
+  .attr('r', d => 4 + Math.min(d.member_count, 20) * 0.6)
+  .attr('fill', d => HUB_COLOR[d.ordering_source])
+  .attr('stroke', '#fff').attr('stroke-width', 1.2)
+  .attr('opacity', 0.9);
+
+function symbolPath(d) {
+  const t = SYMBOL_BY_TYPE[d.node_type] || d3.symbolCircle;
+  const size = d.node_type === 'api_action' ? 130 : 170;
+  return d3.symbol().type(t).size(size)();
+}
+
+const nodeSel = zoomLayer.append('g').attr('class', 'nodes')
+  .selectAll('g.node')
+  .data([...apiNodes, ...entityNodes])
+  .join('g')
+  .attr('class', 'node')
+  .style('cursor', 'pointer')
+  .call(d3.drag()
+    .on('start', (ev, d) => { if (!ev.active) sim.alphaTarget(0.25).restart(); d.fx = d.x; d.fy = d.y; })
+    .on('drag', (ev, d) => { d.fx = ev.x; d.fy = ev.y; })
+    .on('end', (ev, d) => { if (!ev.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
+
+nodeSel.append('path')
+  .attr('d', symbolPath)
+  .attr('fill', d => d.kind === 'entity' ? 'var(--entity-fill)' : TECHNIQUE_COLOR[d.technique_id])
+  .attr('stroke', d => d.kind === 'entity' ? 'var(--entity-stroke)' : '#0b0b0b')
+  .attr('stroke-width', d => d.kind === 'entity' ? 1.4 : 1.8)
+  .attr('stroke-dasharray', d => d.kind === 'api_action' && d.resolution_path === 'rag_fallback' ? '2,2' : null);
+
+// Burst clusters (ordering_source='burst_unordered') repeat the same
+// event_name many times at one step -- labeling every member turns into
+// unreadable overlapping text, so only entities, singleton steps, and
+// non-burst api_action nodes get a persistent label; burst members still
+// get their event_name on hover/click.
+const eventLabelSel = nodeSel.append('text')
+  .attr('class', 'node-label')
+  .attr('dy', -11)
+  .attr('text-anchor', 'middle')
+  .text(d => d.kind === 'api_action' ? d.event_name : d.label)
+  .attr('display', d => (d.kind === 'api_action' && d.ordering_source === 'burst_unordered') ? 'none' : null);
+
+// ---------------------------------------------------------------------
+// Tooltip + detail panel
+// ---------------------------------------------------------------------
+const tooltip = document.getElementById('tooltip');
+const app = document.getElementById('app');
+
+function tooltipHtml(d) {
+  if (d.kind === 'api_action') {
+    return `<strong>${d.event_name}</strong> &middot; ${d.technique_id}<br>
+      <span class="muted">${d.technique_name}</span><br>
+      resolution: ${d.resolution_path} &middot; step ${d.ordering_position} (${d.ordering_source})<br>
+      <span class="muted">click for full detail</span>`;
+  }
+  return `<strong>${d.node_type.replace('_',' ')}</strong><br><span class="muted">${d.label}</span><br><span class="muted">click for full detail</span>`;
+}
+
+nodeSel.on('mousemove', (ev, d) => {
+  tooltip.style.opacity = 1;
+  tooltip.innerHTML = tooltipHtml(d);
+  tooltip.style.left = (ev.pageX + 14) + 'px';
+  tooltip.style.top = (ev.pageY + 10) + 'px';
+}).on('mouseleave', () => { tooltip.style.opacity = 0; });
+
+hubSel.on('mousemove', (ev, d) => {
+  tooltip.style.opacity = 1;
+  tooltip.innerHTML = `<strong>Sequence step ${d.position}</strong><br><span class="muted">${HUB_LABEL[d.ordering_source]}</span><br>${d.member_count} node(s) at this step`;
+  tooltip.style.left = (ev.pageX + 14) + 'px';
+  tooltip.style.top = (ev.pageY + 10) + 'px';
+}).on('mouseleave', () => { tooltip.style.opacity = 0; });
+
+const detailPanel = document.getElementById('detail-panel');
+const detailTitle = document.getElementById('detail-title');
+const detailId = document.getElementById('detail-id');
+const detailBody = document.getElementById('detail-body');
+document.getElementById('detail-close').onclick = () => detailPanel.classList.remove('open');
+
+function confBar(label, value) {
+  const pct = Math.round(value * 100);
+  return `<dt>${label}</dt><dd>${pct}%<div class="conf-bar-track"><div class="conf-bar-fill" style="width:${pct}%"></div></div></dd>`;
+}
+
+nodeSel.on('click', (ev, d) => {
+  ev.stopPropagation();
+  detailPanel.classList.add('open');
+  detailId.textContent = d.id;
+  if (d.kind === 'api_action') {
+    detailTitle.textContent = d.event_name;
+    detailBody.innerHTML = `
+      <dt>Technique</dt><dd>${d.technique_id} — ${d.technique_name}</dd>
+      <dt>Tactic</dt><dd>${d.tactic}</dd>
+      ${confBar('Technique confidence', d.technique_confidence)}
+      ${confBar('Node classification confidence', d.node_classification_confidence)}
+      <dt>Resolution path</dt><dd>${d.resolution_path}</dd>
+      <dt>Ordering</dt><dd>step ${d.ordering_position} — ${d.ordering_source}</dd>
+      <dt>RL triage decision</dt><dd>${d.rl_action_name}</dd>
+      <dt>Event time (UTC)</dt><dd>${d.event_time_utc}</dd>
+    `;
+  } else {
+    detailTitle.textContent = TYPE_LABEL[d.node_type];
+    const extra = Object.entries(d)
+      .filter(([k]) => !['id','kind','node_type','label','index','x','y','vx','vy','fx','fy'].includes(k))
+      .map(([k,v]) => `<dt>${k}</dt><dd>${v === null ? '—' : v}</dd>`).join('');
+    detailBody.innerHTML = `<dt>Label</dt><dd>${d.label}</dd>${extra}`;
+  }
+});
+
+svg.on('click', () => detailPanel.classList.remove('open'));
+
+// ---------------------------------------------------------------------
+// Toggles
+// ---------------------------------------------------------------------
+document.getElementById('toggle-context').addEventListener('change', (ev) => {
+  contextLinkSel.attr('display', ev.target.checked ? null : 'none');
+});
+document.getElementById('toggle-labels').addEventListener('change', (ev) => {
+  eventLabelSel.attr('display', d => {
+    if (!ev.target.checked) return 'none';
+    return (d.kind === 'api_action' && d.ordering_source === 'burst_unordered') ? 'none' : null;
+  });
+});
+
+// ---------------------------------------------------------------------
+// Tick
+// ---------------------------------------------------------------------
+sim.on('tick', () => {
+  sequenceLinkSel
+    .attr('x1', d => d.source.x).attr('y1', d => d.source.y)
+    .attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+  memberLinkSel
+    .attr('x1', d => d.source.x).attr('y1', d => d.source.y)
+    .attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+  contextLinkSel
+    .attr('x1', d => d.source.x).attr('y1', d => d.source.y)
+    .attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+  hubSel.attr('cx', d => d.fx).attr('cy', d => d.fy);
+  stepLabelSel.attr('x', d => d.fx).attr('y', d => d.fy - 14);
+  nodeSel.attr('transform', d => `translate(${d.x},${d.y})`);
+});
+
+window.addEventListener('resize', () => {
+  computeXScale();
+  hubNodes.forEach(h => { h.fx = xScale(h.position); });
+  sim.alpha(0.3).restart();
+});
+</script>
+</body>
+</html>

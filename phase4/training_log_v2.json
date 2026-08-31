@@ -1,0 +1,902 @@
+[
+  {
+    "iteration": 0,
+    "mean_episode_reward": 60.48852208807449,
+    "reward_components": {
+      "tp_sum": 1532.0,
+      "fp_sum": 194.0,
+      "mean_latency_raw_seconds": 123.86164922437467,
+      "n_transitions": 13473
+    },
+    "policy_loss": -0.003728913055000147,
+    "value_loss": 3.97891985861611,
+    "entropy": 0.9640712346793351,
+    "action_distribution": {
+      "ADMIT": 0.4589178356713427,
+      "DISCARD": 0.3340755585244563,
+      "DEFER": 0.207006605804201
+    }
+  },
+  {
+    "iteration": 1,
+    "mean_episode_reward": 76.29195688563432,
+    "reward_components": {
+      "tp_sum": 1777.0,
+      "fp_sum": 160.0,
+      "mean_latency_raw_seconds": 113.23654768247204,
+      "n_transitions": 13139
+    },
+    "policy_loss": -0.0053891580903934295,
+    "value_loss": 4.084780559667106,
+    "entropy": 0.9635231361082457,
+    "action_distribution": {
+      "DEFER": 0.18684831417916128,
+      "DISCARD": 0.33328259380470354,
+      "ADMIT": 0.47986909201613515
+    }
+  },
+  {
+    "iteration": 2,
+    "mean_episode_reward": 89.01724771158831,
+    "reward_components": {
+      "tp_sum": 2021.0,
+      "fp_sum": 163.0,
+      "mean_latency_raw_seconds": 112.38816090202651,
+      "n_transitions": 13126
+    },
+    "policy_loss": -0.006175838417635814,
+    "value_loss": 5.7805950229318395,
+    "entropy": 0.9311219866125329,
+    "action_distribution": {
+      "DISCARD": 0.306110010665854,
+      "DEFER": 0.18604296815480725,
+      "ADMIT": 0.5078470211793387
+    }
+  },
+  {
+    "iteration": 3,
+    "mean_episode_reward": 98.67368036946743,
+    "reward_components": {
+      "tp_sum": 2202.0,
+      "fp_sum": 148.0,
+      "mean_latency_raw_seconds": 120.93482028483159,
+      "n_transitions": 13271
+    },
+    "policy_loss": -0.00491678783649919,
+    "value_loss": 7.699729794779649,
+    "entropy": 0.8804892121026149,
+    "action_distribution": {
+      "DISCARD": 0.29153793986888704,
+      "ADMIT": 0.5135257328008439,
+      "DEFER": 0.194936327330269
+    }
+  },
+  {
+    "iteration": 4,
+    "mean_episode_reward": 104.60678086626784,
+    "reward_components": {
+      "tp_sum": 2301.0,
+      "fp_sum": 148.0,
+      "mean_latency_raw_seconds": 109.14319571865444,
+      "n_transitions": 13080
+    },
+    "policy_loss": -0.0015751833374407598,
+    "value_loss": 9.011346834461863,
+    "entropy": 0.8695929921254879,
+    "action_distribution": {
+      "DISCARD": 0.3107033639143731,
+      "ADMIT": 0.5061162079510704,
+      "DEFER": 0.18318042813455657
+    }
+  },
+  {
+    "iteration": 5,
+    "mean_episode_reward": 108.91236866074307,
+    "reward_components": {
+      "tp_sum": 2394.0,
+      "fp_sum": 155.0,
+      "mean_latency_raw_seconds": 111.5443453061847,
+      "n_transitions": 13113
+    },
+    "policy_loss": -0.0015048210321721143,
+    "value_loss": 10.487790562757631,
+    "entropy": 0.8263373808889855,
+    "action_distribution": {
+      "ADMIT": 0.5296270876229696,
+      "DEFER": 0.18523602531838634,
+      "DISCARD": 0.2851368870586441
+    }
+  },
+  {
+    "iteration": 6,
+    "mean_episode_reward": 108.08315775807421,
+    "reward_components": {
+      "tp_sum": 2409.0,
+      "fp_sum": 187.0,
+      "mean_latency_raw_seconds": 113.28839237891192,
+      "n_transitions": 13069
+    },
+    "policy_loss": 0.00040307400901461155,
+    "value_loss": 10.013093324841522,
+    "entropy": 0.8337014481061842,
+    "action_distribution": {
+      "DEFER": 0.18249292218226337,
+      "DISCARD": 0.2958145229168261,
+      "ADMIT": 0.5216925549009106
+    }
+  },
+  {
+    "iteration": 7,
+    "mean_episode_reward": 107.74092165186582,
+    "reward_components": {
+      "tp_sum": 2396.0,
+      "fp_sum": 173.0,
+      "mean_latency_raw_seconds": 117.26714774022028,
+      "n_transitions": 13165
+    },
+    "policy_loss": 0.0001225563193427272,
+    "value_loss": 12.808678828975529,
+    "entropy": 0.8157954399012824,
+    "action_distribution": {
+      "ADMIT": 0.5192556019749336,
+      "DEFER": 0.18845423471325484,
+      "DISCARD": 0.2922901633118116
+    }
+  },
+  {
+    "iteration": 8,
+    "mean_episode_reward": 110.77117438440159,
+    "reward_components": {
+      "tp_sum": 2444.0,
+      "fp_sum": 186.0,
+      "mean_latency_raw_seconds": 104.108547008547,
+      "n_transitions": 12870
+    },
+    "policy_loss": -0.0034473741497374187,
+    "value_loss": 12.772675727115999,
+    "entropy": 0.7885056163857479,
+    "action_distribution": {
+      "DISCARD": 0.25493395493395493,
+      "DEFER": 0.16985236985236984,
+      "ADMIT": 0.5752136752136752
+    }
+  },
+  {
+    "iteration": 9,
+    "mean_episode_reward": 113.14690449010722,
+    "reward_components": {
+      "tp_sum": 2499.0,
+      "fp_sum": 203.0,
+      "mean_latency_raw_seconds": 100.61411764705882,
+      "n_transitions": 12750
+    },
+    "policy_loss": -0.0003169496532063931,
+    "value_loss": 15.370198918133974,
+    "entropy": 0.7743315771222115,
+    "action_distribution": {
+      "ADMIT": 0.6258823529411764,
+      "DEFER": 0.16203921568627452,
+      "DISCARD": 0.21207843137254903
+    }
+  },
+  {
+    "iteration": 10,
+    "mean_episode_reward": 110.29966641916641,
+    "reward_components": {
+      "tp_sum": 2454.0,
+      "fp_sum": 186.0,
+      "mean_latency_raw_seconds": 115.92103456168459,
+      "n_transitions": 13107
+    },
+    "policy_loss": 0.0002691641841765221,
+    "value_loss": 15.401543516066017,
+    "entropy": 0.7918398786608766,
+    "action_distribution": {
+      "ADMIT": 0.5825894560158694,
+      "DISCARD": 0.23254749370565347,
+      "DEFER": 0.18486305027847716
+    }
+  },
+  {
+    "iteration": 11,
+    "mean_episode_reward": 113.23059715353115,
+    "reward_components": {
+      "tp_sum": 2490.0,
+      "fp_sum": 187.0,
+      "mean_latency_raw_seconds": 106.13853963295588,
+      "n_transitions": 12805
+    },
+    "policy_loss": -0.0017259563649518054,
+    "value_loss": 16.76090926791898,
+    "entropy": 0.7625786206170694,
+    "action_distribution": {
+      "ADMIT": 0.590550566185084,
+      "DEFER": 0.16563842249121438,
+      "DISCARD": 0.24381101132370167
+    }
+  },
+  {
+    "iteration": 12,
+    "mean_episode_reward": 114.07189790299952,
+    "reward_components": {
+      "tp_sum": 2489.0,
+      "fp_sum": 187.0,
+      "mean_latency_raw_seconds": 95.33574667833558,
+      "n_transitions": 12569
+    },
+    "policy_loss": -0.0005352844225318374,
+    "value_loss": 19.154819874896617,
+    "entropy": 0.7612251507751833,
+    "action_distribution": {
+      "ADMIT": 0.6037075344100565,
+      "DISCARD": 0.24632031187843106,
+      "DEFER": 0.14997215371151246
+    }
+  },
+  {
+    "iteration": 13,
+    "mean_episode_reward": 113.83600568362755,
+    "reward_components": {
+      "tp_sum": 2459.0,
+      "fp_sum": 174.0,
+      "mean_latency_raw_seconds": 89.33096545043591,
+      "n_transitions": 12388
+    },
+    "policy_loss": 0.000706804765042724,
+    "value_loss": 20.057910061988633,
+    "entropy": 0.7594858936427795,
+    "action_distribution": {
+      "DEFER": 0.13755247013238617,
+      "ADMIT": 0.5944462382951243,
+      "DISCARD": 0.26800129157248953
+    }
+  },
+  {
+    "iteration": 14,
+    "mean_episode_reward": 115.4378429258387,
+    "reward_components": {
+      "tp_sum": 2487.0,
+      "fp_sum": 175.0,
+      "mean_latency_raw_seconds": 87.04017820980154,
+      "n_transitions": 12345
+    },
+    "policy_loss": 0.000842019993995215,
+    "value_loss": 18.9882065329527,
+    "entropy": 0.737092075801884,
+    "action_distribution": {
+      "ADMIT": 0.6272985014175779,
+      "DEFER": 0.13454840016200892,
+      "DISCARD": 0.23815309842041313
+    }
+  },
+  {
+    "iteration": 15,
+    "mean_episode_reward": 115.06514449126122,
+    "reward_components": {
+      "tp_sum": 2504.0,
+      "fp_sum": 210.0,
+      "mean_latency_raw_seconds": 79.72862301001149,
+      "n_transitions": 12186
+    },
+    "policy_loss": 0.0002966990376851907,
+    "value_loss": 23.07437023036767,
+    "entropy": 0.7242950548988363,
+    "action_distribution": {
+      "DEFER": 0.12325619563433449,
+      "DISCARD": 0.22501230920728704,
+      "ADMIT": 0.6517314951583785
+    }
+  },
+  {
+    "iteration": 16,
+    "mean_episode_reward": 116.74165814052961,
+    "reward_components": {
+      "tp_sum": 2498.0,
+      "fp_sum": 179.0,
+      "mean_latency_raw_seconds": 77.75645695364238,
+      "n_transitions": 12080
+    },
+    "policy_loss": 0.00020974890696052364,
+    "value_loss": 21.742684260877983,
+    "entropy": 0.7051576414593944,
+    "action_distribution": {
+      "ADMIT": 0.659271523178808,
+      "DISCARD": 0.2251655629139073,
+      "DEFER": 0.11556291390728476
+    }
+  },
+  {
+    "iteration": 17,
+    "mean_episode_reward": 116.60065041583003,
+    "reward_components": {
+      "tp_sum": 2518.0,
+      "fp_sum": 193.0,
+      "mean_latency_raw_seconds": 81.98279534655087,
+      "n_transitions": 12206
+    },
+    "policy_loss": 0.0001234437621817851,
+    "value_loss": 20.82811102068237,
+    "entropy": 0.7270764518158598,
+    "action_distribution": {
+      "ADMIT": 0.6653285269539571,
+      "DEFER": 0.12469277404555137,
+      "DISCARD": 0.20997869900049157
+    }
+  },
+  {
+    "iteration": 18,
+    "mean_episode_reward": 116.50840510085393,
+    "reward_components": {
+      "tp_sum": 2516.0,
+      "fp_sum": 210.0,
+      "mean_latency_raw_seconds": 70.54126294687605,
+      "n_transitions": 11972
+    },
+    "policy_loss": -0.001319297064873489,
+    "value_loss": 21.200308769307238,
+    "entropy": 0.6988406271693555,
+    "action_distribution": {
+      "ADMIT": 0.6739893083862345,
+      "DEFER": 0.10758436351486803,
+      "DISCARD": 0.21842632809889742
+    }
+  },
+  {
+    "iteration": 19,
+    "mean_episode_reward": 116.90373872262059,
+    "reward_components": {
+      "tp_sum": 2518.0,
+      "fp_sum": 206.0,
+      "mean_latency_raw_seconds": 69.72938618498077,
+      "n_transitions": 11958
+    },
+    "policy_loss": 0.0009579441645855014,
+    "value_loss": 22.2373472477663,
+    "entropy": 0.6766472543305891,
+    "action_distribution": {
+      "ADMIT": 0.6954340190667335,
+      "DISCARD": 0.19802642582371635,
+      "DEFER": 0.10653955510955009
+    }
+  },
+  {
+    "iteration": 20,
+    "mean_episode_reward": 117.4166990591998,
+    "reward_components": {
+      "tp_sum": 2525.0,
+      "fp_sum": 219.0,
+      "mean_latency_raw_seconds": 58.9946314443971,
+      "n_transitions": 11735
+    },
+    "policy_loss": -0.00037801762379746396,
+    "value_loss": 24.697759687252667,
+    "entropy": 0.6427233156788609,
+    "action_distribution": {
+      "ADMIT": 0.7321687260332339,
+      "DEFER": 0.08956114188325522,
+      "DISCARD": 0.17827013208351086
+    }
+  },
+  {
+    "iteration": 21,
+    "mean_episode_reward": 117.95619974666555,
+    "reward_components": {
+      "tp_sum": 2515.0,
+      "fp_sum": 188.0,
+      "mean_latency_raw_seconds": 67.97598584428715,
+      "n_transitions": 11868
+    },
+    "policy_loss": 0.0013772690542272583,
+    "value_loss": 23.382570832647303,
+    "entropy": 0.6585206177926832,
+    "action_distribution": {
+      "ADMIT": 0.7108190091001011,
+      "DEFER": 0.09976407145264576,
+      "DISCARD": 0.1894169194472531
+    }
+  },
+  {
+    "iteration": 22,
+    "mean_episode_reward": 118.02158315434436,
+    "reward_components": {
+      "tp_sum": 2532.0,
+      "fp_sum": 205.0,
+      "mean_latency_raw_seconds": 66.1248524700725,
+      "n_transitions": 11862
+    },
+    "policy_loss": -0.0005738832203919188,
+    "value_loss": 23.4536353968164,
+    "entropy": 0.6549644152163178,
+    "action_distribution": {
+      "ADMIT": 0.7083965604451189,
+      "DISCARD": 0.1922947226437363,
+      "DEFER": 0.09930871691114483
+    }
+  },
+  {
+    "iteration": 23,
+    "mean_episode_reward": 120.03485587643921,
+    "reward_components": {
+      "tp_sum": 2563.0,
+      "fp_sum": 200.0,
+      "mean_latency_raw_seconds": 65.2576360098147,
+      "n_transitions": 11819
+    },
+    "policy_loss": 0.0004220512182753835,
+    "value_loss": 24.58629662185102,
+    "entropy": 0.6672166867836101,
+    "action_distribution": {
+      "ADMIT": 0.7031051696421017,
+      "DEFER": 0.0960318131821643,
+      "DISCARD": 0.200863017175734
+    }
+  },
+  {
+    "iteration": 24,
+    "mean_episode_reward": 119.47484464599117,
+    "reward_components": {
+      "tp_sum": 2548.0,
+      "fp_sum": 204.0,
+      "mean_latency_raw_seconds": 60.156541057848415,
+      "n_transitions": 11703
+    },
+    "policy_loss": 0.00038249798683968726,
+    "value_loss": 22.998312240741292,
+    "entropy": 0.6341507092851107,
+    "action_distribution": {
+      "ADMIT": 0.7288729385627617,
+      "DEFER": 0.08707169101939674,
+      "DISCARD": 0.1840553704178416
+    }
+  },
+  {
+    "iteration": 25,
+    "mean_episode_reward": 118.88926939819153,
+    "reward_components": {
+      "tp_sum": 2533.0,
+      "fp_sum": 201.0,
+      "mean_latency_raw_seconds": 60.33119328882041,
+      "n_transitions": 11682
+    },
+    "policy_loss": 0.0005552763128246033,
+    "value_loss": 22.490751119259276,
+    "entropy": 0.6308170441802734,
+    "action_distribution": {
+      "ADMIT": 0.7164013011470639,
+      "DISCARD": 0.19816812189693545,
+      "DEFER": 0.08543057695600069
+    }
+  },
+  {
+    "iteration": 26,
+    "mean_episode_reward": 118.40914434048618,
+    "reward_components": {
+      "tp_sum": 2524.0,
+      "fp_sum": 200.0,
+      "mean_latency_raw_seconds": 61.939295485636116,
+      "n_transitions": 11696
+    },
+    "policy_loss": -0.0004047931536467227,
+    "value_loss": 22.164277872426915,
+    "entropy": 0.6172400648232366,
+    "action_distribution": {
+      "DEFER": 0.08652530779753762,
+      "ADMIT": 0.7122093023255814,
+      "DISCARD": 0.20126538987688097
+    }
+  },
+  {
+    "iteration": 27,
+    "mean_episode_reward": 120.3406412144282,
+    "reward_components": {
+      "tp_sum": 2565.0,
+      "fp_sum": 210.0,
+      "mean_latency_raw_seconds": 56.5060261707989,
+      "n_transitions": 11616
+    },
+    "policy_loss": 0.001157123037546126,
+    "value_loss": 24.31533755312909,
+    "entropy": 0.6046168883586978,
+    "action_distribution": {
+      "ADMIT": 0.7483643250688705,
+      "DEFER": 0.08023415977961433,
+      "DISCARD": 0.17140151515151514
+    }
+  },
+  {
+    "iteration": 28,
+    "mean_episode_reward": 119.71208194656042,
+    "reward_components": {
+      "tp_sum": 2522.0,
+      "fp_sum": 182.0,
+      "mean_latency_raw_seconds": 55.163628509719224,
+      "n_transitions": 11575
+    },
+    "policy_loss": 0.00032290398240995014,
+    "value_loss": 20.068925296404085,
+    "entropy": 0.6215939299095401,
+    "action_distribution": {
+      "ADMIT": 0.7054859611231101,
+      "DEFER": 0.07697624190064795,
+      "DISCARD": 0.2175377969762419
+    }
+  },
+  {
+    "iteration": 29,
+    "mean_episode_reward": 118.79342086399672,
+    "reward_components": {
+      "tp_sum": 2489.0,
+      "fp_sum": 162.0,
+      "mean_latency_raw_seconds": 58.05661025685079,
+      "n_transitions": 11641
+    },
+    "policy_loss": -0.0006007620959880424,
+    "value_loss": 20.135230006752433,
+    "entropy": 0.652275083402356,
+    "action_distribution": {
+      "DEFER": 0.08220943217936603,
+      "DISCARD": 0.26260630530023193,
+      "ADMIT": 0.6551842625204021
+    }
+  },
+  {
+    "iteration": 30,
+    "mean_episode_reward": 118.47754476317462,
+    "reward_components": {
+      "tp_sum": 2484.0,
+      "fp_sum": 148.0,
+      "mean_latency_raw_seconds": 68.175641458474,
+      "n_transitions": 11848
+    },
+    "policy_loss": -0.0005538994978402331,
+    "value_loss": 19.33220244415345,
+    "entropy": 0.6759225092427705,
+    "action_distribution": {
+      "DEFER": 0.09824442943956786,
+      "ADMIT": 0.6303173531397704,
+      "DISCARD": 0.2714382174206617
+    }
+  },
+  {
+    "iteration": 31,
+    "mean_episode_reward": 118.76217163943853,
+    "reward_components": {
+      "tp_sum": 2465.0,
+      "fp_sum": 134.0,
+      "mean_latency_raw_seconds": 60.79846153846154,
+      "n_transitions": 11700
+    },
+    "policy_loss": 3.4762264605957625e-05,
+    "value_loss": 20.080632613982008,
+    "entropy": 0.6683337129041796,
+    "action_distribution": {
+      "ADMIT": 0.6247008547008547,
+      "DISCARD": 0.28846153846153844,
+      "DEFER": 0.08683760683760684
+    }
+  },
+  {
+    "iteration": 32,
+    "mean_episode_reward": 119.50245315829122,
+    "reward_components": {
+      "tp_sum": 2501.0,
+      "fp_sum": 157.0,
+      "mean_latency_raw_seconds": 60.105074013861554,
+      "n_transitions": 11687
+    },
+    "policy_loss": 0.0006210542054302339,
+    "value_loss": 19.780776219615518,
+    "entropy": 0.6382108969115169,
+    "action_distribution": {
+      "DEFER": 0.08582185334131942,
+      "ADMIT": 0.6434499871652263,
+      "DISCARD": 0.27072815949345425
+    }
+  },
+  {
+    "iteration": 33,
+    "mean_episode_reward": 120.72640849197205,
+    "reward_components": {
+      "tp_sum": 2520.0,
+      "fp_sum": 160.0,
+      "mean_latency_raw_seconds": 55.54612928281695,
+      "n_transitions": 11587
+    },
+    "policy_loss": 0.00039785819951378344,
+    "value_loss": 21.806705758466826,
+    "entropy": 0.6118090519538293,
+    "action_distribution": {
+      "ADMIT": 0.6724777768188487,
+      "DEFER": 0.07793216535772848,
+      "DISCARD": 0.2495900578234228
+    }
+  },
+  {
+    "iteration": 34,
+    "mean_episode_reward": 119.69456374895957,
+    "reward_components": {
+      "tp_sum": 2499.0,
+      "fp_sum": 166.0,
+      "mean_latency_raw_seconds": 51.203886032935436,
+      "n_transitions": 11477
+    },
+    "policy_loss": -0.0004400148987770081,
+    "value_loss": 20.731442530287637,
+    "entropy": 0.6166905466881063,
+    "action_distribution": {
+      "DEFER": 0.06909471116145334,
+      "ADMIT": 0.6863291800993291,
+      "DISCARD": 0.24457610873921756
+    }
+  },
+  {
+    "iteration": 35,
+    "mean_episode_reward": 120.25746330844983,
+    "reward_components": {
+      "tp_sum": 2499.0,
+      "fp_sum": 161.0,
+      "mean_latency_raw_seconds": 48.49534679543459,
+      "n_transitions": 11390
+    },
+    "policy_loss": -0.0006645378143934721,
+    "value_loss": 19.264401057797873,
+    "entropy": 0.6022423741439086,
+    "action_distribution": {
+      "ADMIT": 0.6553116769095698,
+      "DISCARD": 0.28270412642669007,
+      "DEFER": 0.061984196663740124
+    }
+  },
+  {
+    "iteration": 36,
+    "mean_episode_reward": 121.07121879529932,
+    "reward_components": {
+      "tp_sum": 2531.0,
+      "fp_sum": 169.0,
+      "mean_latency_raw_seconds": 54.07652219230435,
+      "n_transitions": 11513
+    },
+    "policy_loss": 0.0005257867315473656,
+    "value_loss": 22.54862363040447,
+    "entropy": 0.6186057549797827,
+    "action_distribution": {
+      "ADMIT": 0.6827065056892209,
+      "DEFER": 0.07200555893337966,
+      "DISCARD": 0.24528793537739946
+    }
+  },
+  {
+    "iteration": 37,
+    "mean_episode_reward": 122.29467293064324,
+    "reward_components": {
+      "tp_sum": 2532.0,
+      "fp_sum": 140.0,
+      "mean_latency_raw_seconds": 57.96294381247846,
+      "n_transitions": 11604
+    },
+    "policy_loss": 0.0008684581453952898,
+    "value_loss": 20.419732006369056,
+    "entropy": 0.6352490564542157,
+    "action_distribution": {
+      "ADMIT": 0.6498621165115478,
+      "DEFER": 0.07928300586004826,
+      "DISCARD": 0.270854877628404
+    }
+  },
+  {
+    "iteration": 38,
+    "mean_episode_reward": 120.45358928997236,
+    "reward_components": {
+      "tp_sum": 2528.0,
+      "fp_sum": 167.0,
+      "mean_latency_raw_seconds": 61.167467398764586,
+      "n_transitions": 11656
+    },
+    "policy_loss": 0.00039497021295618813,
+    "value_loss": 20.799757588430833,
+    "entropy": 0.6335140984566485,
+    "action_distribution": {
+      "ADMIT": 0.636324639670556,
+      "DISCARD": 0.28028483184625946,
+      "DEFER": 0.08339052848318462
+    }
+  },
+  {
+    "iteration": 39,
+    "mean_episode_reward": 120.12822579972537,
+    "reward_components": {
+      "tp_sum": 2486.0,
+      "fp_sum": 122.0,
+      "mean_latency_raw_seconds": 67.3012048192771,
+      "n_transitions": 11786
+    },
+    "policy_loss": 0.0018314902091751228,
+    "value_loss": 19.7454303034254,
+    "entropy": 0.6473084092945666,
+    "action_distribution": {
+      "ADMIT": 0.5808586458510097,
+      "DISCARD": 0.32564059053113864,
+      "DEFER": 0.09350076361785169
+    }
+  },
+  {
+    "iteration": 40,
+    "mean_episode_reward": 118.35238458216081,
+    "reward_components": {
+      "tp_sum": 2453.0,
+      "fp_sum": 119.0,
+      "mean_latency_raw_seconds": 70.88169680581376,
+      "n_transitions": 11834
+    },
+    "policy_loss": 0.00072272356876449,
+    "value_loss": 19.80953024915747,
+    "entropy": 0.6629775457285546,
+    "action_distribution": {
+      "ADMIT": 0.5796856515125909,
+      "DEFER": 0.0971776237958425,
+      "DISCARD": 0.3231367246915667
+    }
+  },
+  {
+    "iteration": 41,
+    "mean_episode_reward": 118.86772914986147,
+    "reward_components": {
+      "tp_sum": 2480.0,
+      "fp_sum": 137.0,
+      "mean_latency_raw_seconds": 69.73911573252177,
+      "n_transitions": 11829
+    },
+    "policy_loss": 0.0001529255386353848,
+    "value_loss": 21.844438999085813,
+    "entropy": 0.6586210036599959,
+    "action_distribution": {
+      "ADMIT": 0.6151830247696339,
+      "DEFER": 0.09679600980640798,
+      "DISCARD": 0.28802096542395805
+    }
+  },
+  {
+    "iteration": 42,
+    "mean_episode_reward": 119.41900625455094,
+    "reward_components": {
+      "tp_sum": 2469.0,
+      "fp_sum": 134.0,
+      "mean_latency_raw_seconds": 56.166781827604076,
+      "n_transitions": 11578
+    },
+    "policy_loss": 0.0008015846566667584,
+    "value_loss": 22.875983049856366,
+    "entropy": 0.6361739662635392,
+    "action_distribution": {
+      "ADMIT": 0.6176368975643461,
+      "DEFER": 0.07721540853342546,
+      "DISCARD": 0.30514769390222835
+    }
+  },
+  {
+    "iteration": 43,
+    "mean_episode_reward": 119.70034375272799,
+    "reward_components": {
+      "tp_sum": 2477.0,
+      "fp_sum": 125.0,
+      "mean_latency_raw_seconds": 64.88803680981596,
+      "n_transitions": 11736
+    },
+    "policy_loss": 0.0002782544767757392,
+    "value_loss": 20.726794562262036,
+    "entropy": 0.6437685339833084,
+    "action_distribution": {
+      "ADMIT": 0.6278970688479891,
+      "DEFER": 0.08963871847307431,
+      "DISCARD": 0.2824642126789366
+    }
+  },
+  {
+    "iteration": 44,
+    "mean_episode_reward": 120.32501448498816,
+    "reward_components": {
+      "tp_sum": 2494.0,
+      "fp_sum": 130.0,
+      "mean_latency_raw_seconds": 65.18315018315019,
+      "n_transitions": 11739
+    },
+    "policy_loss": 0.0001627278407281467,
+    "value_loss": 21.739742510830578,
+    "entropy": 0.6502569121025179,
+    "action_distribution": {
+      "ADMIT": 0.6194735497061078,
+      "DEFER": 0.08987136894113638,
+      "DISCARD": 0.29065508135275575
+    }
+  },
+  {
+    "iteration": 45,
+    "mean_episode_reward": 119.34956815574735,
+    "reward_components": {
+      "tp_sum": 2505.0,
+      "fp_sum": 155.0,
+      "mean_latency_raw_seconds": 69.12044414307509,
+      "n_transitions": 11798
+    },
+    "policy_loss": -0.00029775123867030077,
+    "value_loss": 20.535622336735596,
+    "entropy": 0.6359256077859853,
+    "action_distribution": {
+      "ADMIT": 0.6372266485845058,
+      "DEFER": 0.09442278352263095,
+      "DISCARD": 0.2683505678928632
+    }
+  },
+  {
+    "iteration": 46,
+    "mean_episode_reward": 119.19594533636727,
+    "reward_components": {
+      "tp_sum": 2500.0,
+      "fp_sum": 149.0,
+      "mean_latency_raw_seconds": 71.56427787625559,
+      "n_transitions": 11847
+    },
+    "policy_loss": 0.0004887449084430613,
+    "value_loss": 20.410569567513722,
+    "entropy": 0.6505895402002079,
+    "action_distribution": {
+      "DISCARD": 0.2811682282434372,
+      "DEFER": 0.09816831265299232,
+      "ADMIT": 0.6206634591035706
+    }
+  },
+  {
+    "iteration": 47,
+    "mean_episode_reward": 119.63744880890935,
+    "reward_components": {
+      "tp_sum": 2508.0,
+      "fp_sum": 140.0,
+      "mean_latency_raw_seconds": 75.90431660682975,
+      "n_transitions": 11977
+    },
+    "policy_loss": -0.0002803579245277859,
+    "value_loss": 18.7765408300973,
+    "entropy": 0.6697403854749938,
+    "action_distribution": {
+      "ADMIT": 0.6340485931368456,
+      "DEFER": 0.1079569174250647,
+      "DISCARD": 0.25799448943808967
+    }
+  },
+  {
+    "iteration": 48,
+    "mean_episode_reward": 118.4279578759273,
+    "reward_components": {
+      "tp_sum": 2494.0,
+      "fp_sum": 140.0,
+      "mean_latency_raw_seconds": 80.29630547979171,
+      "n_transitions": 12099
+    },
+    "policy_loss": 0.0004693328758309546,
+    "value_loss": 19.104177275260813,
+    "entropy": 0.6636804801068807,
+    "action_distribution": {
+      "ADMIT": 0.6102157203074634,
+      "DEFER": 0.11695181419952062,
+      "DISCARD": 0.27283246549301593
+    }
+  },
+  {
+    "iteration": 49,
+    "mean_episode_reward": 118.37039049372407,
+    "reward_components": {
+      "tp_sum": 2497.0,
+      "fp_sum": 155.0,
+      "mean_latency_raw_seconds": 73.54715086603632,
+      "n_transitions": 11951
+    },
+    "policy_loss": 0.0003334965636545324,
+    "value_loss": 20.70573344332649,
+    "entropy": 0.6638439198866247,
+    "action_distribution": {
+      "ADMIT": 0.6353443226508242,
+      "DEFER": 0.10601623295121747,
+      "DISCARD": 0.25863944439795833
+    }
+  }
+]

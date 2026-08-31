@@ -1,0 +1,1652 @@
+{
+  "sample_size": 100,
+  "actual_run": 100,
+  "stopped_early": 0,
+  "n_malicious": 61,
+  "n_benign": 39,
+  "total_cost_usd": 2.8029881,
+  "cost_per_event": 0.028029881,
+  "predictions": {
+    "9ac54199-868e-4e46-9a99-87d93885134d": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 GetObject data exfiltration via IAM user credentials",
+      "retrieved_ids": [
+        "T1078.004",
+        "T1552.005",
+        "T1136.003"
+      ],
+      "rationale": "This S3 GetObject API call by an IAM user does not match any of the provided technique signatures: it is not a console login (T1078.004), not credential theft from instance metadata (T1552.005), and not IAM user creation (T1136.003).",
+      "cost_usd": 0.038293999999999995,
+      "error": null,
+      "cache_creation_tokens": 5158,
+      "cache_read_tokens": 14193
+    },
+    "740436ea-d557-4149-ad0a-8368ad298f11": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 bucket reconnaissance through object metadata enumeration using HeadObject",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1552.005"
+      ],
+      "rationale": "The event is a single read-only HeadObject operation on an S3 object, which does not match any of the three attack techniques: T1485 requires deletion operations (DeleteObject), T1078.004 requires console login without MFA, and T1552.005 requires EC2 instance metadata credential theft via SSM.",
+      "cost_usd": 0.0375028,
+      "error": null,
+      "cache_creation_tokens": 5262,
+      "cache_read_tokens": 14191
+    },
+    "e7118dc6-0041-4275-bca2-936fc6def892": {
+      "technique_id": "T1485",
+      "technique_confidence": 0.9,
+      "resolution_path": "adediran_classified",
+      "query": "S3 object deletion by IAM user credentials, consistent with data destruction or ransomware attack patterns",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1552.005"
+      ],
+      "rationale": "DeleteObject call on a bucket explicitly named \"stratus-red-team-ransomware-bucket\" with a versioned object versionId parameter, executed via Stratus Red Team framework, consistent with T1485's sequential versioned-object deletion phase of the data destruction attack.",
+      "cost_usd": 0.046892699999999995,
+      "error": null,
+      "cache_creation_tokens": 3873,
+      "cache_read_tokens": 15520
+    },
+    "403d675d-10c3-4152-b113-c5d3152d9582": {
+      "technique_id": "T1580",
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_classified",
+      "query": "EC2 instance attempting to enumerate IAM account authorization details and policies",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "The event uses the hardcoded T1580 assumed-role name (stratus-red-team-ec2-enumerate-role), invokes GetAccountAuthorizationDetails (one of T1580's 9 discovery calls), and originates from an EC2 instance, matching the technique's discovery pattern precisely.",
+      "cost_usd": 0.0361572,
+      "error": null,
+      "cache_creation_tokens": 3823,
+      "cache_read_tokens": 15758
+    },
+    "bf545943-0e66-41d6-ac4f-801a9994f9c0": {
+      "technique_id": "T1485",
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_classified",
+      "query": "S3 object deletion attack",
+      "retrieved_ids": [
+        "T1485",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "DeleteObject call on a bucket explicitly named \"stratus-red-team-ransomware-bucket-*\" with Stratus Red Team user agent, targeting a specific object version\u2014consistent with the sequential deletion phase (step 2) of T1485's S3 ransomware detonation, where dozens of DeleteObject calls delete each object version individually in rapid succession.",
+      "cost_usd": 0.0418851,
+      "error": null,
+      "cache_creation_tokens": 3862,
+      "cache_read_tokens": 15520
+    },
+    "f5173301-ea73-4ebd-8d60-e59f069bebf9": {
+      "technique_id": null,
+      "technique_confidence": 0.85,
+      "resolution_path": "adediran_no_match",
+      "query": "VPC route table enumeration for network topology reconnaissance",
+      "retrieved_ids": [
+        "T1078.004",
+        "T1580",
+        "T1552.005"
+      ],
+      "rationale": "Single DescribeRouteTables read-only API call with valid IAM user credentials; does not match T1580's required 9-call enumeration sequence under enumerate-role, T1552.005's required 2-call pattern under steal-credentials-role, or T1078.004's console login pattern. Represents isolated reconnaissance or infrastructure query rather than the multi-call attack sequences these techniques define.",
+      "cost_usd": 0.040154300000000004,
+      "error": null,
+      "cache_creation_tokens": 5114,
+      "cache_read_tokens": 14191
+    },
+    "19ddb2c0-c293-46be-bc41-f8be71c66963": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 object tag enumeration for reconnaissance and data discovery",
+      "retrieved_ids": [
+        "T1485",
+        "T1580",
+        "T1552.005"
+      ],
+      "rationale": "GetObjectTagging is a read-only reconnaissance API call that does not match T1485's data destruction pattern (DeleteObject/PutObject), T1580's SSM-delivered 9-call discovery under enumerate-role, or T1552.005's credential theft pattern (sts:GetCallerIdentity + ec2:DescribeInstances under steal-credentials-role).",
+      "cost_usd": 0.042734799999999996,
+      "error": null,
+      "cache_creation_tokens": 3920,
+      "cache_read_tokens": 15775
+    },
+    "0efb699d-4642-4a60-bd16-fe18211b8b51": {
+      "technique_id": "T1485",
+      "technique_confidence": 0.78,
+      "resolution_path": "adediran_classified",
+      "query": "S3 object deletion by IAM user account targeting ransomware-labeled bucket",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1136.003"
+      ],
+      "rationale": "DeleteObject event on bucket explicitly labeled 'ransomware' by Stratus Red Team user agent, targeting versioned objects consistent with T1485 data destruction pattern; confidence moderated because only one of the expected multi-call sequence is visible.",
+      "cost_usd": 0.039950799999999995,
+      "error": null,
+      "cache_creation_tokens": 4822,
+      "cache_read_tokens": 14191
+    },
+    "f2c1cc1d-2981-4909-9715-df5927c65e55": {
+      "technique_id": null,
+      "technique_confidence": 0.97,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 data retrieval and exfiltration using compromised IAM user credentials",
+      "retrieved_ids": [
+        "T1078.004",
+        "T1552.005",
+        "T1136.003"
+      ],
+      "rationale": "This S3 GetObject event does not match any retrieved technique: T1078.004 expects ConsoleLogin events, T1552.005 expects SSM credential theft followed by sts/ec2 calls, and T1136.003 expects IAM user creation events. None describe S3 data retrieval.",
+      "cost_usd": 0.0376292,
+      "error": null,
+      "cache_creation_tokens": 3850,
+      "cache_read_tokens": 15505
+    },
+    "89f4308d-4606-4ca2-b76f-c475c2c9b960": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 GetObject file retrieval from ransomware-related bucket using IAM user credentials",
+      "retrieved_ids": [
+        "T1078.004",
+        "T1136.003",
+        "T1552.005"
+      ],
+      "rationale": "The event is an S3 GetObject read operation by a valid IAM user. This does not match T1078.004 (console login), T1136.003 (create backdoor user), or T1552.005 (EC2 credential theft) \u2014 none of which describe S3 data retrieval operations.",
+      "cost_usd": 0.072562,
+      "error": null,
+      "cache_creation_tokens": 19360,
+      "cache_read_tokens": 0
+    },
+    "24b04945-0f8b-4d2e-a1d3-7841cdcaacd4": {
+      "technique_id": "T1485",
+      "technique_confidence": 0.92,
+      "resolution_path": "adediran_classified",
+      "query": "S3 object deletion using IAM user credentials in ransomware or data destruction attack scenarios",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1552.005"
+      ],
+      "rationale": "This DeleteObject event on a ransomware-labeled S3 bucket, executed via Stratus Red Team framework (userAgent identifier), targeting a specific object version, is consistent with the individual object deletion step in a T1485 data destruction attack sequence.",
+      "cost_usd": 0.042886999999999995,
+      "error": null,
+      "cache_creation_tokens": 3884,
+      "cache_read_tokens": 15520
+    },
+    "9ac51f4b-0f98-4807-af06-4c340864acb2": {
+      "technique_id": null,
+      "technique_confidence": 0.82,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 object metadata enumeration via HeadObject API",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1485",
+        "T1580"
+      ],
+      "rationale": "HeadObject is a read-only S3 metadata enumeration call that does not match any of the three techniques' documented API patterns: it's not SSM-delivered (ruling out T1552.005 and T1580), not part of S3 deletion sequences (ruling out T1485), and not one of T1580's nine discovery calls. While the bucket name suggests a ransomware simulation context, the single HeadObject call is consistent with ordinary reconnaissance or forensic activity unrelated to these specific attack techniques.",
+      "cost_usd": 0.0373323,
+      "error": null,
+      "cache_creation_tokens": 3925,
+      "cache_read_tokens": 15775
+    },
+    "74756d73-6bd7-4b29-86b3-8c08155afb3f": {
+      "technique_id": "T1485",
+      "technique_confidence": 0.92,
+      "resolution_path": "adediran_classified",
+      "query": "S3 object deletion ransomware attack",
+      "retrieved_ids": [
+        "T1485",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "This DeleteObject event targets a versioned object in a bucket explicitly named \"stratus-red-team-ransomware-bucket-qfjmjv\" with a Stratus Red Team user agent, matching the T1485 attack pattern of sequential s3:DeleteObject calls deleting individual object versions during a simulated ransomware attack.",
+      "cost_usd": 0.043087400000000005,
+      "error": null,
+      "cache_creation_tokens": 3868,
+      "cache_read_tokens": 15520
+    },
+    "b229e0bd-a8ff-40af-8436-b21e53f002b4": {
+      "technique_id": null,
+      "technique_confidence": 0.93,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 data exfiltration using compromised AWS credentials from external IP address",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1078.004",
+        "T1485"
+      ],
+      "rationale": "Event is s3:GetObject (data exfiltration via read), but retrieved techniques cover EC2 credential theft (T1552.005), console login (T1078.004), and data destruction (T1485). None match S3 GetObject data access patterns.",
+      "cost_usd": 0.06994500000000001,
+      "error": null,
+      "cache_creation_tokens": 19362,
+      "cache_read_tokens": 0
+    },
+    "db4a255b-52a1-38dd-bae4-528bea4c2dde": {
+      "technique_id": null,
+      "technique_confidence": 0.97,
+      "resolution_path": "adediran_no_match",
+      "query": "CloudTrail writing logs to S3 bucket via PutObject operation",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1580"
+      ],
+      "rationale": "This is legitimate CloudTrail service writing its own log files to a CloudTrail logs bucket with appropriate encryption and ACL settings, not matching any attack pattern: not a ransomware destruction (no mass deletions), not a console login attack, and not a discovery sequence.",
+      "cost_usd": 0.0387121,
+      "error": null,
+      "cache_creation_tokens": 5073,
+      "cache_read_tokens": 14189
+    },
+    "6e3234fe-e420-4040-8e24-a19d9aebfcb4": {
+      "technique_id": "T1485",
+      "technique_confidence": 0.85,
+      "resolution_path": "adediran_classified",
+      "query": "S3 ransomware object deletion attack",
+      "retrieved_ids": [
+        "T1485",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "DeleteObject event with version-specific targeting on a bucket explicitly named for ransomware, executed by the Stratus Red Team framework\u2014consistent with the sequential version-deletion phase of T1485 data destruction attack.",
+      "cost_usd": 0.05848410000000001,
+      "error": null,
+      "cache_creation_tokens": 3865,
+      "cache_read_tokens": 15520
+    },
+    "601e5fe3-b348-4647-add1-097f038cc887": {
+      "technique_id": null,
+      "technique_confidence": 0.96,
+      "resolution_path": "adediran_no_match",
+      "query": "IAM user enumeration and reconnaissance using programmatic credentials",
+      "retrieved_ids": [
+        "T1078.004",
+        "T1136.003",
+        "T1552.005"
+      ],
+      "rationale": "GetUser is a read-only IAM enumeration call from a legitimate Terraform automation tool using valid programmatic credentials; none of the three attack techniques apply (not a console login, not user creation, not credential theft).",
+      "cost_usd": 0.0307852,
+      "error": null,
+      "cache_creation_tokens": 3483,
+      "cache_read_tokens": 15505
+    },
+    "4c24dc3a-2927-488b-a342-f6e76fc7373d": {
+      "technique_id": null,
+      "technique_confidence": 0.85,
+      "resolution_path": "adediran_no_match",
+      "query": "Remote command execution via AWS Systems Manager SendCommand on EC2 instances",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1580",
+        "T1078.004"
+      ],
+      "rationale": "This ssm:SendCommand event is executed by IAMUser 'forensiq-dev', not by the assumed roles ('stratus-red-team-ec2-steal-credentials-role' or 'stratus-red-team-ec2-enumerate-role') required by T1552.005 or T1580 respectively. No follow-up API calls are visible in this event record. Both attack techniques explicitly state that SSM events alone without the assumed role name and corresponding API call pattern are ambiguous and may be legitimate background activity.",
+      "cost_usd": 0.0402391,
+      "error": null,
+      "cache_creation_tokens": 3912,
+      "cache_read_tokens": 15758
+    },
+    "afa48db3-47a2-3268-a667-b039e848ef3a": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 PutObject write to CloudTrail logs bucket",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1580"
+      ],
+      "rationale": "This is a legitimate CloudTrail service writing logs to a CloudTrail logs bucket (aws-cloudtrail-logs-*) with standard encryption and ACL settings. The event source is cloudtrail.amazonaws.com itself, and the object is a standard CloudTrail log file, not an attack artifact. It matches none of the three techniques: not a data destruction ransom note, not a console login, and not a discovery API call.",
+      "cost_usd": 0.039995699999999995,
+      "error": null,
+      "cache_creation_tokens": 3859,
+      "cache_read_tokens": 15410
+    },
+    "3f2c83a8-75c6-42bf-97f1-7fa2b859d084": {
+      "technique_id": null,
+      "technique_confidence": 0.85,
+      "resolution_path": "adediran_no_match",
+      "query": "EC2 instance using assumed role to perform Systems Manager UpdateInstanceInformation operation via SSM agent",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "UpdateInstanceInformation is routine SSM agent infrastructure reporting, not evidence of the discovery API calls (T1580) or credential theft calls (T1552.005) that would indicate an attack; while the enumerate-role assumed role is present, this specific SSM operation is ordinary background EC2 administration.",
+      "cost_usd": 0.0407908,
+      "error": null,
+      "cache_creation_tokens": 3755,
+      "cache_read_tokens": 15758
+    },
+    "db569937-6f5f-4f6c-97a5-6fa1912ecc44": {
+      "technique_id": "T1485",
+      "technique_confidence": 0.88,
+      "resolution_path": "adediran_classified",
+      "query": "S3 object deletion for data destruction or ransomware attacks",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1580"
+      ],
+      "rationale": "This DeleteObject event targeting a specific object version on a bucket explicitly named \"stratus-red-team-ransomware-bucket\" with a stratus-red-team user agent is strongly consistent with T1485's pattern of sequential s3:DeleteObject calls to destroy S3 bucket contents; the versionId parameter aligns with the technique's emphasis on deleting individual object versions.",
+      "cost_usd": 0.0461103,
+      "error": null,
+      "cache_creation_tokens": 3881,
+      "cache_read_tokens": 15410
+    },
+    "7f47734d-9561-4195-a674-73ee4f7fc5d6": {
+      "technique_id": null,
+      "technique_confidence": 0.96,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 GetObjectTagging API calls for object metadata reconnaissance",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1485",
+        "T1580"
+      ],
+      "rationale": "This is a single read-only S3 GetObjectTagging API call from an IAMUser that does not match any of the three techniques: T1552.005 requires EC2 metadata credential theft via SSM; T1485 requires a destructive DeleteObject sequence; T1580 requires a specific 9-call discovery pattern over SSM under a named assumed role. This event is a standalone S3 object metadata operation.",
+      "cost_usd": 0.0388902,
+      "error": null,
+      "cache_creation_tokens": 3945,
+      "cache_read_tokens": 15775
+    },
+    "31e94285-4507-43d3-8a69-99c208b6ca67": {
+      "technique_id": null,
+      "technique_confidence": 0.82,
+      "resolution_path": "adediran_no_match",
+      "query": "EC2 volume discovery and reconnaissance",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "Single DescribeVolumes API call executed directly by IAM user forensiq-dev (not via SSM, not under attack-specific assumed roles like stratus-red-team-ec2-enumerate-role or stratus-red-team-ec2-steal-credentials-role). Event does not match T1580's 9-call discovery pattern, T1552.005's 2-call credential theft pattern, or T1078.004's console login signature. Consistent with ordinary Terraform infrastructure provisioning.",
+      "cost_usd": 0.0403313,
+      "error": null,
+      "cache_creation_tokens": 3537,
+      "cache_read_tokens": 15758
+    },
+    "a407ceb9-01a6-40cc-b981-04cf480f6c1e": {
+      "technique_id": null,
+      "technique_confidence": 0.92,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 data exfiltration through GetObject using IAM credentials",
+      "retrieved_ids": [
+        "T1078.004",
+        "T1552.005",
+        "T1136.003"
+      ],
+      "rationale": "This is a normal s3:GetObject operation by a valid IAMUser; it does not match any of the four candidate techniques, which describe console login without MFA, EC2 credential theft, and IAM user creation respectively. The event represents ordinary S3 read activity, consistent with background AWS operations.",
+      "cost_usd": 0.0382051,
+      "error": null,
+      "cache_creation_tokens": 3846,
+      "cache_read_tokens": 15505
+    },
+    "ed578213-8550-3840-aef8-37a4a2b60766": {
+      "technique_id": null,
+      "technique_confidence": 0.96,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 PutObject operations to CloudTrail audit logs bucket",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1580"
+      ],
+      "rationale": "This PutObject event is invoked by CloudTrail.amazonaws.com writing a legitimate CloudTrail-Digest file to the audit logs bucket\u2014normal AWS service operation, not an attack technique.",
+      "cost_usd": 0.040068099999999995,
+      "error": null,
+      "cache_creation_tokens": 3870,
+      "cache_read_tokens": 15410
+    },
+    "dbb60693-26eb-3a55-8908-9c357d2fe07d": {
+      "technique_id": null,
+      "technique_confidence": 0.98,
+      "resolution_path": "adediran_no_match",
+      "query": "CloudTrail digest file written to S3 bucket for log integrity verification",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1580"
+      ],
+      "rationale": "This is a legitimate CloudTrail service-initiated PutObject operation writing a digest file to a standard CloudTrail logging bucket; the userIdentity is AWSService (not an attacker or compromised principal), and the activity matches no attack technique pattern (not data destruction, not console login, not discovery).",
+      "cost_usd": 0.0322237,
+      "error": null,
+      "cache_creation_tokens": 3873,
+      "cache_read_tokens": 15410
+    },
+    "7d46ee4b-8c1a-44a8-b7b3-b84ada41fefe": {
+      "technique_id": null,
+      "technique_confidence": 0.88,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 object retrieval and data exfiltration using IAM user credentials",
+      "retrieved_ids": [
+        "T1078.004",
+        "T1552.005",
+        "T1136.003"
+      ],
+      "rationale": "This event is an S3 GetObject operation authenticated by IAM user credentials, which does not match any of the four candidate techniques. T1078.004 requires console login events, T1552.005 requires SSM-delivered credential theft followed by specific STS/EC2 calls, and T1136.003 requires IAM user creation events. S3 data exfiltration is not covered by these techniques.",
+      "cost_usd": 0.0336372,
+      "error": null,
+      "cache_creation_tokens": 3858,
+      "cache_read_tokens": 15505
+    },
+    "f128e6d2-da42-4cce-81ae-679fc18d5ae7": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "EC2 route table enumeration and network infrastructure discovery",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "Single DescribeRouteTables call by direct IAM user via Terraform; lacks SSM delivery, hardcoded assumed roles, multi-call discovery sequence, and credential theft markers diagnostic of the three attack techniques. Consistent with routine infrastructure-as-code operations.",
+      "cost_usd": 0.0359238,
+      "error": null,
+      "cache_creation_tokens": 3566,
+      "cache_read_tokens": 15758
+    },
+    "47784258-3448-4eab-ad05-61fca3f17bda": {
+      "technique_id": null,
+      "technique_confidence": 0.85,
+      "resolution_path": "adediran_no_match",
+      "query": "AWS EC2 NAT Gateway enumeration and resource discovery via DescribeNatGateways API",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1580",
+        "T1078.004"
+      ],
+      "rationale": "The event is a direct, read-only DescribeNatGateways API call from an IAMUser, not matching T1552.005's expected sts:GetCallerIdentity+DescribeInstances pair, T1580's expected SSM-delivered 9-call discovery pattern with assumed role, or T1078.004's expected ConsoleLogin event. While discovery-related, it does not conform to the specific technique signatures provided.",
+      "cost_usd": 0.0357485,
+      "error": null,
+      "cache_creation_tokens": 3564,
+      "cache_read_tokens": 15758
+    },
+    "42c5b805-0858-4079-bd3e-d53829ddd036": {
+      "technique_id": "T1580",
+      "technique_confidence": 0.68,
+      "resolution_path": "adediran_classified",
+      "query": "EC2 instance enumerating Systems Manager document associations via assumed role",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "The assumed role \"stratus-red-team-ec2-enumerate-role\" is definitive for T1580, and the search query explicitly targets SSM document associations. The read-only enumeration context from an EC2 instance strongly aligns with discovery behavior. Confidence is moderate because ListInstanceAssociations is not in T1580's documented 9-call API sequence, leaving open the possibility this is routine SSM agent activity.",
+      "cost_usd": 0.0456344,
+      "error": null,
+      "cache_creation_tokens": 3785,
+      "cache_read_tokens": 15758
+    },
+    "f7411253-dd24-4cf4-b916-1383a843e696": {
+      "technique_id": null,
+      "technique_confidence": 0.88,
+      "resolution_path": "adediran_no_match",
+      "query": "AWS network route table discovery via EC2 DescribeRouteTables API",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1580",
+        "T1078.004"
+      ],
+      "rationale": "This is a direct API call from a Terraform IAMUser, not matching T1552.005 (wrong pattern), T1580 (not SSM-delivered, not the 9-call sequence), or T1078.004 (not a console login). The event appears to be ordinary infrastructure-as-code administration rather than a detonation of any defined attack technique.",
+      "cost_usd": 0.0368519,
+      "error": null,
+      "cache_creation_tokens": 3552,
+      "cache_read_tokens": 15758
+    },
+    "f7691f2f-1aa3-4843-a401-ab6ceb63aa90": {
+      "technique_id": "T1485",
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_classified",
+      "query": "S3 object deletion using IAM credentials for data destruction",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1552.005"
+      ],
+      "rationale": "DeleteObject call on a bucket explicitly named 'stratus-red-team-ransomware-bucket-*' with user agent 'stratus-red-team_*' indicates this is part of the T1485 ransomware detonation sequence, which performs sequential DeleteObject calls targeting specific object versions to destroy bucket contents.</anionale>\n</invoke>",
+      "cost_usd": 0.0380118,
+      "error": null,
+      "cache_creation_tokens": 3865,
+      "cache_read_tokens": 15520
+    },
+    "9dda8ddd-3f6b-4eaf-90fe-6cbd28fb8234": {
+      "technique_id": null,
+      "technique_confidence": 0.92,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 object retrieval and data exfiltration using compromised or valid IAM credentials from external IP",
+      "retrieved_ids": [
+        "T1078.004",
+        "T1552.005",
+        "T1485"
+      ],
+      "rationale": "Event is an s3:GetObject call (data retrieval), not a console login without MFA (T1078.004), not an EC2 credential theft pattern with SSM and specific follow-up API calls (T1552.005), and not S3 destruction with ListObjectVersions/DeleteObject/PutObject sequence (T1485).",
+      "cost_usd": 0.0652417,
+      "error": null,
+      "cache_creation_tokens": 19376,
+      "cache_read_tokens": 0
+    },
+    "2c66f227-f602-4c7c-988f-067d76facb3f": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "IAM role enumeration and reconnaissance to identify credential theft capabilities",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1580",
+        "T1078.004"
+      ],
+      "rationale": "This is a GetRole call executed by AWS Resource Explorer 2 service (not an attack-assumed role) under an AWS service identity, not matching T1552.005's two-stage SSM+credential-usage pattern, T1580's 9-call discovery sequence, or T1078.004's console login signature. The event represents ordinary AWS service enumeration, not active attack behavior.",
+      "cost_usd": 0.0413535,
+      "error": null,
+      "cache_creation_tokens": 3634,
+      "cache_read_tokens": 15758
+    },
+    "995d4fdc-60e7-489a-bdaa-58de95e236f0": {
+      "technique_id": "T1552.005",
+      "technique_confidence": 0.92,
+      "resolution_path": "adediran_classified",
+      "query": "EC2 instance using assumed IAM role to enumerate EC2 instances for credential theft and lateral movement",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "The assumed role name 'stratus-red-team-ec2-steal-credentials-role' is the hardcoded identifier for T1552.005, and the ec2:DescribeInstances call matches the exact API pattern (GetCallerIdentity + DescribeInstances) expected in stage 2 of credential exfiltration, with ec2RoleDelivery confirming credentials sourced from an EC2 instance.",
+      "cost_usd": 0.036991800000000005,
+      "error": null,
+      "cache_creation_tokens": 3706,
+      "cache_read_tokens": 15758
+    },
+    "dc244306-59d0-4773-b2f4-1c84c4153916": {
+      "technique_id": null,
+      "technique_confidence": 0.94,
+      "resolution_path": "adediran_no_match",
+      "query": "IAM role policy enumeration and permission discovery for privilege escalation",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1136.003"
+      ],
+      "rationale": "Direct IAM API call by an IAMUser (not assumed role), not SSM-delivered, single read-only call outside the specific multi-call discovery or credential-access patterns required by T1580, T1552.005, or T1136.003; consistent with legitimate Terraform infrastructure-as-code activity.",
+      "cost_usd": 0.0405088,
+      "error": null,
+      "cache_creation_tokens": 5054,
+      "cache_read_tokens": 14191
+    },
+    "20846e4c-cb6b-4040-aa66-69ff1fb1590a": {
+      "technique_id": null,
+      "technique_confidence": 0.92,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 GetObject access with red team user agent simulating ransomware reconnaissance and data staging",
+      "retrieved_ids": [
+        "T1078.004",
+        "T1552.005",
+        "T1136.003"
+      ],
+      "rationale": "The event is an S3 GetObject call, but none of the three retrieved techniques describe S3 API activity; T1078.004 requires ConsoleLogin, T1552.005 requires SSM/STS/EC2 calls under a specific assumed role, and T1136.003 requires IAM user/policy/key creation. While the red team user agent and bucket naming indicate simulated attack activity, the specific technique being executed (S3 data staging) does not match any of the retrieved candidates.",
+      "cost_usd": 0.0359892,
+      "error": null,
+      "cache_creation_tokens": 3854,
+      "cache_read_tokens": 15505
+    },
+    "5a482a33-76eb-4c7a-bf91-f60fb9d642f8": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 data retrieval using IAM credentials with suspicious user agent and external IP source",
+      "retrieved_ids": [
+        "T1078.004",
+        "T1136.003",
+        "T1552.005"
+      ],
+      "rationale": "This is a standard S3 GetObject API call using valid IAM user credentials; it does not match the specific signatures of T1078.004 (console login without MFA), T1136.003 (creating admin IAM user), or T1552.005 (EC2 metadata credential theft via SSM). While the event shows suspicious indicators (external IP, unusual user agent), these do not align with any of the three retrieved technique patterns.",
+      "cost_usd": 0.0408326,
+      "error": null,
+      "cache_creation_tokens": 3844,
+      "cache_read_tokens": 15505
+    },
+    "5c5db249-3ae6-4236-b742-d570e4da65ee": {
+      "technique_id": null,
+      "technique_confidence": 0.68,
+      "resolution_path": "adediran_no_match",
+      "query": "AWS Systems Manager command execution monitoring and forensics - retrieving SSM command invocation results on EC2 instances",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1580",
+        "T1078.004"
+      ],
+      "rationale": "This SSM GetCommandInvocation event lacks both key distinguishing signals for T1552.005 or T1580: the userIdentity is a regular IAM user (not an assumed role with the hardcoded names), and there is no context showing the complementary non-SSM API calls (credential theft or discovery) that would confirm either technique. SSM is routinely used for legitimate EC2 administration.",
+      "cost_usd": 0.0389575,
+      "error": null,
+      "cache_creation_tokens": 3456,
+      "cache_read_tokens": 15758
+    },
+    "0bc4e744-744a-4604-916a-55c6dcdf85d4": {
+      "technique_id": null,
+      "technique_confidence": 0.97,
+      "resolution_path": "adediran_no_match",
+      "query": "AWS EC2 VPC enumeration and reconnaissance via DescribeVpcs API calls",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1580",
+        "T1136.003"
+      ],
+      "rationale": "Event is a benign read-only DescribeVpcs query by legitimate IAM user via Terraform automation; matches none of the attack patterns (no SSM delivery, no assumed attack roles, no sensitive operations, no multi-stage credential theft or account creation).",
+      "cost_usd": 0.0668626,
+      "error": null,
+      "cache_creation_tokens": 19330,
+      "cache_read_tokens": 0
+    },
+    "6c51e9a1-1f87-4e4c-be72-cdb4df7cab83": {
+      "technique_id": "T1485",
+      "technique_confidence": 0.85,
+      "resolution_path": "adediran_classified",
+      "query": "IAM user deleting S3 objects with ransomware bucket targeting",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1136.003"
+      ],
+      "rationale": "DeleteObject call targeting specific object versions in a bucket explicitly named with \"ransomware,\" using Stratus Red Team tooling\u2014consistent with the destruction phase of a T1485 S3 ransomware attack simulation.",
+      "cost_usd": 0.039583,
+      "error": null,
+      "cache_creation_tokens": 3883,
+      "cache_read_tokens": 15157
+    },
+    "fdab0a2b-7fba-411e-bcc4-0a0ea05dd5f1": {
+      "technique_id": "T1552.005",
+      "technique_confidence": 0.88,
+      "resolution_path": "adediran_classified",
+      "query": "Lateral movement via compromised EC2 instance assuming credential theft IAM role",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1580",
+        "T1078.004"
+      ],
+      "rationale": "SSM UpdateInstanceInformation event executed under the hardcoded assumed role 'stratus-red-team-ec2-steal-credentials-role', which is the definitive distinguishing signal for T1552.005 vs. T1580; this is the SSM-delivered credential theft phase prior to follow-up API calls.",
+      "cost_usd": 0.039984000000000006,
+      "error": null,
+      "cache_creation_tokens": 3783,
+      "cache_read_tokens": 15758
+    },
+    "ac1b4788-6dda-4ab8-965f-98f7df7c1f5e": {
+      "technique_id": null,
+      "technique_confidence": 0.97,
+      "resolution_path": "adediran_no_match",
+      "query": "AWS VPC subnet enumeration and network reconnaissance",
+      "retrieved_ids": [
+        "T1078.004",
+        "T1552.005",
+        "T1580"
+      ],
+      "rationale": "A direct DescribeSubnets API call from a regular IAM user via Terraform; none of the three techniques apply. T1078.004 requires a console login event, T1552.005 requires SSM-delivered credential theft with a specific assumed role, and T1580 requires a 9-call discovery pattern via SSM with a different role. This is background AWS activity (infrastructure-as-code), not any attack technique.",
+      "cost_usd": 0.06676069999999999,
+      "error": null,
+      "cache_creation_tokens": 19269,
+      "cache_read_tokens": 0
+    },
+    "fe389159-94f9-43f7-8c2e-7d7afbab973a": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "EC2 network interface creation for infrastructure modification and lateral movement",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "CreateNetworkInterface is infrastructure modification via legitimate EC2 API, not one of the three technique patterns: T1580's 9-call discovery sequence, T1552.005's credential theft via metadata, or T1078.004's console login without MFA.",
+      "cost_usd": 0.041861800000000005,
+      "error": null,
+      "cache_creation_tokens": 4107,
+      "cache_read_tokens": 15758
+    },
+    "4496822b-4e80-4f7e-a56f-de51cea0fade": {
+      "technique_id": null,
+      "technique_confidence": 0.62,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 object upload by IAM user to ransomware-labeled bucket for potential data staging or exfiltration",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1552.005"
+      ],
+      "rationale": "A single PutObject to a ransomware-labeled bucket matches only the final step of T1485; without preceding ListObjectVersions and DeleteObject events constituting the core data destruction, the evidence is insufficient to attribute this to T1485, and the search query's emphasis on data staging/exfiltration suggests a different technique.",
+      "cost_usd": 0.05811630000000001,
+      "error": null,
+      "cache_creation_tokens": 3983,
+      "cache_read_tokens": 15520
+    },
+    "a41efa5b-81b2-4427-9e38-ff4b6889452c": {
+      "technique_id": "T1485",
+      "technique_confidence": 0.85,
+      "resolution_path": "adediran_classified",
+      "query": "S3 object deletion by IAM user for data destruction or ransomware attack",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1552.005"
+      ],
+      "rationale": "DeleteObject call on bucket \"stratus-red-team-ransomware-bucket-tdojif\" with stratus-red-team userAgent strongly indicates participation in a T1485 data destruction attack simulation; bucket name and tool identity confirm ransomware-style impact pattern, though single event lacks full pattern context (ListObjectVersions and PutObject).",
+      "cost_usd": 0.050737000000000004,
+      "error": null,
+      "cache_creation_tokens": 3862,
+      "cache_read_tokens": 15520
+    },
+    "b183ff41-26d5-475f-9630-bb2378155e81": {
+      "technique_id": null,
+      "technique_confidence": 0.78,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 GetObject API usage for data exfiltration and reconnaissance",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1485",
+        "T1580"
+      ],
+      "rationale": "A single s3:GetObject call does not match any of the three techniques' documented detonation sequences: T1552.005 requires SSM + sts/ec2 calls, T1485 requires ListObjectVersions + DeleteObject + PutObject, and T1580 requires 9 specific discovery API calls; this event follows none of these patterns.",
+      "cost_usd": 0.041412599999999994,
+      "error": null,
+      "cache_creation_tokens": 3851,
+      "cache_read_tokens": 15775
+    },
+    "7d7166d8-fe59-49cb-b137-23cf6431d9f1": {
+      "technique_id": null,
+      "technique_confidence": 0.92,
+      "resolution_path": "adediran_no_match",
+      "query": "EC2 DescribeAccountAttributes reconnaissance enumeration",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "Single DescribeAccountAttributes call from direct IAM user credentials does not match T1580's 9-call enumeration under assumed role, T1552.005's credential exfiltration pattern under assumed role, or T1078.004's console login event signature; the required technical distinguishing signals are absent.",
+      "cost_usd": 0.0319065,
+      "error": null,
+      "cache_creation_tokens": 3404,
+      "cache_read_tokens": 15758
+    },
+    "135dbf20-b4ce-4104-a1db-78a9e2e2753c": {
+      "technique_id": "T1580",
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_classified",
+      "query": "EC2 instance attempting to enumerate AWS IAM authorization details and account permissions via GetAccountAuthorizationDetails API",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "Event uses the hardcoded assumed-role name 'stratus-red-team-ec2-enumerate-role' and calls GetAccountAuthorizationDetails, one of the 9-call discovery sequence in T1580 (Cloud Infrastructure Discovery), executed from an EC2 instance context despite AccessDenied result.",
+      "cost_usd": 0.03830360000000001,
+      "error": null,
+      "cache_creation_tokens": 3836,
+      "cache_read_tokens": 15758
+    },
+    "67c9d987-c290-4a2e-b5a4-cf864dc5e132": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 data exfiltration via IAM user credentials from external IP address",
+      "retrieved_ids": [
+        "T1078.004",
+        "T1552.005",
+        "T1136.003"
+      ],
+      "rationale": "This is a standard S3 GetObject operation using valid IAM user credentials from an external IP address. It does not match any of the retrieved techniques: not a console login without MFA (T1078.004), not EC2 metadata credential theft with SSM operations (T1552.005), and not IAM backdoor user creation (T1136.003). The techniques provided do not cover S3 data exfiltration via normal API access with legitimate credentials.",
+      "cost_usd": 0.0425684,
+      "error": null,
+      "cache_creation_tokens": 3851,
+      "cache_read_tokens": 15505
+    },
+    "a01a597f-1f73-4835-8bd8-6eb3d34f63d0": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "VPC subnet creation for network reconnaissance and infrastructure discovery",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "CreateSubnet is an infrastructure provisioning operation, not a discovery, credential-access, or authentication event. It lacks the required patterns: T1580 needs 9 specific read-only discovery calls via SSM with a particular assumed role; T1552.005 requires credential theft and specific follow-up API calls; T1078.004 requires a ConsoleLogin event. This is ordinary infrastructure creation, despite test-related tags.",
+      "cost_usd": 0.043660199999999996,
+      "error": null,
+      "cache_creation_tokens": 4109,
+      "cache_read_tokens": 15758
+    },
+    "0ef251a1-aaf4-40d3-8a8c-6e233096e48f": {
+      "technique_id": null,
+      "technique_confidence": 0.78,
+      "resolution_path": "adediran_no_match",
+      "query": "AWS Systems Manager GetCommandInvocation remote command execution on EC2 instance",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1580",
+        "T1078.004"
+      ],
+      "rationale": "SSM GetCommandInvocation event alone is insufficient and ambiguous; the userIdentity is a regular IAM user, not the specific assumed-role names (steal-credentials-role or enumerate-role) required by T1552.005 or T1580; no follow-on API calls present to confirm either technique's activity pattern.",
+      "cost_usd": 0.0359281,
+      "error": null,
+      "cache_creation_tokens": 3434,
+      "cache_read_tokens": 15758
+    },
+    "a30f90a7-5ed1-4f15-b0b7-99bfac015663": {
+      "technique_id": null,
+      "technique_confidence": 0.78,
+      "resolution_path": "adediran_no_match",
+      "query": "Remote shell command execution on EC2 instance via AWS Systems Manager SendCommand",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1580",
+        "T1078.004"
+      ],
+      "rationale": "This SSM SendCommand event lacks the two key distinguishing signals required to confidently attribute it to either T1552.005 or T1580: (1) neither the \"stratus-red-team-ec2-steal-credentials-role\" nor \"stratus-red-team-ec2-enumerate-role\" assumed-role names appear in userIdentity (which shows a regular IAMUser instead), and (2) no subsequent API calls characteristic of either technique are visible in this single event. Per the technique descriptions, an SSM event alone without these context signals is ambiguous and may represent ordinary EC2 administration unrelated to the targeted attack patterns.",
+      "cost_usd": 0.03801449999999999,
+      "error": null,
+      "cache_creation_tokens": 3919,
+      "cache_read_tokens": 15758
+    },
+    "4354cd25-4646-4ed3-861d-47d60eb33a4d": {
+      "technique_id": null,
+      "technique_confidence": 0.98,
+      "resolution_path": "adediran_no_match",
+      "query": "VPC infrastructure reconnaissance through EC2 DescribeVpcClassicLink API enumeration",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1136.003"
+      ],
+      "rationale": "Event is a single read-only DescribeVpcClassicLink call from a regular IAMUser via Terraform (Infrastructure-as-Code), lacking any indicators of the three candidate techniques: no red-team assumed role, no SSM delivery, no 9-call discovery sequence, no credential theft pattern, and no IAM account creation activity.",
+      "cost_usd": 0.0371712,
+      "error": null,
+      "cache_creation_tokens": 3556,
+      "cache_read_tokens": 15760
+    },
+    "dec62f3e-8e66-3a2c-91cc-5e9f967b544f": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 writes to CloudTrail audit log storage buckets",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1580"
+      ],
+      "rationale": "This is a legitimate CloudTrail service PutObject write to its own audit log storage bucket. The invoked identity is cloudtrail.amazonaws.com (AWS service, not attacker), the object is a CloudTrail-Digest file (not a ransom note), and there are no preceding DeleteObject calls or signs of malicious activity. None of the three retrieved techniques (T1485 data destruction, T1078.004 console login, T1580 discovery) match this normal AWS system operation.",
+      "cost_usd": 0.0439958,
+      "error": null,
+      "cache_creation_tokens": 3876,
+      "cache_read_tokens": 15410
+    },
+    "8770a6a2-8596-4971-bce2-7cec8417f834": {
+      "technique_id": null,
+      "technique_confidence": 0.68,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 object deletion via IAM credentials to destroy database backup files",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1552.005"
+      ],
+      "rationale": "While this DeleteObject event occurs on a bucket with 'ransomware' in its name and targets a database backup file\u2014consistent with data destruction\u2014it represents only a single deletion call. T1485 (Data Destruction) requires a complete multi-step detonation pattern: an initial s3:ListObjectVersions call, multiple sequential s3:DeleteObject calls targeting each version, and finally an s3:PutObject call uploading a ransom note. This lone event does not demonstrate the required pattern and is consistent with ordinary S3 object deletion; insufficient evidence to confidently attribute it to the full T1485 technique.",
+      "cost_usd": 0.052079,
+      "error": null,
+      "cache_creation_tokens": 6811,
+      "cache_read_tokens": 34923
+    },
+    "e6ee9f7e-d1fd-4746-8e1c-0197e1082db2": {
+      "technique_id": null,
+      "technique_confidence": 0.7,
+      "resolution_path": "adediran_no_match",
+      "query": "AWS Systems Manager SSM command execution on EC2 instance via GetCommandInvocation to retrieve command output",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1580",
+        "T1078.004"
+      ],
+      "rationale": "This GetCommandInvocation event lacks the assumed-role identity signals documented as key distinguishing features for T1552.005 or T1580; the direct IAMUser identity and absence of accompanying API calls make confident attribution impossible, consistent with the techniques' own warnings that SSM events alone are ambiguous and may legitimately be neither technique.",
+      "cost_usd": 0.043129499999999994,
+      "error": null,
+      "cache_creation_tokens": 3450,
+      "cache_read_tokens": 15758
+    },
+    "a5593d6f-93af-4a54-b0a0-5f586df0a006": {
+      "technique_id": null,
+      "technique_confidence": 0.87,
+      "resolution_path": "adediran_no_match",
+      "query": "AWS VPC route table enumeration and network infrastructure reconnaissance via DescribeRouteTables API",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "Event is a single DescribeRouteTables call by IAM user from external IP, not matching T1580's 9-call SSM-delivered pattern under an assumed role, T1552.005's credential-theft + GetCallerIdentity + DescribeInstances sequence, or T1078.004's console-login signature; while the userAgent hints at red team activity, the event does not fit the retrieved technique execution patterns.",
+      "cost_usd": 0.0348903,
+      "error": null,
+      "cache_creation_tokens": 3559,
+      "cache_read_tokens": 15758
+    },
+    "20ee463b-5584-3e62-896d-dc182332d749": {
+      "technique_id": null,
+      "technique_confidence": 0.96,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 bucket access control list enumeration to discover and assess bucket permissions.",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1552.005"
+      ],
+      "rationale": "This event is a read-only GetBucketAcl operation initiated by CloudTrail on its own logging bucket, representing ordinary AWS service activity rather than any of the four attack techniques (data destruction, console login without MFA, or instance credential theft).",
+      "cost_usd": 0.0376081,
+      "error": null,
+      "cache_creation_tokens": 3641,
+      "cache_read_tokens": 15520
+    },
+    "faf997a7-928b-458b-a794-76fc9f5b4eba": {
+      "technique_id": "T1485",
+      "technique_confidence": 0.9,
+      "resolution_path": "adediran_classified",
+      "query": "S3 object deletion via IAM credentials for data destruction",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1552.005"
+      ],
+      "rationale": "This is a DeleteObject call targeting a versioned object in a bucket explicitly named \"ransomware,\" using Stratus Red Team tooling and valid IAM credentials\u2014consistent with T1485's detonation pattern of sequential s3:DeleteObject calls that destroy S3 bucket contents to simulate ransomware impact.",
+      "cost_usd": 0.0400755,
+      "error": null,
+      "cache_creation_tokens": 3872,
+      "cache_read_tokens": 15520
+    },
+    "f6562aff-37b9-474c-a3e5-74281fbe59d8": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "EC2 instance attribute enumeration to discover API-stop protection configuration",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "Single DescribeInstanceAttribute call by regular IAMUser via Terraform (legitimate IaC); no evidence of T1580's 9-call discovery sequence with enumerate-role, T1552.005's SSM-delivered credential theft with steal-credentials-role, or T1078.004's console login event; ordinary infrastructure management activity.",
+      "cost_usd": 0.0386681,
+      "error": null,
+      "cache_creation_tokens": 3492,
+      "cache_read_tokens": 15758
+    },
+    "b0a87e35-d8de-4f1e-b804-8a568213a404": {
+      "technique_id": null,
+      "technique_confidence": 0.88,
+      "resolution_path": "adediran_no_match",
+      "query": "VPC reconnaissance through AWS EC2 DescribeVpcAttribute API enumeration using IAM credentials",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1078.004",
+        "T1580"
+      ],
+      "rationale": "This is a single read-only ec2:DescribeVpcAttribute call from an IAMUser (not an assumed role), not SSM-delivered, lacking the required call sequences or event types that characterize T1552.005, T1078.004, or T1580. While reconnaissance activity, it does not match any retrieved technique's specific pattern.",
+      "cost_usd": 0.0657529,
+      "error": null,
+      "cache_creation_tokens": 19283,
+      "cache_read_tokens": 0
+    },
+    "32b189eb-0bb4-4cc4-ae25-1c20b9c28269": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "IAM user accessing and retrieving S3 objects from ransomware-labeled bucket",
+      "retrieved_ids": [
+        "T1078.004",
+        "T1136.003",
+        "T1485"
+      ],
+      "rationale": "This is a single s3:GetObject read operation, not any of the three attack techniques. T1485 requires destructive s3:DeleteObject calls; T1078.004 and T1136.003 require entirely different event types (console login and IAM creation, respectively). The bucket name contains \"ransomware\" but the operation itself is a benign read, not an attack pattern.",
+      "cost_usd": 0.0659154,
+      "error": null,
+      "cache_creation_tokens": 19004,
+      "cache_read_tokens": 0
+    },
+    "6dbcf999-46eb-401a-8a56-689812992fee": {
+      "technique_id": null,
+      "technique_confidence": 0.35,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 object upload via Terraform/AWS SDK to bucket with ransomware testing naming",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1580"
+      ],
+      "rationale": "Single PutObject event to a ransomware-testing bucket lacks sufficient evidence to confirm T1485 attribution. File name \"ambitious decade.sql\" does not match ransom note patterns, and no visible prior ListObjectVersions/DeleteObject calls that define the T1485 destruction sequence. Consistent with routine Terraform deployment.",
+      "cost_usd": 0.0501745,
+      "error": null,
+      "cache_creation_tokens": 3969,
+      "cache_read_tokens": 15410
+    },
+    "1e0c7049-ab4e-3dee-bd08-0300334ef37a": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "AWS service role assumption via STS AssumeRole API to obtain temporary credentials",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1078.004",
+        "T1580"
+      ],
+      "rationale": "This is a legitimate sts:AssumeRole call by the AWS service resource-explorer-2 assuming its own service-linked role; it matches none of the three attack techniques because there is no SSM delivery, no compromised EC2 instance identity, no console login, and no discovery API call pattern \u2014 this is benign AWS service operation.",
+      "cost_usd": 0.043474299999999994,
+      "error": null,
+      "cache_creation_tokens": 4446,
+      "cache_read_tokens": 15758
+    },
+    "b741fcd5-e439-4dd6-bb32-f453cfe12fda": {
+      "technique_id": null,
+      "technique_confidence": 0.88,
+      "resolution_path": "adediran_no_match",
+      "query": "GetRole API enumeration for EC2 credential harvesting",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1580",
+        "T1136.003"
+      ],
+      "rationale": "This GetRole call originates from AWS Resource Explorer service, not from attacker credentials or the expected attack sequence. While the queried role name matches T1552.005, the execution pattern (single GetRole from AWS services) does not match T1552.005 (SSM + GetCallerIdentity + DescribeInstances), T1580 (9-call discovery set), or T1136.003 (CreateUser sequence). The NoSuchEntityException and AWS service source indicate legitimate service activity, not an attack technique execution.",
+      "cost_usd": 0.0674718,
+      "error": null,
+      "cache_creation_tokens": 19395,
+      "cache_read_tokens": 0
+    },
+    "38ea7f96-e08b-48f1-93d9-02adeb42797c": {
+      "technique_id": "T1485",
+      "technique_confidence": 0.75,
+      "resolution_path": "adediran_classified",
+      "query": "IAM user uploading files to S3 bucket for ransomware or malware staging and exfiltration",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1552.005"
+      ],
+      "rationale": "This PutObject to a \"stratus-red-team-ransomware-bucket\" by the stratus-red-team tool is consistent with T1485's final step (uploading a ransom note), though the absence of prior destructive events (ListObjectVersions and DeleteObject calls) in this single event creates moderate uncertainty.",
+      "cost_usd": 0.0854727,
+      "error": null,
+      "cache_creation_tokens": 19516,
+      "cache_read_tokens": 0
+    },
+    "ec185ea3-c2a4-4976-8081-d3d839e6a3ea": {
+      "technique_id": null,
+      "technique_confidence": 0.9,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 data exfiltration through compromised IAM user credentials",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1078.004",
+        "T1136.003"
+      ],
+      "rationale": "This event is an S3 GetObject by an IAMUser, which matches none of the candidate techniques. T1552.005 expects SSM-delivered credential theft followed by specific API calls (sts:GetCallerIdentity, ec2:DescribeInstances), not S3 operations; T1078.004 expects console signin events; T1136.003 expects IAM user creation. While potentially representing data exfiltration, this event lacks the specific attack signatures that would tie it to any of the provided techniques.</anionale>\n</invoke>",
+      "cost_usd": 0.0703521,
+      "error": null,
+      "cache_creation_tokens": 19356,
+      "cache_read_tokens": 0
+    },
+    "fe705c9c-b9ed-4f0d-b51e-f2f314367a5f": {
+      "technique_id": null,
+      "technique_confidence": 0.82,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 object upload for ransomware payload staging using Terraform automation",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1580"
+      ],
+      "rationale": "This single PutObject event lacks the preceding s3:ListObjectVersions and sequential s3:DeleteObject calls that define the T1485 data destruction signature, making the evidence insufficient to confidently attribute it to that technique despite the suggestive bucket name and search query.",
+      "cost_usd": 0.0669517,
+      "error": null,
+      "cache_creation_tokens": 19387,
+      "cache_read_tokens": 0
+    },
+    "7223bfbb-a14c-4718-80e7-9fa9747852d4": {
+      "technique_id": null,
+      "technique_confidence": 0.88,
+      "resolution_path": "adediran_no_match",
+      "query": "AWS EC2 account attribute enumeration reconnaissance discovery",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1078.004",
+        "T1580"
+      ],
+      "rationale": "DescribeAccountAttributes is not part of any of the three techniques' defined API call patterns; the event uses an IAMUser identity rather than the assumed roles specified for T1552.005 and T1580; and it is a direct API call, not SSM-delivered as required by T1552.005 and T1580's documented attack flows.",
+      "cost_usd": 0.0310325,
+      "error": null,
+      "cache_creation_tokens": 3402,
+      "cache_read_tokens": 15758
+    },
+    "f8ebcb83-354a-47c9-a86e-22be99d59c3a": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 object tag enumeration and metadata extraction for reconnaissance purposes",
+      "retrieved_ids": [
+        "T1485",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "GetObjectTagging is a read-only S3 API call that matches none of the three techniques: T1485 requires destructive DeleteObject/PutObject sequences; T1552.005 requires SSM/STS/EC2 credential theft mechanics; T1078.004 requires a ConsoleLogin event from signin.amazonaws.com. This event fits no attack technique footprint among the candidates.",
+      "cost_usd": 0.07498840000000001,
+      "error": null,
+      "cache_creation_tokens": 19452,
+      "cache_read_tokens": 0
+    },
+    "b303d1b7-ae62-4848-b4ab-a93765364e4d": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "internet gateway creation for credential theft or exfiltration attack",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1078.004",
+        "T1580"
+      ],
+      "rationale": "CreateInternetGateway is infrastructure provisioning, not part of any of the three techniques' attack sequences (T1552.005 requires SSM commands + specific credential/discovery API calls; T1078.004 requires ConsoleLogin events; T1580 requires 9 specific read-only discovery calls). This event represents pre-attack setup rather than the attack technique itself.",
+      "cost_usd": 0.037271,
+      "error": null,
+      "cache_creation_tokens": 3779,
+      "cache_read_tokens": 15758
+    },
+    "6c4e920c-ac2c-414c-afc4-f9c4e846a870": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "AWS VPC subnet enumeration and cloud infrastructure reconnaissance via EC2 DescribeSubnets API",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "This is a direct DescribeSubnets API call made via Terraform by an IAMUser, exhibiting no attack technique signatures: lacks the SSM delivery and 9-call sequence required for T1580, lacks credential theft and assumed-role patterns for T1552.005, and is not a console login event for T1078.004. The Terraform user agent and direct API call pattern indicate ordinary infrastructure provisioning.",
+      "cost_usd": 0.06676170000000001,
+      "error": null,
+      "cache_creation_tokens": 19281,
+      "cache_read_tokens": 0
+    },
+    "e0601c4c-f227-4a2c-880d-2f8b4618e6df": {
+      "technique_id": null,
+      "technique_confidence": 0.88,
+      "resolution_path": "adediran_no_match",
+      "query": "EC2 DescribeAccountAttributes API call for account reconnaissance and discovery",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1136.003"
+      ],
+      "rationale": "The ec2:DescribeAccountAttributes call is a direct API invocation from an external IP by an IAMUser, not SSM-delivered and not from any of the required assumed roles. It doesn't match T1580's specific 9-call discovery sequence under enumerate-role, T1552.005's credential-theft pattern with steal-credentials-role, or T1136.003's user-account-creation sequence.",
+      "cost_usd": 0.06499469999999999,
+      "error": null,
+      "cache_creation_tokens": 19167,
+      "cache_read_tokens": 0
+    },
+    "c17f714d-e6b3-3c58-a240-5591e474d2d5": {
+      "technique_id": null,
+      "technique_confidence": 0.96,
+      "resolution_path": "adediran_no_match",
+      "query": "AWS service principal assuming service-linked IAM role",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1078.004",
+        "T1580"
+      ],
+      "rationale": "This is a legitimate AWS service principal (resource-explorer-2) assuming its own service-linked role \u2014 normal background activity with no indicators of compromise, credential theft, console access abuse, or discovery enumeration.",
+      "cost_usd": 0.0370785,
+      "error": null,
+      "cache_creation_tokens": 4428,
+      "cache_read_tokens": 15758
+    },
+    "6209a846-c555-4348-b7f1-f3e21da14a31": {
+      "technique_id": "T1136.003",
+      "technique_confidence": 0.75,
+      "resolution_path": "adediran_classified",
+      "query": "IAM privilege escalation via AttachUserPolicy with AdministratorAccess to another user",
+      "retrieved_ids": [
+        "T1136.003",
+        "T1078.004",
+        "T1580"
+      ],
+      "rationale": "AttachUserPolicy event applies AWS-managed AdministratorAccess to user 'malicious-iam-user', matching the privilege-escalation step of T1136.003 (Create Account: Cloud Account), using the Stratus Red Team user agent documented in the technique's reference implementation.",
+      "cost_usd": 0.0744647,
+      "error": null,
+      "cache_creation_tokens": 18830,
+      "cache_read_tokens": 0
+    },
+    "9dfb693a-6360-48eb-8298-838eab9dbe72": {
+      "technique_id": "T1485",
+      "technique_confidence": 0.82,
+      "resolution_path": "adediran_classified",
+      "query": "S3 object upload for ransomware payload staging or deployment",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1580"
+      ],
+      "rationale": "Event is a PutObject uploading a ransom note file (\"purse-secluded.txt\") to a bucket explicitly labeled \"stratus-red-team-ransomware-bucket,\" matching the final step of T1485's ransomware simulation detonation sequence. Bucket name, filename pattern, and stratus-red-team userAgent identifier provide unambiguous evidence of the Data Destruction technique.",
+      "cost_usd": 0.040213700000000005,
+      "error": null,
+      "cache_creation_tokens": 3987,
+      "cache_read_tokens": 15410
+    },
+    "2f688bb8-65e5-4c3b-830e-65f83e24fa13": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 GetObject calls for data exfiltration and unauthorized object access using IAM credentials",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1078.004",
+        "T1136.003"
+      ],
+      "rationale": "This S3 GetObject operation by a valid IAMUser does not match any candidate technique: not credential theft via EC2 metadata (T1552.005), not console authentication (T1078.004), and not IAM user creation (T1136.003).",
+      "cost_usd": 0.0393048,
+      "error": null,
+      "cache_creation_tokens": 3858,
+      "cache_read_tokens": 15505
+    },
+    "6f33fcea-68cc-42e3-b8fa-bedc2d2a7b9a": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "Launch EC2 instance with IAM instance profile to enable AWS resource enumeration",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1580",
+        "T1078.004"
+      ],
+      "rationale": "This is a failed RunInstances API call (errorCode: Client.InvalidParameterValue) with no SSM activity, discovery API calls, or console login\u2014none of the three techniques match. While the instance profile name suggests preparation for T1580, actual attack execution (SSM commands, discovery calls) never occurs; this is only failed infrastructure provisioning.",
+      "cost_usd": 0.06856099999999998,
+      "error": null,
+      "cache_creation_tokens": 19679,
+      "cache_read_tokens": 0
+    },
+    "a58ed974-efca-4eed-8b1f-250ca56e642a": {
+      "technique_id": "T1552.005",
+      "technique_confidence": 0.8,
+      "resolution_path": "adediran_classified",
+      "query": "EC2 instance credential theft through assumed IAM role with excessive permissions",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1580",
+        "T1078.004"
+      ],
+      "rationale": "SSM event (UpdateInstanceInformation) occurring under the hardcoded \"stratus-red-team-ec2-steal-credentials-role\" assumed role, which is the definitive role name for T1552.005 credential theft\u2014not the \"enumerate-role\" used by T1580 discovery.",
+      "cost_usd": 0.04113649999999999,
+      "error": null,
+      "cache_creation_tokens": 3783,
+      "cache_read_tokens": 15758
+    },
+    "e7d6c307-ec28-4f27-a198-9ce70a49d198": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 GetObject retrieval of archive objects for data exfiltration",
+      "retrieved_ids": [
+        "T1485",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "This event is an S3 GetObject read operation that does not match any of the three retrieved techniques: T1485 requires DeleteObject calls for destruction (not GetObject reads), T1552.005 requires SSM and credential theft events (not S3 operations), and T1078.004 requires ConsoleLogin events (not S3 API calls).",
+      "cost_usd": 0.04685979999999999,
+      "error": null,
+      "cache_creation_tokens": 3849,
+      "cache_read_tokens": 15520
+    },
+    "4d7b8ae8-d1d5-4fcd-b45b-bbcdbb75d3c2": {
+      "technique_id": "T1485",
+      "technique_confidence": 0.72,
+      "resolution_path": "adediran_classified",
+      "query": "S3 object deletion attack - ransomware data destruction via DeleteObject",
+      "retrieved_ids": [
+        "T1485",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "S3 DeleteObject targeting a specific version in a bucket explicitly labeled \"stratus-red-team-ransomware\" with matching userAgent, consistent with T1485's sequential object version deletion; ambiguity due to single event visibility rather than full attack sequence.",
+      "cost_usd": 0.0399987,
+      "error": null,
+      "cache_creation_tokens": 3882,
+      "cache_read_tokens": 15520
+    },
+    "7702a10a-fbdd-4169-a13a-d547059b8530": {
+      "technique_id": null,
+      "technique_confidence": 0.78,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 object deletion by IAM user credentials for data destruction or ransomware activity",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1136.003"
+      ],
+      "rationale": "Single DeleteObject call is insufficient to demonstrate T1485's required pattern of sequential, multi-version deletions followed by ransom note upload; consistent with ordinary S3 object deletion activity.",
+      "cost_usd": 0.0710411,
+      "error": null,
+      "cache_creation_tokens": 19051,
+      "cache_read_tokens": 0
+    },
+    "ff656f6d-63ae-4645-9970-ed51b088484f": {
+      "technique_id": null,
+      "technique_confidence": 0.97,
+      "resolution_path": "adediran_no_match",
+      "query": "EC2 network interface deletion for defense evasion or infrastructure tampering",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1485"
+      ],
+      "rationale": "DeleteNetworkInterface is a destructive EC2 operation executed directly by an IAM user via Terraform, matching none of the three retrieved techniques: T1580 requires SSM-delivered discovery enumeration under a specific assumed role; T1552.005 requires credential extraction followed by specific API pairs under a different assumed role; T1485 targets S3 object destruction. This is ordinary infrastructure management.",
+      "cost_usd": 0.06148869999999999,
+      "error": null,
+      "cache_creation_tokens": 19299,
+      "cache_read_tokens": 0
+    },
+    "d2414715-46bd-4ba5-ba9d-da01f4c31fb0": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 GetObject operation using valid IAM credentials to access and retrieve data from bucket",
+      "retrieved_ids": [
+        "T1078.004",
+        "T1552.005",
+        "T1136.003"
+      ],
+      "rationale": "This is an authorized S3 GetObject operation using valid IAM credentials\u2014ordinary AWS activity. None of the three retrieved techniques describe S3 data retrieval: T1078.004 requires ConsoleLogin events (signin.amazonaws.com), T1552.005 requires SSM-delivered EC2 credential extraction, and T1136.003 requires IAM user creation with AdministratorAccess policy attachment.",
+      "cost_usd": 0.0662883,
+      "error": null,
+      "cache_creation_tokens": 19351,
+      "cache_read_tokens": 0
+    },
+    "d281d4fb-8a71-46cc-b8c2-9a295b7e1dfb": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "AWS VPC network topology reconnaissance through EC2 route table enumeration",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1078.004",
+        "T1580"
+      ],
+      "rationale": "Event is a direct IAMUser DescribeRouteTables call executed via Terraform, not SSM-delivered or console-based; lacks the assumed-role identities, delivery mechanisms, and call patterns required by T1552.005, T1078.004, or T1580.",
+      "cost_usd": 0.0387778,
+      "error": null,
+      "cache_creation_tokens": 3629,
+      "cache_read_tokens": 15758
+    },
+    "c9a15326-1192-4503-881b-4a8a66f3f5f6": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "EC2 instance registering as AWS Systems Manager managed instance using assumed role credentials",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1580",
+        "T1078.004"
+      ],
+      "rationale": "Event shows routine EC2 instance SSM registration using the default aws:ec2-instance instance profile role, not the attack-specific role names (stratus-red-team-ec2-steal-credentials-role or stratus-red-team-ec2-enumerate-role) that distinguish T1552.005 and T1580; lacks credential-theft or discovery API call patterns required by any candidate technique.",
+      "cost_usd": 0.0350915,
+      "error": null,
+      "cache_creation_tokens": 4069,
+      "cache_read_tokens": 15758
+    },
+    "a128cb36-c30e-44d9-acc6-4ff9fcda5553": {
+      "technique_id": null,
+      "technique_confidence": 0.9,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 GetObject retrieval of compressed archive file by IAM user from remote IP address",
+      "retrieved_ids": [
+        "T1078.004",
+        "T1136.003",
+        "T1580"
+      ],
+      "rationale": "This is a legitimate S3 GetObject operation by an authenticated IAM user that does not match any of the three attack techniques: not a console login (T1078.004), not account creation (T1136.003), and not the SSM-delivered 9-call discovery pattern of T1580. It represents routine AWS background activity.",
+      "cost_usd": 0.06273770000000001,
+      "error": null,
+      "cache_creation_tokens": 19255,
+      "cache_read_tokens": 0
+    },
+    "2ced6ee1-6c5b-4095-b305-039f7c4fedcd": {
+      "technique_id": null,
+      "technique_confidence": 0.87,
+      "resolution_path": "adediran_no_match",
+      "query": "AWS account attribute enumeration through EC2 DescribeAccountAttributes reconnaissance",
+      "retrieved_ids": [
+        "T1078.004",
+        "T1552.005",
+        "T1580"
+      ],
+      "rationale": "DescribeAccountAttributes is not part of T1580's fixed 9-call discovery sequence, T1552.005's GetCallerIdentity+DescribeInstances pattern, or T1078.004's console-login signature; the userIdentity is an IAMUser rather than an assumed role, further ruling out the EC2 compromise techniques.",
+      "cost_usd": 0.0663133,
+      "error": null,
+      "cache_creation_tokens": 19161,
+      "cache_read_tokens": 0
+    },
+    "c671f39b-341a-4ae0-807b-773e17c4effa": {
+      "technique_id": null,
+      "technique_confidence": 0.55,
+      "resolution_path": "adediran_no_match",
+      "query": "EC2 instance using assumed role to enumerate Systems Manager associations for potential credential access",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1580",
+        "T1078.004"
+      ],
+      "rationale": "The assumed role matches T1552.005 exactly, and SSM enumeration is consistent with the attack context; however, ListInstanceAssociations is not part of the documented two-stage credential theft sequence (stage 1 SSM commands or stage 2 API calls), and the technique description explicitly notes that isolated SSM events are ambiguous and may represent legitimate administrative activity.",
+      "cost_usd": 0.045914300000000005,
+      "error": null,
+      "cache_creation_tokens": 3796,
+      "cache_read_tokens": 15758
+    },
+    "d243c40a-8452-4f99-a65f-c35822431197": {
+      "technique_id": "T1136.003",
+      "technique_confidence": 0.72,
+      "resolution_path": "adediran_classified",
+      "query": "Creating IAM access keys for credential access and lateral movement persistence",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1136.003",
+        "T1078.004"
+      ],
+      "rationale": "This CreateAccessKey event for user \"malicious-iam-user\" with stratus-red-team user agent represents the third and final step of T1136.003 (Create Account: Cloud Account); the search query explicitly references credential access and lateral movement persistence, matching the technique's objectives; confidence is moderated because only one of three required sequential events is visible in this data.",
+      "cost_usd": 0.07377239999999999,
+      "error": null,
+      "cache_creation_tokens": 18986,
+      "cache_read_tokens": 0
+    },
+    "6f15cb6a-5a72-4070-8bc7-f70c0db8369a": {
+      "technique_id": "T1552.005",
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_classified",
+      "query": "EC2 instance IAM role credential theft and abuse - using stolen credentials from EC2 to perform AWS STS identity reconnaissance",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1580",
+        "T1078.004"
+      ],
+      "rationale": "Event shows sts:GetCallerIdentity called with credentials from stratus-red-team-ec2-steal-credentials-role under ec2RoleDelivery, sourced from external IP \u2014 this matches Stage 2 of T1552.005 (stealing and abusing EC2 instance credentials externally), distinguishable from T1580 by the hardcoded steal-credentials role name.",
+      "cost_usd": 0.0364835,
+      "error": null,
+      "cache_creation_tokens": 3801,
+      "cache_read_tokens": 15758
+    },
+    "596b91e8-e8f3-40ed-b5f7-b00827272a3d": {
+      "technique_id": "T1485",
+      "technique_confidence": 0.9,
+      "resolution_path": "adediran_classified",
+      "query": "S3 object deletion via IAM credentials to destroy or exfiltrate data, particularly targeting backup or database files",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1552.005"
+      ],
+      "rationale": "Single s3:DeleteObject call targeting a SQL database file from a bucket explicitly named \"ransomware\" using the stratus-red-team attack simulation tool's user agent, matching T1485's pattern of sequential object version deletion for data destruction.",
+      "cost_usd": 0.0409567,
+      "error": null,
+      "cache_creation_tokens": 3876,
+      "cache_read_tokens": 15520
+    },
+    "d5020659-859d-4267-99f3-5edc21651052": {
+      "technique_id": null,
+      "technique_confidence": 0.96,
+      "resolution_path": "adediran_no_match",
+      "query": "AWS VPC attribute enumeration and network configuration discovery via EC2 API",
+      "retrieved_ids": [
+        "T1580",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "Single read-only EC2 API call (DescribeVpcAttribute) executed directly via Terraform by legitimate IAM user \"forensiq-dev\"; no SSM delivery, no attack-pattern call sequence, no assumed role, no console login\u2014consistent with ordinary infrastructure-as-code management, not any of the three attack techniques.",
+      "cost_usd": 0.0321055,
+      "error": null,
+      "cache_creation_tokens": 3485,
+      "cache_read_tokens": 15758
+    },
+    "9b1f576c-60de-409a-9f2a-3965b0f8d210": {
+      "technique_id": "T1485",
+      "technique_confidence": 0.82,
+      "resolution_path": "adediran_classified",
+      "query": "S3 PutObject operation uploading files to ransomware-related bucket from external IP address using IAM credentials",
+      "retrieved_ids": [
+        "T1078.004",
+        "T1485",
+        "T1552.005"
+      ],
+      "rationale": "This PutObject event to a bucket explicitly named 'stratus-red-team-ransomware-bucket-*' with a file that appears to be a ransom note ('marathon_gliding.txt') matches the final step of the T1485 data destruction technique (uploading ransom note after deletions), executed from an external IP using valid IAM credentials; the stratus-red-team user agent confirms red-team simulation.",
+      "cost_usd": 0.0776947,
+      "error": null,
+      "cache_creation_tokens": 19517,
+      "cache_read_tokens": 0
+    },
+    "496f3def-15e2-3666-93c7-a56ff5d4bd48": {
+      "technique_id": null,
+      "technique_confidence": 0.92,
+      "resolution_path": "adediran_no_match",
+      "query": "S3 bucket ACL enumeration and permission discovery",
+      "retrieved_ids": [
+        "T1485",
+        "T1580",
+        "T1552.005"
+      ],
+      "rationale": "This is a single GetBucketAcl call invoked by CloudTrail itself (AWSService identity), not an attack. It does not match T1485 (requires DeleteObject operations), T1580 (requires 9-call discovery pattern via SSM with specific role), or T1552.005 (requires SSM credential theft and specific API calls with specific role). This is ordinary AWS service activity, not an attack technique.",
+      "cost_usd": 0.0657852,
+      "error": null,
+      "cache_creation_tokens": 19403,
+      "cache_read_tokens": 0
+    },
+    "0b02ab47-b88c-4bf0-a112-cb0f36b8ab79": {
+      "technique_id": "T1485",
+      "technique_confidence": 0.85,
+      "resolution_path": "adediran_classified",
+      "query": "S3 object deletion via IAM credentials for ransomware or destructive attack simulation",
+      "retrieved_ids": [
+        "T1552.005",
+        "T1485",
+        "T1078.004"
+      ],
+      "rationale": "DeleteObject event on bucket explicitly named for ransomware simulation, executed by stratus-red-team tool with versioned object deletion pattern matching T1485's destructive attack sequence.",
+      "cost_usd": 0.06198669999999999,
+      "error": null,
+      "cache_creation_tokens": 19396,
+      "cache_read_tokens": 0
+    },
+    "88802ae0-015e-4219-962c-88c32b57e145": {
+      "technique_id": null,
+      "technique_confidence": 0.95,
+      "resolution_path": "adediran_no_match",
+      "query": "IAM user reconnaissance of EC2 NAT gateway configuration using DescribeNatGateways API call from external IP address",
+      "retrieved_ids": [
+        "T1580",
+        "T1078.004",
+        "T1552.005"
+      ],
+      "rationale": "Single read-only DescribeNatGateways API call by IAMUser via Terraform, sourced from external IP \u2014 legitimate infrastructure-as-code activity matching none of the three techniques (not the 9-call SSM-delivered discovery sequence of T1580, not a console login of T1078.004, nor SSM-based credential theft of T1552.005).",
+      "cost_usd": 0.0591837,
+      "error": null,
+      "cache_creation_tokens": 19297,
+      "cache_read_tokens": 0
+    },
+    "fd58f41f-d820-47d9-9b46-b926427d1bf5": {
+      "technique_id": "T1485",
+      "technique_confidence": 0.78,
+      "resolution_path": "adediran_classified",
+      "query": "S3 object deletion by IAM user for data destruction in ransomware attacks",
+      "retrieved_ids": [
+        "T1485",
+        "T1078.004",
+        "T1136.003"
+      ],
+      "rationale": "This DeleteObject event targets a versioned S3 object in a bucket explicitly named for ransomware testing (stratus-red-team-ransomware-bucket-shxslo) and is executed via the Stratus Red Team framework, consistent with the deletion phase of T1485 data destruction attacks; moderate confidence reflects that this is a single event rather than the complete sequence (ListObjectVersions \u2192 multiple DeleteObjects \u2192 PutObject).",
+      "cost_usd": 0.0473914,
+      "error": null,
+      "cache_creation_tokens": 3887,
+      "cache_read_tokens": 15157
+    },
+    "6ce1450b-aa8e-4b37-954f-d634d6d8486c": {
+      "technique_id": "T1485",
+      "technique_confidence": 0.8,
+      "resolution_path": "adediran_classified",
+      "query": "S3 ransomware attack uploading ransom note file to bucket with compromised IAM credentials",
+      "retrieved_ids": [
+        "T1485",
+        "T1552.005",
+        "T1078.004"
+      ],
+      "rationale": "PutObject uploading 'FILES-DELETED.txt' to 'stratus-red-team-ransomware-bucket' matches T1485's final step of uploading a ransom note; bucket and object names are consistent with ransomware simulation, not ordinary S3 activity.",
+      "cost_usd": 0.0387217,
+      "error": null,
+      "cache_creation_tokens": 3863,
+      "cache_read_tokens": 15520
+    }
+  },
+  "metrics": {
+    "raw": {
+      "tp": 16,
+      "fp": 0,
+      "fn": 45,
+      "precision": 1.0,
+      "recall": 0.26229508196721313,
+      "f1": 0.41558441558441556,
+      "n_universe": 100,
+      "n_ground_truth_positive": 61,
+      "detail_counts": {
+        "tp": 16,
+        "fp_wrong_technique": 0,
+        "fp_on_negative": 0,
+        "fn_not_predicted": 0,
+        "fn_unresolved": 45
+      }
+    },
+    "identity_filtered": {
+      "tp": 16,
+      "fp": 0,
+      "fn": 34,
+      "precision": 1.0,
+      "recall": 0.32,
+      "f1": 0.48484848484848486,
+      "n_universe": 100,
+      "n_ground_truth_positive": 50,
+      "detail_counts": {
+        "tp": 16,
+        "fp_wrong_technique": 0,
+        "fp_on_negative": 0,
+        "fn_not_predicted": 0,
+        "fn_unresolved": 34
+      }
+    },
+    "n_ground_truth_positive_excluded_by_identity_filter": 11,
+    "baseline_comparability": "Node-identification (this metric) is the ONLY axis Alharthi (2024) has any counterpart for (binary TP/FP log classifier, no precision/recall/F1 formula defined there, evaluated only qualitatively). No threshold applied here -- measured values only."
+  },
+  "retry_cost_usd": 1.9781228,
+  "total_cost_usd_after_retry": 4.9157109,
+  "n_still_failed_after_retry": 0
+}

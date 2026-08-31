@@ -1,0 +1,96 @@
+{
+  "hgnn_node_id": {
+    "raw": {
+      "tp": 39,
+      "fp": 0,
+      "fn": 237,
+      "precision": 1.0,
+      "recall": 0.14130434782608695,
+      "f1": 0.2476190476190476,
+      "n_universe": 2220,
+      "n_ground_truth_positive": 276,
+      "detail_counts": {
+        "tp": 39,
+        "fp_wrong_technique": 0,
+        "fp_on_negative": 0,
+        "fn_not_predicted": 50,
+        "fn_unresolved": 187
+      }
+    },
+    "identity_filtered": {
+      "tp": 39,
+      "fp": 0,
+      "fn": 167,
+      "precision": 1.0,
+      "recall": 0.18932038834951456,
+      "f1": 0.31836734693877555,
+      "n_universe": 2220,
+      "n_ground_truth_positive": 206,
+      "detail_counts": {
+        "tp": 39,
+        "fp_wrong_technique": 0,
+        "fp_on_negative": 0,
+        "fn_not_predicted": 27,
+        "fn_unresolved": 140
+      }
+    },
+    "n_ground_truth_positive_excluded_by_identity_filter": 70,
+    "baseline_comparability": "Node-identification (this metric) is the ONLY axis Alharthi (2024) has any counterpart for (binary TP/FP log classifier, no precision/recall/F1 formula defined there, evaluated only qualitatively). No threshold applied here -- measured values only."
+  },
+  "rb_node_id": {
+    "raw": {
+      "tp": 102,
+      "fp": 206,
+      "fn": 165,
+      "precision": 0.33116883116883117,
+      "recall": 0.38202247191011235,
+      "f1": 0.35478260869565215,
+      "n_universe": 2220,
+      "n_ground_truth_positive": 276,
+      "detail_counts": {
+        "tp": 102,
+        "fp_wrong_technique": 9,
+        "fp_on_negative": 197,
+        "fn_not_predicted": 131,
+        "fn_unresolved": 34
+      }
+    },
+    "identity_filtered": {
+      "tp": 102,
+      "fp": 206,
+      "fn": 100,
+      "precision": 0.33116883116883117,
+      "recall": 0.504950495049505,
+      "f1": 0.39999999999999997,
+      "n_universe": 2220,
+      "n_ground_truth_positive": 206,
+      "detail_counts": {
+        "tp": 102,
+        "fp_wrong_technique": 4,
+        "fp_on_negative": 202,
+        "fn_not_predicted": 100,
+        "fn_unresolved": 0
+      }
+    },
+    "n_ground_truth_positive_excluded_by_identity_filter": 70,
+    "baseline_comparability": "Node-identification (this metric) is the ONLY axis Alharthi (2024) has any counterpart for (binary TP/FP log classifier, no precision/recall/F1 formula defined there, evaluated only qualitatively). No threshold applied here -- measured values only."
+  },
+  "hgnn_ordering": {
+    "total_pairs": 135,
+    "per_source": {
+      "timestamp": 117,
+      "burst_unordered": 0,
+      "delivery_order_tiebreak": 0,
+      "technique_documented_precedence": 0
+    }
+  },
+  "rb_ordering": {
+    "total_pairs": 14409,
+    "per_source": {
+      "timestamp": 3032,
+      "burst_unordered": 5117,
+      "delivery_order_tiebreak": 0,
+      "technique_documented_precedence": 0
+    }
+  }
+}

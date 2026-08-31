@@ -1,0 +1,457 @@
+{
+  "checkpoint": "D:\\forensiq\\phase4\\policy_checkpoint_v2.pt",
+  "overall": {
+    "trained_policy": {
+      "n_transitions_raw": 2324,
+      "n_unique_events": 2220,
+      "mean_reward_per_transition": 0.11109906466484318,
+      "action_distribution_first_sight": {
+        "ADMIT": 0.8918918918918919,
+        "DEFER": 0.04684684684684685,
+        "DISCARD": 0.06126126126126126
+      },
+      "final_disposition_distribution_deduped": {
+        "ADMIT": 0.8959459459459459,
+        "DISCARD": 0.10405405405405406
+      },
+      "n_deferred_at_first_sight": 104,
+      "defer_rate_first_sight": 0.04684684684684685,
+      "n_labeled_positive_seen_deduped": 276,
+      "n_labeled_positive_admitted_deduped": 269,
+      "tp_recall_rate_deduped": 0.9746376811594203,
+      "fp_sum_deduped": 3.0,
+      "n_admits_on_confirmed_negative_deduped": 1720,
+      "fp_rate_deduped": 0.0017441860465116279,
+      "latency_raw_seconds": {
+        "count": 2324,
+        "min": 0.0,
+        "max": 1617.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "mean": 33.56024096385542
+      }
+    },
+    "random_baseline": {
+      "n_transitions_raw": 2937,
+      "n_unique_events": 2220,
+      "mean_reward_per_transition": 0.018700466399494502,
+      "action_distribution_first_sight": {
+        "ADMIT": 0.35225225225225226,
+        "DEFER": 0.32297297297297295,
+        "DISCARD": 0.3247747747747748
+      },
+      "final_disposition_distribution_deduped": {
+        "ADMIT": 0.5180180180180181,
+        "DISCARD": 0.481981981981982
+      },
+      "n_deferred_at_first_sight": 717,
+      "defer_rate_first_sight": 0.32297297297297295,
+      "n_labeled_positive_seen_deduped": 276,
+      "n_labeled_positive_admitted_deduped": 133,
+      "tp_recall_rate_deduped": 0.48188405797101447,
+      "fp_sum_deduped": 31.0,
+      "n_admits_on_confirmed_negative_deduped": 1017,
+      "fp_rate_deduped": 0.03048180924287119,
+      "latency_raw_seconds": {
+        "count": 2937,
+        "min": 0.0,
+        "max": 1612.0,
+        "p50": 0.0,
+        "p90": 631.0,
+        "mean": 121.43309499489274
+      }
+    }
+  },
+  "v1_vs_v2_overall": {
+    "v1_recall": 0.8043478260869565,
+    "v2_recall": 0.9746376811594203,
+    "v1_fp_rate": 0.06960081883316274,
+    "v2_fp_rate": 0.0017441860465116279
+  },
+  "target_794cee0d": {
+    "v1": {
+      "n_transitions_raw": 1076,
+      "n_unique_events": 538,
+      "mean_reward_per_transition": -0.03578998366228793,
+      "action_distribution_first_sight": {
+        "ADMIT": 0.0,
+        "DEFER": 1.0,
+        "DISCARD": 0.0
+      },
+      "final_disposition_distribution_deduped": {
+        "ADMIT": 0.022304832713754646,
+        "DISCARD": 0.9776951672862454
+      },
+      "n_deferred_at_first_sight": 538,
+      "defer_rate_first_sight": 1.0,
+      "n_labeled_positive_seen_deduped": 46,
+      "n_labeled_positive_admitted_deduped": 5,
+      "tp_recall_rate_deduped": 0.10869565217391304,
+      "fp_sum_deduped": 7.0,
+      "n_admits_on_confirmed_negative_deduped": 7,
+      "fp_rate_deduped": 1.0,
+      "latency_raw_seconds": {
+        "count": 1076,
+        "min": 0.0,
+        "max": 886.0,
+        "p50": 0.0,
+        "p90": 697.0,
+        "mean": 209.16914498141264
+      }
+    },
+    "v2": {
+      "n_transitions_raw": 565,
+      "n_unique_events": 538,
+      "mean_reward_per_transition": 0.06370636850510919,
+      "action_distribution_first_sight": {
+        "ADMIT": 0.7936802973977695,
+        "DEFER": 0.05018587360594796,
+        "DISCARD": 0.15613382899628253
+      },
+      "final_disposition_distribution_deduped": {
+        "ADMIT": 0.7936802973977695,
+        "DISCARD": 0.20631970260223048
+      },
+      "n_deferred_at_first_sight": 27,
+      "defer_rate_first_sight": 0.05018587360594796,
+      "n_labeled_positive_seen_deduped": 46,
+      "n_labeled_positive_admitted_deduped": 39,
+      "tp_recall_rate_deduped": 0.8478260869565217,
+      "fp_sum_deduped": 1.0,
+      "n_admits_on_confirmed_negative_deduped": 388,
+      "fp_rate_deduped": 0.002577319587628866,
+      "latency_raw_seconds": {
+        "count": 565,
+        "min": 0.0,
+        "max": 884.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "mean": 31.755752212389382
+      }
+    }
+  },
+  "per_incident": {
+    "c03bae7d-d538-408c-9c99-39323ef437d3": {
+      "tier": "full",
+      "n_events_in_window": 824,
+      "trained_policy": {
+        "n_transitions_raw": 844,
+        "n_unique_events": 824,
+        "mean_reward_per_transition": 0.1721602207902573,
+        "action_distribution_first_sight": {
+          "ADMIT": 0.9550970873786407,
+          "DEFER": 0.024271844660194174,
+          "DISCARD": 0.02063106796116505
+        },
+        "final_disposition_distribution_deduped": {
+          "ADMIT": 0.9563106796116505,
+          "DISCARD": 0.043689320388349516
+        },
+        "n_deferred_at_first_sight": 20,
+        "defer_rate_first_sight": 0.024271844660194174,
+        "n_labeled_positive_seen_deduped": 147,
+        "n_labeled_positive_admitted_deduped": 147,
+        "tp_recall_rate_deduped": 1.0,
+        "fp_sum_deduped": 0.0,
+        "n_admits_on_confirmed_negative_deduped": 641,
+        "fp_rate_deduped": 0.0,
+        "latency_raw_seconds": {
+          "count": 844,
+          "min": 0.0,
+          "max": 1617.0,
+          "p50": 0.0,
+          "p90": 0.0,
+          "mean": 33.95142180094787
+        }
+      },
+      "random_baseline": {
+        "n_transitions_raw": 1079,
+        "n_unique_events": 824,
+        "mean_reward_per_transition": 0.04079759171135133,
+        "action_distribution_first_sight": {
+          "ADMIT": 0.36893203883495146,
+          "DEFER": 0.3094660194174757,
+          "DISCARD": 0.32160194174757284
+        },
+        "final_disposition_distribution_deduped": {
+          "ADMIT": 0.5388349514563107,
+          "DISCARD": 0.46116504854368934
+        },
+        "n_deferred_at_first_sight": 255,
+        "defer_rate_first_sight": 0.3094660194174757,
+        "n_labeled_positive_seen_deduped": 147,
+        "n_labeled_positive_admitted_deduped": 71,
+        "tp_recall_rate_deduped": 0.48299319727891155,
+        "fp_sum_deduped": 11.0,
+        "n_admits_on_confirmed_negative_deduped": 373,
+        "fp_rate_deduped": 0.029490616621983913,
+        "latency_raw_seconds": {
+          "count": 1079,
+          "min": 0.0,
+          "max": 1612.0,
+          "p50": 0.0,
+          "p90": 830.0,
+          "mean": 146.77571825764596
+        }
+      }
+    },
+    "8bc379a5-1e32-41e6-9fdd-13e19ea2d207": {
+      "tier": "contained",
+      "n_events_in_window": 516,
+      "trained_policy": {
+        "n_transitions_raw": 535,
+        "n_unique_events": 516,
+        "mean_reward_per_transition": 0.06072705584673338,
+        "action_distribution_first_sight": {
+          "ADMIT": 0.8953488372093024,
+          "DEFER": 0.03682170542635659,
+          "DISCARD": 0.06782945736434108
+        },
+        "final_disposition_distribution_deduped": {
+          "ADMIT": 0.8972868217054264,
+          "DISCARD": 0.10271317829457365
+        },
+        "n_deferred_at_first_sight": 19,
+        "defer_rate_first_sight": 0.03682170542635659,
+        "n_labeled_positive_seen_deduped": 36,
+        "n_labeled_positive_admitted_deduped": 36,
+        "tp_recall_rate_deduped": 1.0,
+        "fp_sum_deduped": 2.0,
+        "n_admits_on_confirmed_negative_deduped": 427,
+        "fp_rate_deduped": 0.00468384074941452,
+        "latency_raw_seconds": {
+          "count": 535,
+          "min": 0.0,
+          "max": 1043.0,
+          "p50": 0.0,
+          "p90": 0.0,
+          "mean": 32.730841121495324
+        }
+      },
+      "random_baseline": {
+        "n_transitions_raw": 680,
+        "n_unique_events": 516,
+        "mean_reward_per_transition": -0.0076102228370105145,
+        "action_distribution_first_sight": {
+          "ADMIT": 0.37790697674418605,
+          "DEFER": 0.3178294573643411,
+          "DISCARD": 0.30426356589147285
+        },
+        "final_disposition_distribution_deduped": {
+          "ADMIT": 0.5387596899224806,
+          "DISCARD": 0.46124031007751937
+        },
+        "n_deferred_at_first_sight": 164,
+        "defer_rate_first_sight": 0.3178294573643411,
+        "n_labeled_positive_seen_deduped": 36,
+        "n_labeled_positive_admitted_deduped": 21,
+        "tp_recall_rate_deduped": 0.5833333333333334,
+        "fp_sum_deduped": 14.0,
+        "n_admits_on_confirmed_negative_deduped": 257,
+        "fp_rate_deduped": 0.054474708171206226,
+        "latency_raw_seconds": {
+          "count": 680,
+          "min": 0.0,
+          "max": 1040.0,
+          "p50": 0.0,
+          "p90": 717.0,
+          "mean": 149.11617647058824
+        }
+      }
+    },
+    "794cee0d-1793-4b40-a1b8-9444b007b097": {
+      "tier": "contained",
+      "n_events_in_window": 538,
+      "trained_policy": {
+        "n_transitions_raw": 565,
+        "n_unique_events": 538,
+        "mean_reward_per_transition": 0.06370636850510919,
+        "action_distribution_first_sight": {
+          "ADMIT": 0.7936802973977695,
+          "DEFER": 0.05018587360594796,
+          "DISCARD": 0.15613382899628253
+        },
+        "final_disposition_distribution_deduped": {
+          "ADMIT": 0.7936802973977695,
+          "DISCARD": 0.20631970260223048
+        },
+        "n_deferred_at_first_sight": 27,
+        "defer_rate_first_sight": 0.05018587360594796,
+        "n_labeled_positive_seen_deduped": 46,
+        "n_labeled_positive_admitted_deduped": 39,
+        "tp_recall_rate_deduped": 0.8478260869565217,
+        "fp_sum_deduped": 1.0,
+        "n_admits_on_confirmed_negative_deduped": 388,
+        "fp_rate_deduped": 0.002577319587628866,
+        "latency_raw_seconds": {
+          "count": 565,
+          "min": 0.0,
+          "max": 884.0,
+          "p50": 0.0,
+          "p90": 0.0,
+          "mean": 31.755752212389382
+        }
+      },
+      "random_baseline": {
+        "n_transitions_raw": 720,
+        "n_unique_events": 538,
+        "mean_reward_per_transition": -0.0019992009673114076,
+        "action_distribution_first_sight": {
+          "ADMIT": 0.2899628252788104,
+          "DEFER": 0.3382899628252788,
+          "DISCARD": 0.37174721189591076
+        },
+        "final_disposition_distribution_deduped": {
+          "ADMIT": 0.4591078066914498,
+          "DISCARD": 0.5408921933085502
+        },
+        "n_deferred_at_first_sight": 182,
+        "defer_rate_first_sight": 0.3382899628252788,
+        "n_labeled_positive_seen_deduped": 46,
+        "n_labeled_positive_admitted_deduped": 16,
+        "tp_recall_rate_deduped": 0.34782608695652173,
+        "fp_sum_deduped": 5.0,
+        "n_admits_on_confirmed_negative_deduped": 231,
+        "fp_rate_deduped": 0.021645021645021644,
+        "latency_raw_seconds": {
+          "count": 720,
+          "min": 0.0,
+          "max": 868.0,
+          "p50": 0.0,
+          "p90": 569.0,
+          "mean": 109.15555555555555
+        }
+      }
+    },
+    "4b50e67a-f8e9-4f72-b0cb-b250ea74a1c8": {
+      "tier": "recon",
+      "n_events_in_window": 151,
+      "trained_policy": {
+        "n_transitions_raw": 170,
+        "n_unique_events": 151,
+        "mean_reward_per_transition": 0.13358883864010232,
+        "action_distribution_first_sight": {
+          "ADMIT": 0.8741721854304636,
+          "DEFER": 0.12582781456953643,
+          "DISCARD": 0.0
+        },
+        "final_disposition_distribution_deduped": {
+          "ADMIT": 0.9006622516556292,
+          "DISCARD": 0.09933774834437085
+        },
+        "n_deferred_at_first_sight": 19,
+        "defer_rate_first_sight": 0.12582781456953643,
+        "n_labeled_positive_seen_deduped": 24,
+        "n_labeled_positive_admitted_deduped": 24,
+        "tp_recall_rate_deduped": 1.0,
+        "fp_sum_deduped": 0.0,
+        "n_admits_on_confirmed_negative_deduped": 112,
+        "fp_rate_deduped": 0.0,
+        "latency_raw_seconds": {
+          "count": 170,
+          "min": 0.0,
+          "max": 443.0,
+          "p50": 0.0,
+          "p90": 134.0,
+          "mean": 40.247058823529414
+        }
+      },
+      "random_baseline": {
+        "n_transitions_raw": 202,
+        "n_unique_events": 151,
+        "mean_reward_per_transition": 0.05078928927593562,
+        "action_distribution_first_sight": {
+          "ADMIT": 0.3708609271523179,
+          "DEFER": 0.33774834437086093,
+          "DISCARD": 0.2913907284768212
+        },
+        "final_disposition_distribution_deduped": {
+          "ADMIT": 0.5298013245033113,
+          "DISCARD": 0.47019867549668876
+        },
+        "n_deferred_at_first_sight": 51,
+        "defer_rate_first_sight": 0.33774834437086093,
+        "n_labeled_positive_seen_deduped": 24,
+        "n_labeled_positive_admitted_deduped": 13,
+        "tp_recall_rate_deduped": 0.5416666666666666,
+        "fp_sum_deduped": 0.0,
+        "n_admits_on_confirmed_negative_deduped": 67,
+        "fp_rate_deduped": 0.0,
+        "latency_raw_seconds": {
+          "count": 202,
+          "min": 0.0,
+          "max": 455.0,
+          "p50": 0.0,
+          "p90": 129.0,
+          "mean": 36.94059405940594
+        }
+      }
+    },
+    "b3797aa3-cfbe-40be-ad31-71d0d821020f": {
+      "tier": "recon",
+      "n_events_in_window": 191,
+      "trained_policy": {
+        "n_transitions_raw": 210,
+        "n_unique_events": 191,
+        "mean_reward_per_transition": 0.10332297277100931,
+        "action_distribution_first_sight": {
+          "ADMIT": 0.900523560209424,
+          "DEFER": 0.09947643979057591,
+          "DISCARD": 0.0
+        },
+        "final_disposition_distribution_deduped": {
+          "ADMIT": 0.9162303664921466,
+          "DISCARD": 0.08376963350785341
+        },
+        "n_deferred_at_first_sight": 19,
+        "defer_rate_first_sight": 0.09947643979057591,
+        "n_labeled_positive_seen_deduped": 23,
+        "n_labeled_positive_admitted_deduped": 23,
+        "tp_recall_rate_deduped": 1.0,
+        "fp_sum_deduped": 0.0,
+        "n_admits_on_confirmed_negative_deduped": 152,
+        "fp_rate_deduped": 0.0,
+        "latency_raw_seconds": {
+          "count": 210,
+          "min": 0.0,
+          "max": 451.0,
+          "p50": 0.0,
+          "p90": 0.0,
+          "mean": 33.542857142857144
+        }
+      },
+      "random_baseline": {
+        "n_transitions_raw": 256,
+        "n_unique_events": 191,
+        "mean_reward_per_transition": 0.028350031838514176,
+        "action_distribution_first_sight": {
+          "ADMIT": 0.3717277486910995,
+          "DEFER": 0.3403141361256545,
+          "DISCARD": 0.2879581151832461
+        },
+        "final_disposition_distribution_deduped": {
+          "ADMIT": 0.5287958115183246,
+          "DISCARD": 0.4712041884816754
+        },
+        "n_deferred_at_first_sight": 65,
+        "defer_rate_first_sight": 0.3403141361256545,
+        "n_labeled_positive_seen_deduped": 23,
+        "n_labeled_positive_admitted_deduped": 12,
+        "tp_recall_rate_deduped": 0.5217391304347826,
+        "fp_sum_deduped": 1.0,
+        "n_admits_on_confirmed_negative_deduped": 89,
+        "fp_rate_deduped": 0.011235955056179775,
+        "latency_raw_seconds": {
+          "count": 256,
+          "min": 0.0,
+          "max": 463.0,
+          "p50": 0.0,
+          "p90": 162.0,
+          "mean": 42.28515625
+        }
+      }
+    }
+  },
+  "new_failure_modes": [],
+  "note": "Inference only, no gradient updates, no retraining. episode_assignment.json corrected per Step 7 Task 1; policy_checkpoint_v2.pt trained from scratch on the corrected representation."
+}

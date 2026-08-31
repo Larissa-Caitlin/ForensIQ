@@ -1,0 +1,17 @@
+{
+"arn:aws:s3:::aws-cloudtrail-logs-475554723963-5893290d": 0,
+"arn:aws:s3:::stratus-red-team-ransomware-bucket-gqvsxl": 1,
+"arn:aws:s3:::stratus-red-team-ransomware-bucket-jdlioj": 2,
+"arn:aws:s3:::stratus-red-team-ransomware-bucket-ocqvjo": 3,
+"arn:aws:s3:::stratus-red-team-ransomware-bucket-pgacea": 4,
+"arn:aws:s3:::stratus-red-team-ransomware-bucket-qfjmjv": 5,
+"arn:aws:s3:::stratus-red-team-ransomware-bucket-qtvbjx": 6,
+"arn:aws:s3:::stratus-red-team-ransomware-bucket-rmhyic": 7,
+"arn:aws:s3:::stratus-red-team-ransomware-bucket-shxslo": 8,
+"arn:aws:s3:::stratus-red-team-ransomware-bucket-svdrcc": 9,
+"arn:aws:s3:::stratus-red-team-ransomware-bucket-tdojif": 10,
+"arn:aws:s3:::stratus-red-team-ransomware-bucket-tkkirz": 11,
+"arn:aws:s3:::stratus-red-team-ransomware-bucket-triewl": 12,
+"arn:aws:s3:::stratus-red-team-ransomware-bucket-viipmq": 13,
+"arn:aws:s3:::stratus-red-team-ransomware-bucket-xaathj": 14
+}

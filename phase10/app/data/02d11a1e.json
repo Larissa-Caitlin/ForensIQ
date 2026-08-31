@@ -1,0 +1,891 @@
+{
+ "pass_id": "02d11a1e-5f86-40fa-ace9-350218b1ed67",
+ "short_id": "02d11a1e",
+ "dataset": "training",
+ "training_set": true,
+ "held_out": false,
+ "api_action_nodes": [
+  {
+   "id": "a2e7625d-e7b1-4012-a67e-e20fa1fe3f8a",
+   "node_type": "api_action",
+   "event_name": "ConsoleLogin",
+   "event_time_utc": "2026-08-11T08:31:17Z",
+   "technique_id": "T1078.004",
+   "technique_name": "Valid Accounts: Cloud Accounts",
+   "tactic": "Initial Access",
+   "technique_confidence": 1.0,
+   "resolution_path": "deterministic",
+   "node_classification_confidence": 0.990820586681366,
+   "ordering_position": 0,
+   "ordering_source": "timestamp",
+   "timeline_position": 0,
+   "timeline_ordering_source": "timestamp",
+   "placement": "pipeline",
+   "rl_action_name": "DISCARD"
+  },
+  {
+   "id": "7dd12e54-2807-40fb-9cae-ca3f0dcd8503",
+   "node_type": "api_action",
+   "event_name": "UpdateInstanceInformation",
+   "event_time_utc": "2026-08-11T08:37:00Z",
+   "technique_id": "T1580",
+   "technique_name": "Cloud Infrastructure Discovery",
+   "tactic": "Discovery",
+   "technique_confidence": 0.72,
+   "resolution_path": "rag_fallback",
+   "node_classification_confidence": 0.9990532994270325,
+   "ordering_position": 1,
+   "ordering_source": "timestamp",
+   "timeline_position": 1,
+   "timeline_ordering_source": "timestamp",
+   "placement": "pipeline",
+   "rl_action_name": "ADMIT"
+  },
+  {
+   "id": "2fa69ec1-42e5-4721-86eb-f77ee147091d",
+   "node_type": "api_action",
+   "event_name": "RegisterManagedInstance",
+   "event_time_utc": "2026-08-11T08:37:00Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5244184732437134,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 2,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": "ADMIT"
+  },
+  {
+   "id": "52ffa129-9958-4b7c-a20a-3e87f2a896a6",
+   "node_type": "api_action",
+   "event_name": "UpdateInstanceInformation",
+   "event_time_utc": "2026-08-11T08:37:04Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.68,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.8457674980163574,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 3,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": "ADMIT"
+  },
+  {
+   "id": "eeb00407-2faf-4c97-aaf6-340112682333",
+   "node_type": "api_action",
+   "event_name": "UpdateInstanceInformation",
+   "event_time_utc": "2026-08-11T08:37:04Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.68,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.9995912909507751,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 3,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": "ADMIT"
+  },
+  {
+   "id": "7cf51ade-debb-4732-b6e9-93828a851f1e",
+   "node_type": "api_action",
+   "event_name": "GetCommandInvocation",
+   "event_time_utc": "2026-08-11T08:37:11Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.78,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.8064863681793213,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 4,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": "ADMIT"
+  },
+  {
+   "id": "3b26ac19-2a5b-49f6-9240-e61cc9a183e8",
+   "node_type": "api_action",
+   "event_name": "SendCommand",
+   "event_time_utc": "2026-08-11T08:37:11Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.85,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5297191739082336,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 5,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": "ADMIT"
+  },
+  {
+   "id": "781f5b14-e2b4-4d25-9349-b3f794a544c1",
+   "node_type": "api_action",
+   "event_name": "GetCallerIdentity",
+   "event_time_utc": "2026-08-11T08:37:20Z",
+   "technique_id": "T1580",
+   "technique_name": "Cloud Infrastructure Discovery",
+   "tactic": "Discovery",
+   "technique_confidence": 0.95,
+   "resolution_path": "rag_fallback",
+   "node_classification_confidence": 0.9986782670021057,
+   "ordering_position": 2,
+   "ordering_source": "timestamp",
+   "timeline_position": 6,
+   "timeline_ordering_source": "timestamp",
+   "placement": "pipeline",
+   "rl_action_name": "ADMIT"
+  },
+  {
+   "id": "c574dbfe-33af-4766-8141-e8720597daf5",
+   "node_type": "api_action",
+   "event_name": "ListInstanceAssociations",
+   "event_time_utc": "2026-08-11T08:37:20Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.7,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.9959152340888977,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 7,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": "ADMIT"
+  },
+  {
+   "id": "6c1b23f9-4bb2-4991-bd13-439ca27680e3",
+   "node_type": "api_action",
+   "event_name": "ListBuckets",
+   "event_time_utc": "2026-08-11T08:37:21Z",
+   "technique_id": "T1580",
+   "technique_name": "Cloud Infrastructure Discovery",
+   "tactic": "Discovery",
+   "technique_confidence": 1.0,
+   "resolution_path": "deterministic",
+   "node_classification_confidence": 0.9999539852142334,
+   "ordering_position": 3,
+   "ordering_source": "timestamp",
+   "timeline_position": 8,
+   "timeline_ordering_source": "timestamp",
+   "placement": "pipeline",
+   "rl_action_name": "ADMIT"
+  },
+  {
+   "id": "d298f0c8-3d97-462b-a663-6fa409fb91fe",
+   "node_type": "api_action",
+   "event_name": "GetAccountSummary",
+   "event_time_utc": "2026-08-11T08:37:22Z",
+   "technique_id": "T1580",
+   "technique_name": "Cloud Infrastructure Discovery",
+   "tactic": "Discovery",
+   "technique_confidence": 1.0,
+   "resolution_path": "deterministic",
+   "node_classification_confidence": 0.999885082244873,
+   "ordering_position": 4,
+   "ordering_source": "timestamp",
+   "timeline_position": 9,
+   "timeline_ordering_source": "timestamp",
+   "placement": "pipeline",
+   "rl_action_name": "ADMIT"
+  },
+  {
+   "id": "0b0415de-ed44-4963-a8a5-981226664295",
+   "node_type": "api_action",
+   "event_name": "ListRoles",
+   "event_time_utc": "2026-08-11T08:37:24Z",
+   "technique_id": "T1580",
+   "technique_name": "Cloud Infrastructure Discovery",
+   "tactic": "Discovery",
+   "technique_confidence": 1.0,
+   "resolution_path": "deterministic",
+   "node_classification_confidence": 0.999664306640625,
+   "ordering_position": 5,
+   "ordering_source": "timestamp",
+   "timeline_position": 10,
+   "timeline_ordering_source": "timestamp",
+   "placement": "pipeline",
+   "rl_action_name": "ADMIT"
+  },
+  {
+   "id": "01179dff-6f6f-4a28-b3c0-abc2f9fda2a0",
+   "node_type": "api_action",
+   "event_name": "ListUsers",
+   "event_time_utc": "2026-08-11T08:37:25Z",
+   "technique_id": "T1580",
+   "technique_name": "Cloud Infrastructure Discovery",
+   "tactic": "Discovery",
+   "technique_confidence": 1.0,
+   "resolution_path": "deterministic",
+   "node_classification_confidence": 0.9999978542327881,
+   "ordering_position": 6,
+   "ordering_source": "timestamp",
+   "timeline_position": 11,
+   "timeline_ordering_source": "timestamp",
+   "placement": "pipeline",
+   "rl_action_name": "ADMIT"
+  },
+  {
+   "id": "e1f941b0-199b-4efd-8574-041d1d829dcf",
+   "node_type": "api_action",
+   "event_name": "GetAccountAuthorizationDetails",
+   "event_time_utc": "2026-08-11T08:37:26Z",
+   "technique_id": "T1580",
+   "technique_name": "Cloud Infrastructure Discovery",
+   "tactic": "Discovery",
+   "technique_confidence": 1.0,
+   "resolution_path": "deterministic",
+   "node_classification_confidence": 0.9979750514030457,
+   "ordering_position": 7,
+   "ordering_source": "timestamp",
+   "timeline_position": 12,
+   "timeline_ordering_source": "timestamp",
+   "placement": "pipeline",
+   "rl_action_name": "ADMIT"
+  },
+  {
+   "id": "12669dc2-930a-4551-974f-5e35c92623d1",
+   "node_type": "api_action",
+   "event_name": "UpdateInstanceInformation",
+   "event_time_utc": "2026-08-11T08:42:29Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5549765825271606,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 13,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": "ADMIT"
+  },
+  {
+   "id": "86914d0a-f6a7-4718-851a-a0bdd13e23df",
+   "node_type": "api_action",
+   "event_name": "RegisterManagedInstance",
+   "event_time_utc": "2026-08-11T08:42:29Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.0,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5244184732437134,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 14,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": "ADMIT"
+  },
+  {
+   "id": "7613f6d0-9468-4f76-9428-3bad4c39e59c",
+   "node_type": "api_action",
+   "event_name": "UpdateInstanceInformation",
+   "event_time_utc": "2026-08-11T08:42:33Z",
+   "technique_id": "T1552.005",
+   "technique_name": "Unsecured Credentials: Cloud Instance Metadata API",
+   "tactic": "Credential Access",
+   "technique_confidence": 0.78,
+   "resolution_path": "rag_fallback",
+   "node_classification_confidence": 0.8353909850120544,
+   "ordering_position": 8,
+   "ordering_source": "burst_unordered",
+   "timeline_position": 15,
+   "timeline_ordering_source": "burst_unordered",
+   "placement": "pipeline",
+   "rl_action_name": "ADMIT"
+  },
+  {
+   "id": "f9921f63-98a4-42e8-b5c0-96317cd197d3",
+   "node_type": "api_action",
+   "event_name": "UpdateInstanceInformation",
+   "event_time_utc": "2026-08-11T08:42:33Z",
+   "technique_id": "T1552.005",
+   "technique_name": "Unsecured Credentials: Cloud Instance Metadata API",
+   "tactic": "Credential Access",
+   "technique_confidence": 0.85,
+   "resolution_path": "rag_fallback",
+   "node_classification_confidence": 0.8624546527862549,
+   "ordering_position": 8,
+   "ordering_source": "burst_unordered",
+   "timeline_position": 15,
+   "timeline_ordering_source": "burst_unordered",
+   "placement": "pipeline",
+   "rl_action_name": "ADMIT"
+  },
+  {
+   "id": "523727d7-36d0-4b57-a912-b3560708f945",
+   "node_type": "api_action",
+   "event_name": "GetCommandInvocation",
+   "event_time_utc": "2026-08-11T08:42:34Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.78,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.8064863681793213,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 16,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": "ADMIT"
+  },
+  {
+   "id": "c75df200-bfa0-4971-b6c9-efc517958b40",
+   "node_type": "api_action",
+   "event_name": "SendCommand",
+   "event_time_utc": "2026-08-11T08:42:34Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.75,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.5297191739082336,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 17,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": "ADMIT"
+  },
+  {
+   "id": "f385b6ba-d5b4-40c4-94f1-4022fb3021fd",
+   "node_type": "api_action",
+   "event_name": "GetCallerIdentity",
+   "event_time_utc": "2026-08-11T08:42:39Z",
+   "technique_id": "T1552.005",
+   "technique_name": "Unsecured Credentials: Cloud Instance Metadata API",
+   "tactic": "Credential Access",
+   "technique_confidence": 0.96,
+   "resolution_path": "rag_fallback",
+   "node_classification_confidence": 0.9799709320068359,
+   "ordering_position": 9,
+   "ordering_source": "delivery_order_tiebreak",
+   "timeline_position": 18,
+   "timeline_ordering_source": "delivery_order_tiebreak",
+   "placement": "pipeline",
+   "rl_action_name": "ADMIT"
+  },
+  {
+   "id": "52c79b87-3ced-426f-8c50-30b856aba803",
+   "node_type": "api_action",
+   "event_name": "DescribeInstances",
+   "event_time_utc": "2026-08-11T08:42:39Z",
+   "technique_id": "T1552.005",
+   "technique_name": "Unsecured Credentials: Cloud Instance Metadata API",
+   "tactic": "Credential Access",
+   "technique_confidence": 0.9,
+   "resolution_path": "rag_fallback",
+   "node_classification_confidence": 0.9826045632362366,
+   "ordering_position": 10,
+   "ordering_source": "delivery_order_tiebreak",
+   "timeline_position": 19,
+   "timeline_ordering_source": "delivery_order_tiebreak",
+   "placement": "pipeline",
+   "rl_action_name": "ADMIT"
+  },
+  {
+   "id": "6b991205-dc68-462d-931d-18f18081bac1",
+   "node_type": "api_action",
+   "event_name": "ListInstanceAssociations",
+   "event_time_utc": "2026-08-11T08:42:40Z",
+   "technique_id": null,
+   "technique_name": null,
+   "tactic": null,
+   "technique_confidence": 0.65,
+   "resolution_path": "unresolved",
+   "node_classification_confidence": 0.820092499256134,
+   "ordering_position": null,
+   "ordering_source": null,
+   "timeline_position": 20,
+   "timeline_ordering_source": "chronological",
+   "placement": "chronological",
+   "rl_action_name": "ADMIT"
+  }
+ ],
+ "entity_nodes": [
+  {
+   "id": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "node_type": "iam_principal",
+   "label": "forensiq-dev",
+   "principal_type": "IAMUser",
+   "account_id": "475554723963",
+   "name": "forensiq-dev"
+  },
+  {
+   "id": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-enumerate-role/i-0e5de04debb735290",
+   "node_type": "iam_principal",
+   "label": "i-0e5de04debb735290",
+   "principal_type": "AssumedRole",
+   "account_id": "475554723963",
+   "name": null
+  },
+  {
+   "id": "arn:aws:iam::475554723963:user/stratus-red-team-nmfalu-kiljqsxyfu",
+   "node_type": "iam_principal",
+   "label": "stratus-red-team-nmfalu-kiljqsxyfu",
+   "principal_type": "IAMUser",
+   "account_id": "475554723963",
+   "name": "stratus-red-team-nmfalu-kiljqsxyfu"
+  },
+  {
+   "id": "arn:aws:sts::475554723963:assumed-role/aws:ec2-instance/i-0e5de04debb735290",
+   "node_type": "iam_principal",
+   "label": "i-0e5de04debb735290",
+   "principal_type": "AssumedRole",
+   "account_id": "475554723963",
+   "name": null
+  },
+  {
+   "id": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-steal-credentials-role/i-04bb09371c2e24d36",
+   "node_type": "iam_principal",
+   "label": "i-04bb09371c2e24d36",
+   "principal_type": "AssumedRole",
+   "account_id": "475554723963",
+   "name": null
+  },
+  {
+   "id": "arn:aws:sts::475554723963:assumed-role/aws:ec2-instance/i-04bb09371c2e24d36",
+   "node_type": "iam_principal",
+   "label": "i-04bb09371c2e24d36",
+   "principal_type": "AssumedRole",
+   "account_id": "475554723963",
+   "name": null
+  },
+  {
+   "id": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-enumerate-role|2026-08-11T08:35:35Z",
+   "node_type": "session",
+   "label": "stratus-red-team-ec2-enumerate-role|2026-08-11T08:35:35Z",
+   "session_type": "sts-assume-role",
+   "source_ip": "52.66.71.69",
+   "mfa_authenticated": false,
+   "is_stolen_credential_session": false
+  },
+  {
+   "id": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-steal-credentials-role|2026-08-11T08:41:08Z",
+   "node_type": "session",
+   "label": "stratus-red-team-ec2-steal-credentials-role|2026-08-11T08:41:08Z",
+   "session_type": "sts-assume-role",
+   "source_ip": "15.252.110.67",
+   "mfa_authenticated": false,
+   "is_stolen_credential_session": false
+  },
+  {
+   "id": "arn:aws:iam::475554723963:role/aws:ec2-instance|2026-08-11T08:35:35Z",
+   "node_type": "session",
+   "label": "aws:ec2-instance|2026-08-11T08:35:35Z",
+   "session_type": "sts-assume-role",
+   "source_ip": "52.66.71.69",
+   "mfa_authenticated": false,
+   "is_stolen_credential_session": false
+  },
+  {
+   "id": "console|arn:aws:iam::475554723963:user/stratus-red-team-nmfalu-kiljqsxyfu|2026-08-11T08:31:17Z",
+   "node_type": "session",
+   "label": "stratus-red-team-nmfalu-kiljqsxyfu|2026-08-11T08:31:17Z",
+   "session_type": "console",
+   "source_ip": "49.249.59.182",
+   "mfa_authenticated": false,
+   "is_stolen_credential_session": false
+  },
+  {
+   "id": "arn:aws:iam::475554723963:role/aws:ec2-instance|2026-08-11T08:41:08Z",
+   "node_type": "session",
+   "label": "aws:ec2-instance|2026-08-11T08:41:08Z",
+   "session_type": "sts-assume-role",
+   "source_ip": "15.252.110.67",
+   "mfa_authenticated": false,
+   "is_stolen_credential_session": false
+  },
+  {
+   "id": "i-04bb09371c2e24d36",
+   "node_type": "ec2_instance",
+   "label": "i-04bb09371c2e24d36",
+   "region": "ap-south-1",
+   "is_synthetic_target": false
+  },
+  {
+   "id": "i-0e5de04debb735290",
+   "node_type": "ec2_instance",
+   "label": "i-0e5de04debb735290",
+   "region": "ap-south-1",
+   "is_synthetic_target": false
+  }
+ ],
+ "context_edges": [
+  {
+   "source": "a2e7625d-e7b1-4012-a67e-e20fa1fe3f8a",
+   "target": "arn:aws:iam::475554723963:user/stratus-red-team-nmfalu-kiljqsxyfu",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "a2e7625d-e7b1-4012-a67e-e20fa1fe3f8a",
+   "target": "console|arn:aws:iam::475554723963:user/stratus-red-team-nmfalu-kiljqsxyfu|2026-08-11T08:31:17Z",
+   "edge_type": "CREATES"
+  },
+  {
+   "source": "01179dff-6f6f-4a28-b3c0-abc2f9fda2a0",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-enumerate-role/i-0e5de04debb735290",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "01179dff-6f6f-4a28-b3c0-abc2f9fda2a0",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-enumerate-role|2026-08-11T08:35:35Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "6c1b23f9-4bb2-4991-bd13-439ca27680e3",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-enumerate-role/i-0e5de04debb735290",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "6c1b23f9-4bb2-4991-bd13-439ca27680e3",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-enumerate-role|2026-08-11T08:35:35Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "e1f941b0-199b-4efd-8574-041d1d829dcf",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-enumerate-role/i-0e5de04debb735290",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "e1f941b0-199b-4efd-8574-041d1d829dcf",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-enumerate-role|2026-08-11T08:35:35Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "12669dc2-930a-4551-974f-5e35c92623d1",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-steal-credentials-role/i-04bb09371c2e24d36",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "12669dc2-930a-4551-974f-5e35c92623d1",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-steal-credentials-role|2026-08-11T08:41:08Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "f9921f63-98a4-42e8-b5c0-96317cd197d3",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-steal-credentials-role/i-04bb09371c2e24d36",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "f9921f63-98a4-42e8-b5c0-96317cd197d3",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-steal-credentials-role|2026-08-11T08:41:08Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "7613f6d0-9468-4f76-9428-3bad4c39e59c",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-steal-credentials-role/i-04bb09371c2e24d36",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "7613f6d0-9468-4f76-9428-3bad4c39e59c",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-steal-credentials-role|2026-08-11T08:41:08Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "86914d0a-f6a7-4718-851a-a0bdd13e23df",
+   "target": "arn:aws:sts::475554723963:assumed-role/aws:ec2-instance/i-04bb09371c2e24d36",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "86914d0a-f6a7-4718-851a-a0bdd13e23df",
+   "target": "arn:aws:iam::475554723963:role/aws:ec2-instance|2026-08-11T08:41:08Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "f385b6ba-d5b4-40c4-94f1-4022fb3021fd",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-steal-credentials-role/i-04bb09371c2e24d36",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "f385b6ba-d5b4-40c4-94f1-4022fb3021fd",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-steal-credentials-role|2026-08-11T08:41:08Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "52c79b87-3ced-426f-8c50-30b856aba803",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-steal-credentials-role/i-04bb09371c2e24d36",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "52c79b87-3ced-426f-8c50-30b856aba803",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-steal-credentials-role|2026-08-11T08:41:08Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "523727d7-36d0-4b57-a912-b3560708f945",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "6b991205-dc68-462d-931d-18f18081bac1",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-steal-credentials-role/i-04bb09371c2e24d36",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "6b991205-dc68-462d-931d-18f18081bac1",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-steal-credentials-role|2026-08-11T08:41:08Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "6b991205-dc68-462d-931d-18f18081bac1",
+   "target": "i-04bb09371c2e24d36",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "c75df200-bfa0-4971-b6c9-efc517958b40",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "7dd12e54-2807-40fb-9cae-ca3f0dcd8503",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-enumerate-role/i-0e5de04debb735290",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "7dd12e54-2807-40fb-9cae-ca3f0dcd8503",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-enumerate-role|2026-08-11T08:35:35Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "52ffa129-9958-4b7c-a20a-3e87f2a896a6",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-enumerate-role/i-0e5de04debb735290",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "52ffa129-9958-4b7c-a20a-3e87f2a896a6",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-enumerate-role|2026-08-11T08:35:35Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "eeb00407-2faf-4c97-aaf6-340112682333",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-enumerate-role/i-0e5de04debb735290",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "eeb00407-2faf-4c97-aaf6-340112682333",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-enumerate-role|2026-08-11T08:35:35Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "7cf51ade-debb-4732-b6e9-93828a851f1e",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "2fa69ec1-42e5-4721-86eb-f77ee147091d",
+   "target": "arn:aws:sts::475554723963:assumed-role/aws:ec2-instance/i-0e5de04debb735290",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "2fa69ec1-42e5-4721-86eb-f77ee147091d",
+   "target": "arn:aws:iam::475554723963:role/aws:ec2-instance|2026-08-11T08:35:35Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "c574dbfe-33af-4766-8141-e8720597daf5",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-enumerate-role/i-0e5de04debb735290",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "c574dbfe-33af-4766-8141-e8720597daf5",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-enumerate-role|2026-08-11T08:35:35Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "c574dbfe-33af-4766-8141-e8720597daf5",
+   "target": "i-0e5de04debb735290",
+   "edge_type": "TARGETS"
+  },
+  {
+   "source": "3b26ac19-2a5b-49f6-9240-e61cc9a183e8",
+   "target": "arn:aws:iam::475554723963:user/forensiq-dev",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "781f5b14-e2b4-4d25-9349-b3f794a544c1",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-enumerate-role/i-0e5de04debb735290",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "781f5b14-e2b4-4d25-9349-b3f794a544c1",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-enumerate-role|2026-08-11T08:35:35Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "0b0415de-ed44-4963-a8a5-981226664295",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-enumerate-role/i-0e5de04debb735290",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "0b0415de-ed44-4963-a8a5-981226664295",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-enumerate-role|2026-08-11T08:35:35Z",
+   "edge_type": "ISSUED_IN"
+  },
+  {
+   "source": "d298f0c8-3d97-462b-a663-6fa409fb91fe",
+   "target": "arn:aws:sts::475554723963:assumed-role/stratus-red-team-ec2-enumerate-role/i-0e5de04debb735290",
+   "edge_type": "PERFORMED_BY"
+  },
+  {
+   "source": "d298f0c8-3d97-462b-a663-6fa409fb91fe",
+   "target": "arn:aws:iam::475554723963:role/stratus-red-team-ec2-enumerate-role|2026-08-11T08:35:35Z",
+   "edge_type": "ISSUED_IN"
+  }
+ ],
+ "all_flagged_nodes": [
+  {
+   "id": "01179dff-6f6f-4a28-b3c0-abc2f9fda2a0",
+   "technique_id": "T1580",
+   "resolution_path": "deterministic"
+  },
+  {
+   "id": "0b0415de-ed44-4963-a8a5-981226664295",
+   "technique_id": "T1580",
+   "resolution_path": "deterministic"
+  },
+  {
+   "id": "12669dc2-930a-4551-974f-5e35c92623d1",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "2fa69ec1-42e5-4721-86eb-f77ee147091d",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "3b26ac19-2a5b-49f6-9240-e61cc9a183e8",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "523727d7-36d0-4b57-a912-b3560708f945",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "52c79b87-3ced-426f-8c50-30b856aba803",
+   "technique_id": "T1552.005",
+   "resolution_path": "rag_fallback"
+  },
+  {
+   "id": "52ffa129-9958-4b7c-a20a-3e87f2a896a6",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "6b991205-dc68-462d-931d-18f18081bac1",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "6c1b23f9-4bb2-4991-bd13-439ca27680e3",
+   "technique_id": "T1580",
+   "resolution_path": "deterministic"
+  },
+  {
+   "id": "7613f6d0-9468-4f76-9428-3bad4c39e59c",
+   "technique_id": "T1552.005",
+   "resolution_path": "rag_fallback"
+  },
+  {
+   "id": "781f5b14-e2b4-4d25-9349-b3f794a544c1",
+   "technique_id": "T1580",
+   "resolution_path": "rag_fallback"
+  },
+  {
+   "id": "7cf51ade-debb-4732-b6e9-93828a851f1e",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "7dd12e54-2807-40fb-9cae-ca3f0dcd8503",
+   "technique_id": "T1580",
+   "resolution_path": "rag_fallback"
+  },
+  {
+   "id": "86914d0a-f6a7-4718-851a-a0bdd13e23df",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "a2e7625d-e7b1-4012-a67e-e20fa1fe3f8a",
+   "technique_id": "T1078.004",
+   "resolution_path": "deterministic"
+  },
+  {
+   "id": "c574dbfe-33af-4766-8141-e8720597daf5",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "c75df200-bfa0-4971-b6c9-efc517958b40",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "d298f0c8-3d97-462b-a663-6fa409fb91fe",
+   "technique_id": "T1580",
+   "resolution_path": "deterministic"
+  },
+  {
+   "id": "e1f941b0-199b-4efd-8574-041d1d829dcf",
+   "technique_id": "T1580",
+   "resolution_path": "deterministic"
+  },
+  {
+   "id": "eeb00407-2faf-4c97-aaf6-340112682333",
+   "technique_id": null,
+   "resolution_path": "unresolved"
+  },
+  {
+   "id": "f385b6ba-d5b4-40c4-94f1-4022fb3021fd",
+   "technique_id": "T1552.005",
+   "resolution_path": "rag_fallback"
+  },
+  {
+   "id": "f9921f63-98a4-42e8-b5c0-96317cd197d3",
+   "technique_id": "T1552.005",
+   "resolution_path": "rag_fallback"
+  }
+ ],
+ "custody": [
+  {
+   "stage_index": 4,
+   "stage_name": "phase6_deterministic_lookup",
+   "chain_hash": "6e116cae678badd21476575d859c05307f4759f10a28cbbe7d872b6bd5fc4bd6",
+   "signature": "r/+dn7EU9mKdYCBnvDgJfAr6aslQ+DcfTsS3DN1xsFidAgOIUFm3Y0LVIJ/zzBpGhzg53W4XkzrllgP6lt3ZBA=="
+  },
+  {
+   "stage_index": 5,
+   "stage_name": "phase6_rag_fallback",
+   "chain_hash": "b0c22473c2c0b2ed00d40056dbc71d5e3d5b73bc1d90f953ba737af5838216e7",
+   "signature": "3qkLf/PMev1UlhwxJtRSgsY/DN0lDVp10s/YBL3VIlo1eNSlm2S1giEk/VBk1eVFoNK3p4Wo98Xzcga/21buAA=="
+  },
+  {
+   "stage_index": 6,
+   "stage_name": "phase6_ordering_assignment",
+   "chain_hash": "35f4b44c7484d89688fa1cd750853f323368d56a5ff41c324d068d5c40875eac",
+   "signature": "kUyqs8e/GDv41ZQJGPdbjUElxm/jAeiVoB+J5jjk1CvTqixnWiOcpzIcwrwjapkWTcYhc5VQpVTtixrkCgSyDQ=="
+  }
+ ]
+}

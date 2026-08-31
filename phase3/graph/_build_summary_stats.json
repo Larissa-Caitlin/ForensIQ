@@ -1,0 +1,230 @@
+{
+  "node_counts": {
+    "iam_principal": 156,
+    "session": 462,
+    "ec2_instance": 61,
+    "s3_bucket": 15,
+    "api_action": 32812
+  },
+  "x_shapes": {
+    "iam_principal": [
+      156,
+      6
+    ],
+    "session": [
+      462,
+      12
+    ],
+    "ec2_instance": [
+      61,
+      2
+    ],
+    "s3_bucket": [
+      15,
+      3
+    ],
+    "api_action": [
+      32812,
+      21
+    ]
+  },
+  "feature_layout": {
+    "iam_principal": [
+      [
+        "principal_type",
+        3,
+        "one-hot"
+      ],
+      [
+        "account_id",
+        2,
+        "one-hot"
+      ],
+      [
+        "has_access_keys",
+        1,
+        "boolean"
+      ]
+    ],
+    "session": [
+      [
+        "user_agent_category",
+        7,
+        "one-hot"
+      ],
+      [
+        "session_type",
+        3,
+        "one-hot"
+      ],
+      [
+        "mfa_authenticated",
+        1,
+        "boolean"
+      ],
+      [
+        "is_stolen_credential_session",
+        1,
+        "boolean"
+      ]
+    ],
+    "ec2_instance": [
+      [
+        "region",
+        2,
+        "one-hot"
+      ]
+    ],
+    "s3_bucket": [
+      [
+        "region",
+        3,
+        "one-hot"
+      ]
+    ],
+    "api_action": [
+      [
+        "user_agent_category",
+        7,
+        "one-hot"
+      ],
+      [
+        "is_in_instance_execution",
+        1,
+        "boolean"
+      ],
+      [
+        "has_error",
+        1,
+        "boolean"
+      ],
+      [
+        "aws_region",
+        3,
+        "one-hot"
+      ],
+      [
+        "event_category",
+        3,
+        "one-hot"
+      ],
+      [
+        "read_only",
+        1,
+        "boolean"
+      ],
+      [
+        "eventTime_cyclic (sin_hour,cos_hour,sin_dow,cos_dow)",
+        4,
+        "cyclic"
+      ],
+      [
+        "has_next_context",
+        1,
+        "boolean"
+      ]
+    ]
+  },
+  "vocab_sizes": {
+    "source_ip (shared: session, api_action)": 77,
+    "principal_type": 3,
+    "account_id": 2,
+    "session_type": 3,
+    "region_ec2_instance": 2,
+    "region_s3_bucket": 3,
+    "event_name": 224,
+    "event_source": 74,
+    "aws_region": 3,
+    "event_category": 3
+  },
+  "edge_counts": {
+    "PERFORMED_BY": 27481,
+    "TARGETS": 14080,
+    "TARGETS_to_ec2_instance": 247,
+    "TARGETS_to_s3_bucket": 13833,
+    "BELONGS_TO": 452,
+    "ISSUED_IN": 1546,
+    "NEXT": 1128,
+    "CREATES": 44
+  },
+  "next_time_delta": {
+    "min": -300.0,
+    "max": 600.0,
+    "negative_count": 159,
+    "total": 1128
+  },
+  "has_next_context_true": 1590,
+  "has_next_context_total": 32812,
+  "uuid_leak_check": "PASS",
+  "nan_inf_check": "PASS",
+  "range_check": "PASS",
+  "node_count_validation": "PASS",
+  "edge_count_validation": "PASS",
+  "phase2_reported_node_counts": {
+    "iam_principal": 156,
+    "session": 462,
+    "ec2_instance": 61,
+    "s3_bucket": 15,
+    "api_action": 32819
+  },
+  "phase2_reported_edge_counts": {
+    "PERFORMED_BY": 27482,
+    "TARGETS": 26364,
+    "BELONGS_TO": 1580,
+    "ISSUED_IN": 1546,
+    "NEXT": 1128,
+    "CREATES": 44
+  },
+  "dedup_findings": {
+    "api_action_node_dedup": {
+      "raw_count": 32819,
+      "distinct_count": 32812,
+      "dropped_ids": [
+        "cd08ef58-5ae2-35ce-a6be-8435887936e6",
+        "506b8ec6-fbf2-35c3-bb31-5fe932ab1d6c",
+        "3b550147-79ad-3da0-8548-fdadf155c0a5",
+        "3558ad1f-e04a-3964-a3f9-8755759ad5a3",
+        "759f2b7e-e7c1-3627-aaca-dbb7aeb2f378",
+        "2176c265-6b37-36cb-b70d-8e2ec88194be",
+        "05358986-71e0-430a-acee-f90c2545c96e"
+      ],
+      "cause": "Genuine AWS CloudTrail at-least-once duplicate delivery of 6 PutObject + 1 GetObject S3 data events; identical eventID and content, delivered into two separate log files in the same delivery window. Confirmed via raw_event_ref cross-check, not a normalize.py bug or hash collision."
+    },
+    "edge_dedup_by_type": {
+      "PERFORMED_BY": {
+        "phase2_reported": 27482,
+        "distinct": 27481
+      },
+      "TARGETS": {
+        "phase2_reported": 26364,
+        "distinct": 14080
+      },
+      "BELONGS_TO": {
+        "phase2_reported": 1580,
+        "distinct": 452
+      },
+      "ISSUED_IN": {
+        "phase2_reported": 1546,
+        "distinct": 1546
+      },
+      "NEXT": {
+        "phase2_reported": 1128,
+        "distinct": 1128
+      },
+      "CREATES": {
+        "phase2_reported": 44,
+        "distinct": 44
+      }
+    },
+    "edge_dedup_cause": "TARGETS: S3 records list both a bucket-level and object-level ARN in resources[], both collapsing to the same bucket_arn, so one action record emits 2 identical TARGETS edges. BELONGS_TO: normalize.py re-emits the session->principal edge on every sessioned action's loop iteration, not once per session. PERFORMED_BY: 1 excess edge, folded in from the api_action node dedup. ISSUED_IN/CREATES/NEXT were already exact-duplicate-free."
+  },
+  "dropped_fields": {
+    "iam_principal.name": "leak risk -- 34/35 non-null values match the stratus-red-team-<random> synthetic backdoor-user naming pattern (Stratus's IAM persistence technique), a node-level proxy for attack-created identity. Dropped entirely, not encoded in any form.",
+    "iam_principal.is_synthetic_target": "confirmed dead code -- constant False, zero variance across all 156 records (see PHASE3_SYNTHETIC_TARGET_CHECK.md). Cleanup candidate for normalize.py.",
+    "ec2_instance.is_synthetic_target": "same dead-code field, constant False across all 61 records.",
+    "s3_bucket.is_synthetic_target": "same dead-code field, constant False across all 15 records.",
+    "api_action.error_code / api_action.error_message": "replaced by the derived has_error boolean (OR of both fields' non-null status); raw values dropped from features.",
+    "api_action.mitre_technique_id": "excluded -- 100% null in this dataset (32,819/32,819), reserved for Phase 5 per normalize.py's docstring (\"populated Phase 5\"). Not a leak concern, simply not yet populated.",
+    "session.principal_arn": "excluded as an ID/foreign-key field, consistent with the cardinality report's ID_OR_FREETEXT_FIELDS convention (same treatment as node_id elsewhere)."
+  }
+}

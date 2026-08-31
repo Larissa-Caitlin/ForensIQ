@@ -1,0 +1,449 @@
+/* =============================================================================
+   ForensIQ — public landing page
+   Design system: "Case Ledger" — cloud forensics as an evidentiary ledger,
+   not a SaaS dashboard. Deep ink surfaces, two purpose-built accents (a
+   seal gold for custody/authority, a trace cyan for graph/data), and a
+   narrow coral reserved only for stated limitations — so honesty about
+   weak points reads as a deliberate, distinct voice, not an afterthought.
+
+   Typefaces: Bricolage Grotesque (display — quirky, structural, not the
+   Inter/Space-Grotesk SaaS default) + Public Sans (body — the U.S. federal
+   government's own typeface; chosen because "legally admissible evidence"
+   is the actual subject matter, not decoration) + IBM Plex Mono (every
+   number, hash, and technique ID — this is a forensic tool, so measured
+   figures get a typographic register distinct from prose).
+   ============================================================================= */
+
+:root {
+  /* ---- Surfaces ---- */
+  --ink:            #0a0d12;   /* base background: deep blue-black, not pure black */
+  --ink-raised:     #10141c;   /* card/panel surface */
+  --ink-raised-2:   #161b25;   /* nested surface (hover, code blocks) */
+  --hairline:       #232a36;
+  --border:         rgba(230, 235, 242, 0.09);
+
+  /* ---- Text ---- */
+  --paper:          #eef1f6;   /* primary text */
+  --paper-dim:      #aab3c0;   /* secondary text */
+  --paper-faint:    #6b7484;   /* tertiary / meta */
+
+  /* ---- Accent: Seal Gold (custody, authority, verification) ---- */
+  --seal:           #d3a75c;
+  --seal-bright:    #e8c17f;
+  --seal-soft:      rgba(211, 167, 92, 0.13);
+  --seal-ink:       #241a08;
+
+  /* ---- Accent: Trace Cyan (graph, data, technical mechanism) ---- */
+  --trace:          #49c7d1;
+  --trace-bright:   #7ddce3;
+  --trace-soft:     rgba(73, 199, 209, 0.13);
+  --trace-ink:      #06262a;
+
+  /* ---- Accent: Alert Coral (reserved ONLY for stated limitations /
+     honest weak points -- never for decoration, so its appearance itself
+     signals "read this carefully") ---- */
+  --alert:          #e2725a;
+  --alert-soft:     rgba(226, 114, 90, 0.13);
+
+  /* ---- Node-type colors (shared visual language with the internal
+     investigation tool, for brand continuity) ---- */
+  --node-iam:       #7aa2e8;
+  --node-session:   #e8c17f;
+  --node-s3:        #6fd0a8;
+  --node-ec2:       #e29a5c;
+  --node-api:       #49c7d1;
+
+  --shadow-lg:      0 20px 60px rgba(0,0,0,0.45);
+  --shadow-sm:      0 2px 10px rgba(0,0,0,0.3);
+
+  --font-display: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  --font-body:    "Public Sans", "Segoe UI", sans-serif;
+  --font-mono:    "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
+  --max-width: 1180px;
+}
+
+@media (prefers-color-scheme: light) {
+  /* This page commits to one deliberate dark identity -- see brief item 3
+     (avoid the generic light/cream default). No light-mode override. */
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0; background: var(--ink); color: var(--paper);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { max-width: 100%; }
+a { color: var(--trace-bright); }
+code, .mono { font-family: var(--font-mono); }
+
+::selection { background: var(--seal-soft); color: var(--paper); }
+
+/* Visible keyboard focus everywhere -- quality-floor requirement */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--trace-bright); outline-offset: 3px; border-radius: 3px;
+}
+
+/* =========================================================================
+   Scroll-triggered reveal (item: "sense of sequence rather than everything
+   visible and static"). Progressive enhancement, not a requirement to read
+   the page: .reveal elements are fully visible by default; script.js adds
+   body.js-reveal-ready only when JS has run AND the user hasn't asked for
+   reduced motion, and only THEN do elements start hidden pending their
+   IntersectionObserver trigger. No-JS and reduced-motion both land on the
+   exact same safe fallback -- plain, fully visible, static content.
+   ========================================================================= */
+.reveal { opacity: 1; transform: none; }
+body.js-reveal-ready .reveal {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 700ms cubic-bezier(.16,.8,.4,1), transform 700ms cubic-bezier(.16,.8,.4,1);
+}
+body.js-reveal-ready .reveal.reveal-in { opacity: 1; transform: none; }
+/* Staggered groups (gap-grid cards, results stat-blocks): small per-item
+   delay via nth-child so a group arrives as a short sequence, not one flat
+   fade -- still a single one-shot reveal per element, not a loop. */
+body.js-reveal-ready .reveal-stagger > *:nth-child(1) { transition-delay: 0ms; }
+body.js-reveal-ready .reveal-stagger > *:nth-child(2) { transition-delay: 80ms; }
+body.js-reveal-ready .reveal-stagger > *:nth-child(3) { transition-delay: 160ms; }
+body.js-reveal-ready .reveal-stagger > *:nth-child(4) { transition-delay: 240ms; }
+
+.wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 28px; }
+
+/* ---- Vertical rhythm: each section gets a padding signature reflecting
+   its role, not a single repeated value. The hero and Results (the
+   evidentiary core -- where the honest tradeoffs live) get the most
+   breathing room; the compact closing material (principle callout,
+   status strip) gets the least. This is the single biggest lever against
+   "the page reads as one repeating unit." ---- */
+section { padding: 84px 0; position: relative; }
+#gap { padding: 92px 0 88px; }
+#pipeline { padding: 104px 0; }
+#results { padding: 112px 0 96px; }
+#comparison { padding: 80px 0; }
+#principle { padding: 52px 0; }
+#status { padding: 60px 0 0; }
+@media (max-width: 720px) {
+  section, #gap, #pipeline, #results, #comparison, #principle, #status { padding: 56px 0; }
+  .wrap { padding: 0 20px; }
+}
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; color: var(--paper); margin: 0; }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--trace-bright); margin-bottom: 18px;
+}
+.eyebrow .chainlink { flex: 0 0 auto; }
+
+/* ---- Section head: widened contrast against the hero (item: widen the
+   type scale) -- capped well below h1 now, so the hero reads as the one
+   dominant moment and every section head is clearly subordinate to it,
+   while still standing well above body text. Each section-head can carry
+   a big, faint sequence numeral (.section-index) -- literally numbering
+   the page's own argument, echoing the pipeline's own ordered-stage
+   idea -- and a single accent word (.hl) as the "anchor the eye" moment
+   the brief asks for, so no two section heads look interchangeable. ---- */
+.section-head { max-width: 640px; margin-bottom: 48px; position: relative; }
+.section-head h2 { font-size: clamp(22px, 2.4vw, 28px); margin-bottom: 12px; }
+.section-head p { color: var(--paper-dim); font-size: 15.5px; margin: 0; }
+.section-head .hl-trace { color: var(--trace-bright); }
+.section-head .hl-alert { color: var(--alert); }
+.section-head .hl-seal { color: var(--seal-bright); }
+
+.section-index {
+  font-family: var(--font-mono); font-weight: 500; font-size: clamp(56px, 8vw, 96px);
+  color: transparent; -webkit-text-stroke: 1px var(--hairline);
+  position: absolute; top: -18px; right: 0; line-height: 1; user-select: none; pointer-events: none;
+  z-index: 0;
+}
+@media (max-width: 780px) { .section-index { display: none; } }
+
+/* -----------------------------------------------------------------------
+   Chain-link divider -- the recurring small-scale instance of the
+   signature motif (see header for the large hero instance, #pipeline for
+   the mid-scale instance). Same glyph, three sizes, used consistently.
+   ----------------------------------------------------------------------- */
+.chain-divider { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 40px; color: var(--paper-faint); }
+.chain-divider .line { height: 1px; width: 64px; background: var(--hairline); }
+
+/* =========================================================================
+   Top nav
+   ========================================================================= */
+.topnav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 28px; background: rgba(10,13,18,0.82); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--hairline);
+}
+.topnav .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; font-size: 17px; color: var(--paper); text-decoration: none; }
+.topnav .links { display: flex; gap: 28px; }
+.topnav .links a { font-family: var(--font-body); font-size: 14px; font-weight: 600; color: var(--paper-dim); text-decoration: none; }
+.topnav .links a:hover { color: var(--paper); }
+.nav-toggle { display: none; background: none; border: 1px solid var(--border); border-radius: 7px; color: var(--paper); padding: 8px 10px; cursor: pointer; }
+
+@media (max-width: 640px) {
+  .nav-toggle { display: inline-flex; }
+  .topnav .links {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; gap: 0; background: var(--ink-raised); border-bottom: 1px solid var(--hairline);
+    padding: 8px 20px 16px;
+  }
+  .topnav .links.open { display: flex; }
+  .topnav .links a { padding: 12px 0; border-bottom: 1px solid var(--hairline); }
+  .topnav .links a:last-child { border-bottom: none; }
+}
+
+/* =========================================================================
+   Hero
+   ========================================================================= */
+.hero { padding: 112px 0 76px; overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+@media (max-width: 940px) { .hero-grid { grid-template-columns: 1fr; } .hero { padding: 72px 0 56px; } }
+
+/* Widened ceiling (was clamp(32,4.6vw,52)) -- the hero is now the one
+   unambiguously dominant type moment on the page; every section-head h2
+   below is capped well under this. */
+.hero h1 { font-size: clamp(36px, 6vw, 72px); line-height: 1.04; letter-spacing: -0.02em; margin-bottom: 24px; }
+.hero h1 em { font-style: normal; color: var(--trace-bright); }
+.hero .lede { font-size: 18px; line-height: 1.65; color: var(--paper-dim); max-width: 52ch; margin-bottom: 30px; }
+.hero .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 34px; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-body); font-weight: 700; font-size: 14.5px;
+  padding: 13px 22px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; text-decoration: none;
+}
+.btn-seal { background: var(--seal); color: var(--seal-ink); }
+.btn-seal:hover { background: var(--seal-bright); }
+.btn-outline { background: transparent; color: var(--paper); border-color: var(--border); }
+.btn-outline:hover { border-color: var(--paper-faint); }
+
+.hero-status { display: flex; gap: 22px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 12.5px; color: var(--paper-faint); }
+.hero-status b { color: var(--paper-dim); font-weight: 600; }
+
+/* ---- Signature visual: graph -> ordered timeline -> cryptographic seal ---- */
+.chain-figure { width: 100%; height: auto; }
+.chain-figure .node-glyph { fill: var(--ink-raised); stroke-width: 1.6; }
+.chain-figure .node-iam { stroke: var(--node-iam); }
+.chain-figure .node-session { stroke: var(--node-session); }
+.chain-figure .node-s3 { stroke: var(--node-s3); }
+.chain-figure .node-ec2 { stroke: var(--node-ec2); }
+.chain-figure .node-api { stroke: var(--node-api); fill: var(--node-api); fill-opacity: 0.18; }
+.chain-figure .converge-line { stroke: var(--hairline); stroke-width: 1.2; fill: none; }
+.chain-figure .spine-line { stroke: var(--trace); stroke-width: 1.6; opacity: 0.55; }
+.chain-figure .step-dot { fill: var(--ink-raised); stroke: var(--trace); stroke-width: 1.8; }
+.chain-figure .step-label { font-family: var(--font-mono); font-size: 8.5px; fill: var(--paper-faint); }
+.chain-figure .link-glyph .ring { fill: none; stroke: var(--paper-faint); stroke-width: 1.5; }
+.chain-figure .seal-outer { fill: var(--seal-soft); stroke: var(--seal); stroke-width: 1.8; }
+.chain-figure .seal-check { stroke: var(--seal-bright); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.chain-figure .seal-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.08em; fill: var(--seal-bright); }
+
+.hero-figure-wrap { position: relative; background: var(--ink-raised); border: 1px solid var(--border); border-radius: 16px; padding: 28px 20px; box-shadow: var(--shadow-lg); }
+.hero-figure-cap { font-family: var(--font-mono); font-size: 10.5px; color: var(--paper-faint); text-align: center; margin-top: 14px; letter-spacing: 0.03em; }
+
+/* Gated behind .figure-in (set once by the same IntersectionObserver that
+   drives .reveal -- see script.js) rather than firing unconditionally on
+   page load, so it's consistent with the rest of the page's "plays once
+   when it scrolls into view" behavior instead of a special case. On a
+   typical load the hero is already in the first viewport, so this fires
+   within a frame or two of paint -- no visible difference for most
+   visitors, but it now degrades safely (see .reveal fallback logic) if
+   the hero is ever pushed below the fold. */
+@media (prefers-reduced-motion: no-preference) {
+  .chain-figure .assemble { opacity: 0; }
+  .hero-figure-wrap.figure-in .chain-figure .assemble { animation: assemble-in 900ms ease-out both; }
+  .chain-figure .assemble-1 { animation-delay: 0ms; }
+  .chain-figure .assemble-2 { animation-delay: 120ms; }
+  .chain-figure .assemble-3 { animation-delay: 240ms; }
+  .chain-figure .assemble-4 { animation-delay: 360ms; }
+  .chain-figure .assemble-5 { animation-delay: 480ms; }
+  @keyframes assemble-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .chain-figure .assemble-seal { opacity: 0; }
+  .hero-figure-wrap.figure-in .chain-figure .assemble-seal { animation: seal-in 500ms ease-out 620ms both; }
+  @keyframes seal-in { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
+
+  /* The link-glyphs (two rings) start slightly parted and click together
+     -- literally the "chaining" idea, not a generic fade. Runs after the
+     spine's dots have assembled, before the seal appears, reading as
+     "the sequence links itself, then gets sealed." Two mirrored
+     keyframe animations (one per ring) driven by the same .figure-in
+     trigger -- no extra JS-toggled class needed. */
+  .chain-figure .link-glyph .ring:first-child { opacity: 0; }
+  .chain-figure .link-glyph .ring:last-child { opacity: 0; }
+  .hero-figure-wrap.figure-in .chain-figure .link-glyph .ring:first-child { animation: link-ring-left 380ms ease-out both; }
+  .hero-figure-wrap.figure-in .chain-figure .link-glyph .ring:last-child { animation: link-ring-right 380ms ease-out both; }
+  .hero-figure-wrap.figure-in .chain-figure .link-glyph:nth-of-type(1) .ring { animation-delay: 520ms; }
+  .hero-figure-wrap.figure-in .chain-figure .link-glyph:nth-of-type(2) .ring { animation-delay: 570ms; }
+  .hero-figure-wrap.figure-in .chain-figure .link-glyph:nth-of-type(3) .ring { animation-delay: 620ms; }
+  .hero-figure-wrap.figure-in .chain-figure .link-glyph:nth-of-type(4) .ring { animation-delay: 670ms; }
+  /* Circles already sit at their correct rest cx (-3 / 3) in the markup --
+     these transforms are an ADDITIONAL offset that eases to zero, not a
+     replacement position, so the rest state matches the static (no-JS /
+     reduced-motion) layout exactly. */
+  @keyframes link-ring-left  { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes link-ring-right { from { opacity: 0; transform: translateX(6px); }  to { opacity: 1; transform: translateX(0); } }
+
+  /* ---- Pipeline diagram: the mid-scale instance of the same motif, now
+     actually demonstrating "a chain of blocks linking" instead of sitting
+     static -- each stage box appears left-to-right in sequence, and each
+     link-glyph between two stages clicks together right after, so the
+     diagram visibly assembles itself the way the pipeline it depicts
+     processes events in order. Triggered once by .chain-motif.figure-in
+     (same IntersectionObserver as the hero figure -- see script.js). ---- */
+  .stage-group { opacity: 0; }
+  .chain-motif.figure-in .stage-group { animation: stage-in 460ms cubic-bezier(.2,.7,.3,1) both; }
+  .chain-motif.figure-in .stage-group:nth-of-type(1)  { animation-delay: 0ms; }
+  .chain-motif.figure-in .stage-group:nth-of-type(3)  { animation-delay: 110ms; }
+  .chain-motif.figure-in .stage-group:nth-of-type(5)  { animation-delay: 220ms; }
+  .chain-motif.figure-in .stage-group:nth-of-type(7)  { animation-delay: 330ms; }
+  .chain-motif.figure-in .stage-group:nth-of-type(9)  { animation-delay: 440ms; }
+  .chain-motif.figure-in .stage-group:nth-of-type(11) { animation-delay: 550ms; }
+  .chain-motif.figure-in .stage-group:nth-of-type(13) { animation-delay: 660ms; }
+  .chain-motif.figure-in .stage-group:nth-of-type(15) { animation-delay: 770ms; }
+  @keyframes stage-in { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+
+  .stage-link-glyph .ring:first-child, .stage-link-glyph .ring:last-child { opacity: 0; }
+  .chain-motif.figure-in .stage-link-glyph .ring:first-child { animation: link-ring-left 340ms ease-out both; }
+  .chain-motif.figure-in .stage-link-glyph .ring:last-child { animation: link-ring-right 340ms ease-out both; }
+  .chain-motif.figure-in .stage-link-glyph:nth-of-type(2)  .ring { animation-delay: 90ms; }
+  .chain-motif.figure-in .stage-link-glyph:nth-of-type(4)  .ring { animation-delay: 200ms; }
+  .chain-motif.figure-in .stage-link-glyph:nth-of-type(6)  .ring { animation-delay: 310ms; }
+  .chain-motif.figure-in .stage-link-glyph:nth-of-type(8)  .ring { animation-delay: 420ms; }
+  .chain-motif.figure-in .stage-link-glyph:nth-of-type(10) .ring { animation-delay: 530ms; }
+  .chain-motif.figure-in .stage-link-glyph:nth-of-type(12) .ring { animation-delay: 640ms; }
+  .chain-motif.figure-in .stage-link-glyph:nth-of-type(14) .ring { animation-delay: 750ms; }
+
+  /* ---- Recurring small-scale divider instances: same click-together
+     ring motif, so the signature visual reads consistently at all three
+     scales it appears at (hero / pipeline / divider), not just once. ---- */
+  .chain-divider.chain-motif svg .ring:first-child, .chain-divider.chain-motif svg .ring:last-child { opacity: 0; }
+  .chain-divider.chain-motif.figure-in svg .ring:first-child { animation: link-ring-left 380ms ease-out both; }
+  .chain-divider.chain-motif.figure-in svg .ring:last-child { animation: link-ring-right 380ms ease-out both; }
+}
+
+/* =========================================================================
+   The Gap (four field-level problems)
+   ========================================================================= */
+.gap-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 940px) { .gap-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .gap-grid { grid-template-columns: 1fr; } }
+
+.gap-card { background: var(--ink-raised); border: 1px solid var(--border); border-radius: 12px; padding: 22px 20px; position: relative; transition: border-color 200ms ease; }
+.gap-card:hover { border-color: var(--alert); }
+.gap-card .gap-tag {
+  display: inline-block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--alert); background: var(--alert-soft); border: 1px solid rgba(226,114,90,0.35);
+  padding: 3px 8px; border-radius: 4px; margin-bottom: 14px;
+}
+.gap-card h3 { font-size: 15.5px; margin-bottom: 8px; line-height: 1.35; }
+.gap-card p { font-size: 13.5px; color: var(--paper-dim); line-height: 1.55; margin: 0; }
+
+.gap-thesis {
+  margin-top: 28px; padding: 18px 22px; border-radius: 10px;
+  background: var(--trace-soft); border: 1px solid rgba(73,199,209,0.3);
+  font-size: 14.5px; color: var(--paper); line-height: 1.6;
+}
+.gap-thesis b { color: var(--trace-bright); }
+
+/* =========================================================================
+   Pipeline
+   ========================================================================= */
+.pipeline-figure-wrap { background: var(--ink-raised); border: 1px solid var(--border); border-radius: 16px; padding: 36px 24px; overflow-x: auto; }
+.pipeline-figure { min-width: 720px; width: 100%; height: auto; }
+.pipeline-figure .stage-box { fill: var(--ink-raised-2); stroke: var(--hairline); stroke-width: 1.4; transition: stroke 200ms ease; }
+.pipeline-figure .stage-box:hover { stroke: var(--trace); }
+.pipeline-figure .stage-box.is-custody { stroke: var(--seal); fill: var(--seal-soft); }
+.pipeline-figure .stage-box.is-custody:hover { stroke: var(--seal-bright); }
+.pipeline-figure .stage-label { font-family: var(--font-body); font-size: 11.5px; font-weight: 700; fill: var(--paper); }
+.pipeline-figure .stage-sub { font-family: var(--font-mono); font-size: 8.5px; fill: var(--paper-faint); }
+.pipeline-figure .stage-link { stroke: var(--paper-faint); stroke-width: 1.3; }
+.stage-link-glyph .ring { fill: none; stroke: var(--paper-faint); stroke-width: 1.3; }
+.stage-link-glyph.is-custody-link .ring { stroke: var(--seal); stroke-width: 1.5; }
+
+.pipeline-notes { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 780px) { .pipeline-notes { grid-template-columns: 1fr; } }
+.pipeline-note { font-size: 13.5px; color: var(--paper-dim); line-height: 1.6; padding-left: 16px; border-left: 2px solid var(--hairline); }
+.pipeline-note b { color: var(--paper); }
+
+/* =========================================================================
+   Results
+   ========================================================================= */
+.results-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 36px; }
+@media (max-width: 940px) { .results-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .results-grid { grid-template-columns: 1fr; } }
+
+.stat-block { background: var(--ink-raised); border: 1px solid var(--border); border-radius: 12px; padding: 20px 20px 18px; transition: border-color 200ms ease; }
+.stat-block:hover { border-color: var(--trace); }
+.stat-block .num { font-family: var(--font-mono); font-size: 32px; font-weight: 600; color: var(--paper); line-height: 1; }
+.stat-block .num.tone-seal { color: var(--seal-bright); }
+.stat-block .num.tone-alert { color: var(--alert); }
+.stat-block .lbl { font-size: 12.5px; color: var(--paper-dim); margin-top: 8px; line-height: 1.4; }
+
+.honesty-panel {
+  background: var(--alert-soft); border: 1px solid rgba(226,114,90,0.32); border-radius: 12px;
+  padding: 26px 26px 22px;
+}
+.honesty-panel .honesty-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.honesty-panel .honesty-head .mark { color: var(--alert); font-family: var(--font-mono); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.honesty-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.honesty-list li { font-size: 14px; line-height: 1.6; color: var(--paper-dim); padding-left: 18px; position: relative; }
+.honesty-list li::before { content: '—'; position: absolute; left: 0; color: var(--alert); font-weight: 700; }
+.honesty-list strong { color: var(--paper); font-weight: 650; }
+.honesty-list code { color: var(--trace-bright); font-size: 13px; }
+
+.novel-note { margin-top: 18px; font-size: 13px; color: var(--paper-faint); border-top: 1px solid rgba(226,114,90,0.25); padding-top: 16px; }
+
+/* =========================================================================
+   Comparison
+   ========================================================================= */
+.compare-table { width: 100%; border-collapse: collapse; background: var(--ink-raised); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.compare-table th, .compare-table td { padding: 16px 18px; text-align: left; font-size: 13.5px; vertical-align: top; border-bottom: 1px solid var(--hairline); }
+.compare-table thead th { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--paper-faint); background: var(--ink-raised-2); font-weight: 600; }
+.compare-table tbody tr:last-child td { border-bottom: none; }
+.compare-table tbody tr { transition: background-color 200ms ease; }
+.compare-table tbody tr:hover { background: var(--ink-raised-2); }
+.compare-table td.name { font-weight: 700; color: var(--paper); white-space: nowrap; }
+.compare-table td.us { background: var(--trace-soft); }
+.compare-table td { color: var(--paper-dim); line-height: 1.55; }
+@media (max-width: 780px) { .compare-table { display: block; overflow-x: auto; } }
+
+/* =========================================================================
+   Design principle callout
+   ========================================================================= */
+.principle-callout {
+  display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: start;
+  background: var(--ink-raised); border: 1px solid var(--border); border-radius: 12px; padding: 26px;
+}
+.principle-callout .icon { color: var(--seal-bright); flex: 0 0 auto; }
+.principle-callout h3 { font-size: 16px; margin-bottom: 8px; }
+.principle-callout p { font-size: 14px; color: var(--paper-dim); line-height: 1.6; margin: 0; }
+@media (max-width: 560px) { .principle-callout { grid-template-columns: 1fr; } }
+
+/* =========================================================================
+   Status / footer
+   ========================================================================= */
+.status-strip { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; padding: 28px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); margin-bottom: 40px; }
+.status-strip .phases { display: flex; gap: 5px; }
+.status-strip .phase-dot { width: 9px; height: 9px; border-radius: 2px; background: var(--seal); }
+.status-strip .status-text { font-family: var(--font-mono); font-size: 12.5px; color: var(--paper-dim); }
+
+.links-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 56px; }
+.link-card {
+  flex: 1; min-width: 220px; display: flex; align-items: center; gap: 14px;
+  background: var(--ink-raised); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px;
+  text-decoration: none; color: var(--paper);
+}
+.link-card:hover { border-color: var(--paper-faint); }
+.link-card .link-icon { flex: 0 0 auto; color: var(--trace-bright); }
+.link-card .link-title { font-weight: 700; font-size: 14.5px; }
+.link-card .link-sub { font-size: 12px; color: var(--paper-faint); margin-top: 2px; }
+
+footer { padding: 40px 0 60px; color: var(--paper-faint); font-size: 13px; line-height: 1.7; }
+footer .author-line { color: var(--paper-dim); margin-bottom: 6px; }
+footer a { color: var(--paper-dim); }

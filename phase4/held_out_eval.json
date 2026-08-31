@@ -1,0 +1,83 @@
+{
+  "held_out_incidents": [
+    "4b50e67a-f8e9-4f72-b0cb-b250ea74a1c8",
+    "794cee0d-1793-4b40-a1b8-9444b007b097",
+    "8bc379a5-1e32-41e6-9fdd-13e19ea2d207",
+    "b3797aa3-cfbe-40be-ad31-71d0d821020f",
+    "c03bae7d-d538-408c-9c99-39323ef437d3"
+  ],
+  "per_incident": {
+    "8bc379a5-1e32-41e6-9fdd-13e19ea2d207": {
+      "tier": "contained",
+      "n_transitions": 766,
+      "mean_reward": -0.009313278106673383
+    },
+    "c03bae7d-d538-408c-9c99-39323ef437d3": {
+      "tier": "full",
+      "n_transitions": 1020,
+      "mean_reward": 0.10316239975419488
+    },
+    "4b50e67a-f8e9-4f72-b0cb-b250ea74a1c8": {
+      "tier": "recon",
+      "n_transitions": 180,
+      "mean_reward": 0.08680891049004244
+    },
+    "794cee0d-1793-4b40-a1b8-9444b007b097": {
+      "tier": "contained",
+      "n_transitions": 1076,
+      "mean_reward": -0.03578998366228793
+    },
+    "b3797aa3-cfbe-40be-ad31-71d0d821020f": {
+      "tier": "recon",
+      "n_transitions": 323,
+      "mean_reward": 0.010801001845063857
+    }
+  },
+  "trained_policy": {
+    "n_transitions": 3365,
+    "action_distribution": {
+      "ADMIT": 0.3563150074294205,
+      "DEFER": 0.34026745913818723,
+      "DISCARD": 0.30341753343239225
+    },
+    "n_labeled_positive_seen": 391,
+    "n_labeled_positive_admitted": 222,
+    "tp_recall_rate": 0.5677749360613811,
+    "fp_sum": 68.0,
+    "n_admits_on_confirmed_negative": 977,
+    "fp_rate_among_admitted_negatives": 0.06960081883316274,
+    "latency_raw_seconds": {
+      "count": 3365,
+      "min": 0.0,
+      "max": 1610.0,
+      "p50": 0.0,
+      "p90": 549.0,
+      "mean": 130.94710252600296
+    },
+    "mean_reward": 0.023386621629452726
+  },
+  "random_baseline": {
+    "n_transitions": 2964,
+    "action_distribution": {
+      "ADMIT": 0.3741565452091768,
+      "DEFER": 0.25101214574898784,
+      "DISCARD": 0.37483130904183537
+    },
+    "n_labeled_positive_seen": 369,
+    "n_labeled_positive_admitted": 139,
+    "tp_recall_rate": 0.37669376693766937,
+    "fp_sum": 323.0,
+    "n_admits_on_confirmed_negative": 970,
+    "fp_rate_among_admitted_negatives": 0.33298969072164947,
+    "latency_raw_seconds": {
+      "count": 2964,
+      "min": 0.0,
+      "max": 1645.0,
+      "p50": 0.0,
+      "p90": 631.0,
+      "mean": 124.6049257759784
+    },
+    "mean_reward": -0.07851689793017085
+  },
+  "note": "Inference only -- no gradient updates or reward-driven learning occurred on held-out incidents. This is a first-pass sanity check of generalization, not a Phase 8 evaluation."
+}

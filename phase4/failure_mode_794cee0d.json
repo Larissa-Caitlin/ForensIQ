@@ -1,0 +1,537 @@
+{
+  "target_pass_id": "794cee0d-1793-4b40-a1b8-9444b007b097",
+  "target_incident_size": 538,
+  "training_pool_size": 10684,
+  "task1_feature_deviations": {
+    "top_5_ranked_by_zscore": [
+      {
+        "feature": "sin_hour",
+        "incident_mean": 0.8660250902175903,
+        "training_mean": -0.19430682063102722,
+        "training_std": 0.7833713889122009,
+        "abs_diff": 1.0603319108486176,
+        "z_score": 1.353549447754286
+      },
+      {
+        "feature": "sin_dow",
+        "incident_mean": 0.7818316221237183,
+        "training_mean": 0.3217937648296356,
+        "training_std": 0.42666593194007874,
+        "abs_diff": 0.46003785729408264,
+        "z_score": 1.0782155847368913
+      },
+      {
+        "feature": "cos_hour",
+        "incident_mean": -0.5,
+        "training_mean": -0.23308679461479187,
+        "training_std": 0.542521595954895,
+        "abs_diff": -0.26691320538520813,
+        "z_score": -0.4919863234484018
+      },
+      {
+        "feature": "ua_cat_stratus_direct",
+        "incident_mean": 0.04275092855095863,
+        "training_mean": 0.21621115505695343,
+        "training_std": 0.4116791784763336,
+        "abs_diff": -0.1734602265059948,
+        "z_score": -0.4213480680465519
+      },
+      {
+        "feature": "event_category_1",
+        "incident_mean": 0.9275093078613281,
+        "training_mean": 0.8231935501098633,
+        "training_std": 0.38152265548706055,
+        "abs_diff": 0.10431575775146484,
+        "z_score": 0.2734195630356288
+      }
+    ],
+    "near_constant_features_with_diff": [],
+    "event_name": {
+      "794cee0d_dominant": "DescribeRouteTables",
+      "794cee0d_share": 0.13382899628252787,
+      "training_dominant": "DescribeInstanceInformation",
+      "training_share": 0.13365780606514413,
+      "794cee0d_dominant_share_within_training_pool": 0.0971546237364283
+    },
+    "event_source": {
+      "794cee0d_dominant": "ec2.amazonaws.com",
+      "794cee0d_share": 0.6431226765799256,
+      "training_dominant": "ec2.amazonaws.com",
+      "training_share": 0.4722950205915388
+    }
+  },
+  "task2_episode_structure": {
+    "episode_type_mix_794cee0d": {
+      "actor": 0.8977695167286245,
+      "infrastructure": 0.10223048327137546
+    },
+    "episode_type_mix_training": {
+      "actor": 0.45132909022837886,
+      "infrastructure": 0.5486709097716211
+    },
+    "n_actor_groups_794cee0d": 13,
+    "n_actor_groups_training_pool": 125,
+    "n_inferred_episodes_794cee0d": 33,
+    "actor_group_detail": [
+      {
+        "group": "grp37",
+        "count_in_794cee0d": 409,
+        "share_in_794cee0d": 0.7602230483271375,
+        "count_in_training_pool": 1565,
+        "share_in_training_pool": 0.14648071883189817,
+        "absent_from_training": false
+      },
+      {
+        "group": "grp4",
+        "count_in_794cee0d": 55,
+        "share_in_794cee0d": 0.10223048327137546,
+        "count_in_training_pool": 662,
+        "share_in_training_pool": 0.06196181205540996,
+        "absent_from_training": false
+      },
+      {
+        "group": "grp36",
+        "count_in_794cee0d": 20,
+        "share_in_794cee0d": 0.03717472118959108,
+        "count_in_training_pool": 95,
+        "share_in_training_pool": 0.00889180082366155,
+        "absent_from_training": false
+      },
+      {
+        "group": "grp72",
+        "count_in_794cee0d": 19,
+        "share_in_794cee0d": 0.03531598513011153,
+        "count_in_training_pool": 308,
+        "share_in_training_pool": 0.028828154249344814,
+        "absent_from_training": false
+      },
+      {
+        "group": "grp5",
+        "count_in_794cee0d": 10,
+        "share_in_794cee0d": 0.01858736059479554,
+        "count_in_training_pool": 157,
+        "share_in_training_pool": 0.014694870834893299,
+        "absent_from_training": false
+      },
+      {
+        "group": "grp194",
+        "count_in_794cee0d": 6,
+        "share_in_794cee0d": 0.011152416356877323,
+        "count_in_training_pool": 0,
+        "share_in_training_pool": 0.0,
+        "absent_from_training": true
+      },
+      {
+        "group": "grp193",
+        "count_in_794cee0d": 6,
+        "share_in_794cee0d": 0.011152416356877323,
+        "count_in_training_pool": 0,
+        "share_in_training_pool": 0.0,
+        "absent_from_training": true
+      },
+      {
+        "group": "grp6",
+        "count_in_794cee0d": 4,
+        "share_in_794cee0d": 0.007434944237918215,
+        "count_in_training_pool": 75,
+        "share_in_training_pool": 0.007019842755522276,
+        "absent_from_training": false
+      },
+      {
+        "group": "grp251",
+        "count_in_794cee0d": 4,
+        "share_in_794cee0d": 0.007434944237918215,
+        "count_in_training_pool": 0,
+        "share_in_training_pool": 0.0,
+        "absent_from_training": true
+      },
+      {
+        "group": "grp252",
+        "count_in_794cee0d": 2,
+        "share_in_794cee0d": 0.0037174721189591076,
+        "count_in_training_pool": 0,
+        "share_in_training_pool": 0.0,
+        "absent_from_training": true
+      },
+      {
+        "group": "grp61",
+        "count_in_794cee0d": 1,
+        "share_in_794cee0d": 0.0018587360594795538,
+        "count_in_training_pool": 0,
+        "share_in_training_pool": 0.0,
+        "absent_from_training": true
+      },
+      {
+        "group": "grp125",
+        "count_in_794cee0d": 1,
+        "share_in_794cee0d": 0.0018587360594795538,
+        "count_in_training_pool": 0,
+        "share_in_training_pool": 0.0,
+        "absent_from_training": true
+      },
+      {
+        "group": "grp132",
+        "count_in_794cee0d": 1,
+        "share_in_794cee0d": 0.0018587360594795538,
+        "count_in_training_pool": 0,
+        "share_in_training_pool": 0.0,
+        "absent_from_training": true
+      }
+    ]
+  },
+  "task3_policy_confidence": {
+    "n_first_sight_defers": 538,
+    "n_first_sight_total": 538,
+    "first_sight_defer_rate": 1.0,
+    "mean_defer_probability": 0.8761939543773694,
+    "n_high_confidence_defers_over_0.80": 476,
+    "sample_probabilities": [
+      {
+        "node_id": "dab47802-fa1d-460e-9f91-3b5f27eed1a3",
+        "probs": {
+          "ADMIT": 0.30738192796707153,
+          "DEFER": 0.6519158482551575,
+          "DISCARD": 0.04070223495364189
+        },
+        "labeled_positive": true
+      },
+      {
+        "node_id": "50400f9c-3367-4477-995c-f1464f93af6a",
+        "probs": {
+          "ADMIT": 0.40806037187576294,
+          "DEFER": 0.5766096115112305,
+          "DISCARD": 0.015330049209296703
+        },
+        "labeled_positive": true
+      },
+      {
+        "node_id": "d27663ba-4f8c-42a3-ab27-854b638753dd",
+        "probs": {
+          "ADMIT": 0.2428806722164154,
+          "DEFER": 0.7314185500144958,
+          "DISCARD": 0.025700781494379044
+        },
+        "labeled_positive": false
+      },
+      {
+        "node_id": "62f9dd3c-597a-42fa-8d4b-6e1002add0e7",
+        "probs": {
+          "ADMIT": 0.1974642425775528,
+          "DEFER": 0.7721002101898193,
+          "DISCARD": 0.030435511842370033
+        },
+        "labeled_positive": false
+      },
+      {
+        "node_id": "7dcfb504-8355-43c6-8fa8-75fef55d5eda",
+        "probs": {
+          "ADMIT": 0.16415928304195404,
+          "DEFER": 0.79860520362854,
+          "DISCARD": 0.037235576659440994
+        },
+        "labeled_positive": false
+      },
+      {
+        "node_id": "e9b5526b-459d-4181-8c91-fd5b644ee181",
+        "probs": {
+          "ADMIT": 0.1225828155875206,
+          "DEFER": 0.8343232274055481,
+          "DISCARD": 0.043093930929899216
+        },
+        "labeled_positive": false
+      },
+      {
+        "node_id": "383f36b2-f4c4-4228-9862-3a37496b57df",
+        "probs": {
+          "ADMIT": 0.09143442660570145,
+          "DEFER": 0.8629403710365295,
+          "DISCARD": 0.04562518745660782
+        },
+        "labeled_positive": false
+      },
+      {
+        "node_id": "41a74588-698d-45f3-bb29-0592ccf1a50c",
+        "probs": {
+          "ADMIT": 0.06814412027597427,
+          "DEFER": 0.8842810988426208,
+          "DISCARD": 0.04757474362850189
+        },
+        "labeled_positive": false
+      },
+      {
+        "node_id": "0759d831-8a94-4eea-9bb9-278cf8f875af",
+        "probs": {
+          "ADMIT": 0.05788370221853256,
+          "DEFER": 0.8759880661964417,
+          "DISCARD": 0.06612824648618698
+        },
+        "labeled_positive": false
+      },
+      {
+        "node_id": "d083d8fc-561e-4bb8-9964-d0fa7559d2f2",
+        "probs": {
+          "ADMIT": 0.03736443445086479,
+          "DEFER": 0.9083060622215271,
+          "DISCARD": 0.05432954058051109
+        },
+        "labeled_positive": false
+      },
+      {
+        "node_id": "4c7e6fc4-35f0-4729-ab38-a3c15adb37c3",
+        "probs": {
+          "ADMIT": 0.02939557656645775,
+          "DEFER": 0.9114483594894409,
+          "DISCARD": 0.059156130999326706
+        },
+        "labeled_positive": false
+      },
+      {
+        "node_id": "d4b25df9-be11-4fd5-90f9-092bbbaaf9dc",
+        "probs": {
+          "ADMIT": 0.023183414712548256,
+          "DEFER": 0.9117754101753235,
+          "DISCARD": 0.06504127383232117
+        },
+        "labeled_positive": false
+      },
+      {
+        "node_id": "d466648f-48da-4205-b244-0e6e2bb7f64c",
+        "probs": {
+          "ADMIT": 0.025530077517032623,
+          "DEFER": 0.8941482305526733,
+          "DISCARD": 0.08032167702913284
+        },
+        "labeled_positive": false
+      },
+      {
+        "node_id": "b19a234a-b84c-454a-8683-291a0fc30c33",
+        "probs": {
+          "ADMIT": 0.029860271140933037,
+          "DEFER": 0.8702278137207031,
+          "DISCARD": 0.09991186112165451
+        },
+        "labeled_positive": false
+      },
+      {
+        "node_id": "7ab8efdc-66ef-4971-95fe-59dac78a91b4",
+        "probs": {
+          "ADMIT": 0.0328790545463562,
+          "DEFER": 0.8460875749588013,
+          "DISCARD": 0.12103334814310074
+        },
+        "labeled_positive": false
+      }
+    ],
+    "verdict": "confident_learned_rule"
+  },
+  "task4_cross_check": {
+    "dominant_groups_checked": [
+      "grp37",
+      "grp4"
+    ],
+    "matching_training_incidents": {
+      "02d11a1e-5f86-40fa-ace9-350218b1ed67": {
+        "tier": "contained",
+        "n_events": 506,
+        "defer_rate_first_sight": 1.0,
+        "tp_recall": 0.10256410256410256,
+        "fp_rate": 1.0,
+        "shares_groups": [
+          "grp37",
+          "grp4"
+        ]
+      },
+      "22d60a84-7ed8-4818-ac86-c665506e69be": {
+        "tier": "contained",
+        "n_events": 513,
+        "defer_rate_first_sight": 0.746588693957115,
+        "tp_recall": 0.7222222222222222,
+        "fp_rate": 0.0859375,
+        "shares_groups": [
+          "grp4"
+        ]
+      },
+      "2b3dd469-1b89-4c5c-8991-496e168df7ac": {
+        "tier": "contained",
+        "n_events": 517,
+        "defer_rate_first_sight": 1.0,
+        "tp_recall": 0.09523809523809523,
+        "fp_rate": 1.0,
+        "shares_groups": [
+          "grp37",
+          "grp4"
+        ]
+      },
+      "2bad9ac8-acae-423f-8b09-6b1e39087f3b": {
+        "tier": "contained",
+        "n_events": 519,
+        "defer_rate_first_sight": 0.9961464354527938,
+        "tp_recall": 0.5641025641025641,
+        "fp_rate": 0.625,
+        "shares_groups": [
+          "grp4"
+        ]
+      },
+      "37d40043-3c26-4211-af02-5b5ea8884e1d": {
+        "tier": "recon",
+        "n_events": 149,
+        "defer_rate_first_sight": 0.006711409395973154,
+        "tp_recall": 1.0,
+        "fp_rate": 0.0390625,
+        "shares_groups": [
+          "grp4"
+        ]
+      },
+      "3abf44d8-3ad8-4293-a645-ca8674dd3c70": {
+        "tier": "full",
+        "n_events": 829,
+        "defer_rate_first_sight": 0.33896260554885405,
+        "tp_recall": 0.9662162162162162,
+        "fp_rate": 0.05934065934065934,
+        "shares_groups": [
+          "grp4"
+        ]
+      },
+      "3ffce392-95ce-4559-a786-5d35e2b3c605": {
+        "tier": "full",
+        "n_events": 809,
+        "defer_rate_first_sight": 0.34487021013597036,
+        "tp_recall": 0.952054794520548,
+        "fp_rate": 0.052752293577981654,
+        "shares_groups": [
+          "grp4"
+        ]
+      },
+      "4acd1cc4-1d3c-4ca8-8b21-65f38cc2f9a8": {
+        "tier": "recon",
+        "n_events": 158,
+        "defer_rate_first_sight": 1.0,
+        "tp_recall": 0.92,
+        "fp_rate": null,
+        "shares_groups": [
+          "grp37",
+          "grp4"
+        ]
+      },
+      "534e3724-06f9-4093-862b-9a278150812c": {
+        "tier": "contained",
+        "n_events": 548,
+        "defer_rate_first_sight": 0.948905109489051,
+        "tp_recall": 0.6382978723404256,
+        "fp_rate": 0.06666666666666667,
+        "shares_groups": [
+          "grp4"
+        ]
+      },
+      "61935815-0f3e-4012-8921-c64ac974c4fd": {
+        "tier": "contained",
+        "n_events": 511,
+        "defer_rate_first_sight": 0.009784735812133072,
+        "tp_recall": 1.0,
+        "fp_rate": 0.08649789029535865,
+        "shares_groups": [
+          "grp4"
+        ]
+      },
+      "80850b51-15bc-42e1-b548-e5fc012353c9": {
+        "tier": "full",
+        "n_events": 831,
+        "defer_rate_first_sight": 0.09987966305655836,
+        "tp_recall": 0.9932885906040269,
+        "fp_rate": 0.08125,
+        "shares_groups": [
+          "grp4"
+        ]
+      },
+      "883597a6-3d3f-4da1-94a2-cc04cf8cd40d": {
+        "tier": "contained",
+        "n_events": 547,
+        "defer_rate_first_sight": 0.009140767824497258,
+        "tp_recall": 1.0,
+        "fp_rate": 0.09362549800796813,
+        "shares_groups": [
+          "grp4"
+        ]
+      },
+      "8ea794ca-3c50-489c-8d38-2ac3879e9812": {
+        "tier": "recon",
+        "n_events": 150,
+        "defer_rate_first_sight": 1.0,
+        "tp_recall": 0.9090909090909091,
+        "fp_rate": null,
+        "shares_groups": [
+          "grp37",
+          "grp4"
+        ]
+      },
+      "900a3c88-6f11-43be-b948-9d19d1fc9a0d": {
+        "tier": "full",
+        "n_events": 808,
+        "defer_rate_first_sight": 0.34282178217821785,
+        "tp_recall": 0.9395973154362416,
+        "fp_rate": 0.06306306306306306,
+        "shares_groups": [
+          "grp4"
+        ]
+      },
+      "b2259869-8a1e-4ad6-8ef1-f3f2311f6215": {
+        "tier": "recon",
+        "n_events": 158,
+        "defer_rate_first_sight": 0.8481012658227848,
+        "tp_recall": 0.9090909090909091,
+        "fp_rate": 0.5,
+        "shares_groups": [
+          "grp4"
+        ]
+      },
+      "b6203e8a-4271-4430-9300-cf398dcc1133": {
+        "tier": "contained",
+        "n_events": 512,
+        "defer_rate_first_sight": 1.0,
+        "tp_recall": 0.1891891891891892,
+        "fp_rate": 0.5,
+        "shares_groups": [
+          "grp37",
+          "grp4"
+        ]
+      },
+      "bd55e423-0cc9-4d23-a223-7684a3d2163c": {
+        "tier": "full",
+        "n_events": 848,
+        "defer_rate_first_sight": 0.5106132075471698,
+        "tp_recall": 0.9726027397260274,
+        "fp_rate": 0.0425531914893617,
+        "shares_groups": [
+          "grp4"
+        ]
+      },
+      "c6e353d0-25cc-4aa4-b78d-fc4908958b9b": {
+        "tier": "recon",
+        "n_events": 1622,
+        "defer_rate_first_sight": 0.006165228113440197,
+        "tp_recall": 1.0,
+        "fp_rate": 0.0234375,
+        "shares_groups": [
+          "grp4"
+        ]
+      },
+      "cc278148-c76e-4b07-85e7-f17edbed6d32": {
+        "tier": "recon",
+        "n_events": 149,
+        "defer_rate_first_sight": 1.0,
+        "tp_recall": 0.85,
+        "fp_rate": 1.0,
+        "shares_groups": [
+          "grp37",
+          "grp4"
+        ]
+      }
+    },
+    "verdict": "known_but_unlogged_pattern"
+  },
+  "bottom_line": {
+    "category": "b_systematic_blind_spot",
+    "text": "Systematic blind spot the training data underrepresents. The same actor-group(s) dominant in 794cee0d also appear in training incidents, and those training incidents show similarly heavy first-sight deferral -- this is a pattern the policy learned consistently, not a one-off fluke of this specific held-out incident."
+  },
+  "note": "Diagnostic only -- no retraining, no fixes, no code changes to train_ppo.py/state.py/reward.py."
+}

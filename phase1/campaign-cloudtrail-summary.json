@@ -1,0 +1,87 @@
+{
+  "campaign_window": {
+    "start": "2026-08-10T04:38:00Z",
+    "end": "2026-08-12T04:37:00Z"
+  },
+  "genuine_passes_count": 28,
+  "disqualified_passes_excluded": 8,
+  "total_genuine_events": 2982,
+  "by_incident_type": {
+    "full": 1192,
+    "contained": 290,
+    "recon": 1500
+  },
+  "by_incident_type_technique": {
+    "full": {
+      "aws.initial-access.console-login-without-mfa": 18,
+      "aws.discovery.ec2-enumerate-from-instance": 119,
+      "aws.credential-access.ec2-steal-instance-credentials": 67,
+      "aws.persistence.iam-create-admin-user": 36,
+      "aws.impact.s3-ransomware-individual-deletion": 952
+    },
+    "contained": {
+      "aws.initial-access.console-login-without-mfa": 22,
+      "aws.discovery.ec2-enumerate-from-instance": 146,
+      "aws.credential-access.ec2-steal-instance-credentials": 78,
+      "aws.persistence.iam-create-admin-user": 44
+    },
+    "recon": {
+      "aws.initial-access.console-login-without-mfa": 16,
+      "aws.discovery.ec2-enumerate-from-instance": 1484
+    }
+  },
+  "by_incident_type_eventname": {
+    "full": {
+      "DescribeAccountAttributes": 45,
+      "DescribeInstanceInformation": 22,
+      "GetCommandInvocation": 54,
+      "SendCommand": 18,
+      "DescribeInstances": 9,
+      "GetCallerIdentity": 18,
+      "GetObject": 457,
+      "ListObjects": 9,
+      "ListObjectVersions": 9,
+      "DeleteObject": 459,
+      "PutObject": 9,
+      "ConsoleLogin": 9,
+      "ListUsers": 9,
+      "ListBuckets": 9,
+      "GetAccountSummary": 9,
+      "GetAccountAuthorizationDetails": 11,
+      "ListRoles": 9,
+      "AttachUserPolicy": 9,
+      "CreateAccessKey": 9,
+      "CreateUser": 9
+    },
+    "contained": {
+      "DescribeAccountAttributes": 44,
+      "DescribeInstanceInformation": 26,
+      "GetCommandInvocation": 66,
+      "SendCommand": 22,
+      "GetCallerIdentity": 22,
+      "DescribeInstances": 11,
+      "ConsoleLogin": 11,
+      "ListBuckets": 11,
+      "ListRoles": 11,
+      "GetAccountSummary": 11,
+      "ListUsers": 11,
+      "GetAccountAuthorizationDetails": 11,
+      "CreateAccessKey": 11,
+      "CreateUser": 11,
+      "AttachUserPolicy": 11
+    },
+    "recon": {
+      "DescribeAccountAttributes": 17,
+      "DescribeInstanceInformation": 1396,
+      "GetCommandInvocation": 29,
+      "SendCommand": 8,
+      "ConsoleLogin": 8,
+      "GetCallerIdentity": 7,
+      "ListBuckets": 7,
+      "GetAccountAuthorizationDetails": 7,
+      "GetAccountSummary": 7,
+      "ListUsers": 7,
+      "ListRoles": 7
+    }
+  }
+}

@@ -1,0 +1,393 @@
+{
+ "incidents": [
+  {
+   "short_id": "3abf44d8",
+   "pass_id": "3abf44d8-3ad8-4293-a645-ca8674dd3c70",
+   "dataset": "training",
+   "held_out": false,
+   "techniques": [
+    "T1078.004",
+    "T1485",
+    "T1552.005",
+    "T1580"
+   ],
+   "ordering_sources": [
+    "timestamp",
+    "burst_unordered",
+    "delivery_order_tiebreak",
+    "technique_documented_precedence"
+   ],
+   "resolution_path_mix": {
+    "deterministic": 59,
+    "rag_fallback": 4
+   },
+   "ambiguous_family_events": 10,
+   "node_counts": {
+    "api_action": 63,
+    "api_action_unresolved": 71,
+    "api_action_total_timeline": 134,
+    "entity": 10,
+    "total": 144
+   },
+   "edge_count": 255,
+   "distinct_ordering_steps": 16,
+   "distinct_timeline_steps": 41,
+   "max_burst_cluster_size": 19
+  },
+  {
+   "short_id": "bd55e423",
+   "pass_id": "bd55e423-0cc9-4d23-a223-7684a3d2163c",
+   "dataset": "training",
+   "held_out": false,
+   "techniques": [
+    "T1078.004",
+    "T1485",
+    "T1552.005",
+    "T1580"
+   ],
+   "ordering_sources": [
+    "timestamp",
+    "burst_unordered",
+    "delivery_order_tiebreak",
+    "technique_documented_precedence"
+   ],
+   "resolution_path_mix": {
+    "deterministic": 57,
+    "rag_fallback": 3
+   },
+   "ambiguous_family_events": 10,
+   "node_counts": {
+    "api_action": 60,
+    "api_action_unresolved": 75,
+    "api_action_total_timeline": 135,
+    "entity": 10,
+    "total": 145
+   },
+   "edge_count": 257,
+   "distinct_ordering_steps": 13,
+   "distinct_timeline_steps": 39,
+   "max_burst_cluster_size": 23
+  },
+  {
+   "short_id": "3ffce392",
+   "pass_id": "3ffce392-95ce-4559-a786-5d35e2b3c605",
+   "dataset": "training",
+   "held_out": false,
+   "techniques": [
+    "T1078.004",
+    "T1485",
+    "T1580"
+   ],
+   "ordering_sources": [
+    "timestamp",
+    "burst_unordered",
+    "delivery_order_tiebreak",
+    "technique_documented_precedence"
+   ],
+   "resolution_path_mix": {
+    "deterministic": 56,
+    "rag_fallback": 1
+   },
+   "ambiguous_family_events": 6,
+   "node_counts": {
+    "api_action": 57,
+    "api_action_unresolved": 71,
+    "api_action_total_timeline": 128,
+    "entity": 10,
+    "total": 138
+   },
+   "edge_count": 250,
+   "distinct_ordering_steps": 10,
+   "distinct_timeline_steps": 33,
+   "max_burst_cluster_size": 22
+  },
+  {
+   "short_id": "900a3c88",
+   "pass_id": "900a3c88-6f11-43be-b948-9d19d1fc9a0d",
+   "dataset": "training",
+   "held_out": false,
+   "techniques": [
+    "T1078.004",
+    "T1485",
+    "T1552.005",
+    "T1580"
+   ],
+   "ordering_sources": [
+    "timestamp",
+    "burst_unordered",
+    "delivery_order_tiebreak"
+   ],
+   "resolution_path_mix": {
+    "deterministic": 58,
+    "rag_fallback": 4
+   },
+   "ambiguous_family_events": 10,
+   "node_counts": {
+    "api_action": 62,
+    "api_action_unresolved": 73,
+    "api_action_total_timeline": 135,
+    "entity": 10,
+    "total": 145
+   },
+   "edge_count": 257,
+   "distinct_ordering_steps": 15,
+   "distinct_timeline_steps": 40,
+   "max_burst_cluster_size": 22
+  },
+  {
+   "short_id": "02d11a1e",
+   "pass_id": "02d11a1e-5f86-40fa-ace9-350218b1ed67",
+   "dataset": "training",
+   "held_out": false,
+   "techniques": [
+    "T1078.004",
+    "T1552.005",
+    "T1580"
+   ],
+   "ordering_sources": [
+    "timestamp",
+    "burst_unordered",
+    "delivery_order_tiebreak"
+   ],
+   "resolution_path_mix": {
+    "deterministic": 6,
+    "rag_fallback": 6
+   },
+   "ambiguous_family_events": 6,
+   "node_counts": {
+    "api_action": 12,
+    "api_action_unresolved": 11,
+    "api_action_total_timeline": 23,
+    "entity": 13,
+    "total": 36
+   },
+   "edge_count": 44,
+   "distinct_ordering_steps": 11,
+   "distinct_timeline_steps": 21,
+   "max_burst_cluster_size": 2
+  },
+  {
+   "short_id": "534e3724",
+   "pass_id": "534e3724-06f9-4093-862b-9a278150812c",
+   "dataset": "training",
+   "held_out": false,
+   "techniques": [
+    "T1078.004",
+    "T1552.005",
+    "T1580"
+   ],
+   "ordering_sources": [
+    "timestamp",
+    "burst_unordered",
+    "delivery_order_tiebreak"
+   ],
+   "resolution_path_mix": {
+    "deterministic": 6,
+    "rag_fallback": 6
+   },
+   "ambiguous_family_events": 6,
+   "node_counts": {
+    "api_action": 12,
+    "api_action_unresolved": 10,
+    "api_action_total_timeline": 22,
+    "entity": 12,
+    "total": 34
+   },
+   "edge_count": 41,
+   "distinct_ordering_steps": 11,
+   "distinct_timeline_steps": 20,
+   "max_burst_cluster_size": 2
+  },
+  {
+   "short_id": "883597a6",
+   "pass_id": "883597a6-3d3f-4da1-94a2-cc04cf8cd40d",
+   "dataset": "training",
+   "held_out": false,
+   "techniques": [
+    "T1078.004",
+    "T1552.005",
+    "T1580"
+   ],
+   "ordering_sources": [
+    "timestamp",
+    "delivery_order_tiebreak"
+   ],
+   "resolution_path_mix": {
+    "deterministic": 5,
+    "rag_fallback": 6
+   },
+   "ambiguous_family_events": 6,
+   "node_counts": {
+    "api_action": 11,
+    "api_action_unresolved": 11,
+    "api_action_total_timeline": 22,
+    "entity": 12,
+    "total": 34
+   },
+   "edge_count": 41,
+   "distinct_ordering_steps": 11,
+   "distinct_timeline_steps": 20,
+   "max_burst_cluster_size": 0
+  },
+  {
+   "short_id": "4b50e67a",
+   "pass_id": "4b50e67a-f8e9-4f72-b0cb-b250ea74a1c8",
+   "dataset": "held_out",
+   "held_out": true,
+   "techniques": [
+    "T1078.004",
+    "T1580"
+   ],
+   "ordering_sources": [
+    "timestamp"
+   ],
+   "resolution_path_mix": {
+    "deterministic": 6,
+    "rag_fallback": 2
+   },
+   "ambiguous_family_events": null,
+   "node_counts": {
+    "api_action": 8,
+    "api_action_unresolved": 12,
+    "api_action_total_timeline": 20,
+    "entity": 8,
+    "total": 28
+   },
+   "edge_count": 33,
+   "distinct_ordering_steps": 8,
+   "distinct_timeline_steps": 19,
+   "max_burst_cluster_size": 0,
+   "unresolved_count": 12,
+   "total_flagged": 20
+  },
+  {
+   "short_id": "794cee0d",
+   "pass_id": "794cee0d-1793-4b40-a1b8-9444b007b097",
+   "dataset": "held_out",
+   "held_out": true,
+   "techniques": [
+    "T1078.004",
+    "T1552.005",
+    "T1580"
+   ],
+   "ordering_sources": [
+    "timestamp",
+    "delivery_order_tiebreak"
+   ],
+   "resolution_path_mix": {
+    "deterministic": 4,
+    "rag_fallback": 3
+   },
+   "ambiguous_family_events": null,
+   "node_counts": {
+    "api_action": 7,
+    "api_action_unresolved": 14,
+    "api_action_total_timeline": 21,
+    "entity": 13,
+    "total": 34
+   },
+   "edge_count": 41,
+   "distinct_ordering_steps": 7,
+   "distinct_timeline_steps": 19,
+   "max_burst_cluster_size": 0,
+   "unresolved_count": 14,
+   "total_flagged": 21
+  },
+  {
+   "short_id": "8bc379a5",
+   "pass_id": "8bc379a5-1e32-41e6-9fdd-13e19ea2d207",
+   "dataset": "held_out",
+   "held_out": true,
+   "techniques": [
+    "T1078.004",
+    "T1552.005",
+    "T1580"
+   ],
+   "ordering_sources": [
+    "timestamp"
+   ],
+   "resolution_path_mix": {
+    "deterministic": 6,
+    "rag_fallback": 4
+   },
+   "ambiguous_family_events": null,
+   "node_counts": {
+    "api_action": 10,
+    "api_action_unresolved": 20,
+    "api_action_total_timeline": 30,
+    "entity": 9,
+    "total": 39
+   },
+   "edge_count": 48,
+   "distinct_ordering_steps": 10,
+   "distinct_timeline_steps": 29,
+   "max_burst_cluster_size": 0,
+   "unresolved_count": 20,
+   "total_flagged": 30
+  },
+  {
+   "short_id": "b3797aa3",
+   "pass_id": "b3797aa3-cfbe-40be-ad31-71d0d821020f",
+   "dataset": "held_out",
+   "held_out": true,
+   "techniques": [
+    "T1078.004",
+    "T1580"
+   ],
+   "ordering_sources": [
+    "timestamp"
+   ],
+   "resolution_path_mix": {
+    "deterministic": 6,
+    "rag_fallback": 2
+   },
+   "ambiguous_family_events": null,
+   "node_counts": {
+    "api_action": 8,
+    "api_action_unresolved": 11,
+    "api_action_total_timeline": 19,
+    "entity": 7,
+    "total": 26
+   },
+   "edge_count": 30,
+   "distinct_ordering_steps": 8,
+   "distinct_timeline_steps": 18,
+   "max_burst_cluster_size": 0,
+   "unresolved_count": 11,
+   "total_flagged": 19
+  },
+  {
+   "short_id": "c03bae7d",
+   "pass_id": "c03bae7d-d538-408c-9c99-39323ef437d3",
+   "dataset": "held_out",
+   "held_out": true,
+   "techniques": [
+    "T1078.004",
+    "T1552.005",
+    "T1580"
+   ],
+   "ordering_sources": [
+    "timestamp",
+    "delivery_order_tiebreak"
+   ],
+   "resolution_path_mix": {
+    "deterministic": 3,
+    "rag_fallback": 3
+   },
+   "ambiguous_family_events": null,
+   "node_counts": {
+    "api_action": 6,
+    "api_action_unresolved": 130,
+    "api_action_total_timeline": 136,
+    "entity": 14,
+    "total": 150
+   },
+   "edge_count": 261,
+   "distinct_ordering_steps": 6,
+   "distinct_timeline_steps": 41,
+   "max_burst_cluster_size": 0,
+   "unresolved_count": 130,
+   "total_flagged": 136
+  }
+ ]
+}

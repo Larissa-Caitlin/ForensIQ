@@ -1,0 +1,19 @@
+{
+  "note": "FIXED held-out split, created and frozen BEFORE any Phase 4 Step 4 training. Selected using only incident-tier metadata from D:\\forensiq\\phase1\\ct-logs-final\\formal-pass-ids.json (not ground_truth.jsonl content, not campaign-manifest.jsonl) -- each tier's pick(s) are the pass(es) whose all-events-in-window size sits closest to that tier's median, i.e. structurally typical, not the easiest or hardest case. Must be reused identically for Phase 8's baseline comparison, not re-randomized or re-derived.",
+  "excluded_from_consideration": [
+    {
+      "pass_id": "c6e353d0-25cc-4aa4-b78d-fc4908958b9b",
+      "tier": "recon",
+      "reason": "Known Phase 1 data artifact, not a genuine outlier incident: 1,494 labeled events vs. 20-25 for every other recon pass, caused by an SSM DescribeInstanceInformation polling-burst during a timeout-then-retry cycle (documented in Phase 1's collapse_polling_events.py / c6e353d0-polling-collapse.json investigation). Excluding a known artifact is not the same as cherry-picking by difficulty."
+    }
+  ],
+  "held_out": [
+    {"pass_id": "c03bae7d-d538-408c-9c99-39323ef437d3", "tier": "full", "n_labeled_events": 147, "window_event_count": 824},
+    {"pass_id": "8bc379a5-1e32-41e6-9fdd-13e19ea2d207", "tier": "contained", "n_labeled_events": 36, "window_event_count": 516},
+    {"pass_id": "794cee0d-1793-4b40-a1b8-9444b007b097", "tier": "contained", "n_labeled_events": 46, "window_event_count": 538},
+    {"pass_id": "4b50e67a-f8e9-4f72-b0cb-b250ea74a1c8", "tier": "recon", "n_labeled_events": 24, "window_event_count": 151},
+    {"pass_id": "b3797aa3-cfbe-40be-ad31-71d0d821020f", "tier": "recon", "n_labeled_events": 23, "window_event_count": 191}
+  ],
+  "held_out_tier_counts": {"full": 1, "contained": 2, "recon": 2},
+  "training_incidents_count": 19
+}

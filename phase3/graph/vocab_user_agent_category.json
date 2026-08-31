@@ -1,0 +1,9 @@
+{
+"terraform": 0,
+"aws_cli": 1,
+"ssm_agent": 2,
+"stratus_direct": 3,
+"aws_internal": 4,
+"other_unclassified": 5,
+"__unknown__": 6
+}

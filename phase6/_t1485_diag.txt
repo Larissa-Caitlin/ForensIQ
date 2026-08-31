@@ -1,0 +1,11 @@
+Total scoreable T1485 rows: 102
+event_name distribution: Counter({'GetObject': 100, 'ListObjects': 2})
+raw_classification distribution: Counter({'no_match': 101, 'T1485': 1})
+
+Non-GetObject T1485 rows: 2
+[FULL] node=41e922d0 event=ListObjects from_cache=False raw_classification=T1485 raw_confidence=0.75 technique_id=T1485
+    rationale: S3 enumeration on a Stratus Red Team ransomware-labeled bucket matches T1485's attack pattern, though the ListObjects API diverges from the documented ListObjectVersions call.
+
+[FULL] node=c4eab1ad event=ListObjects from_cache=True raw_classification=no_match raw_confidence=0.8 technique_id=None
+    rationale: Event is s3:ListObjects (v2), not the s3:ListObjectVersions call specified in T1485; a single read-only enumeration without accompanying DeleteObject operations is insufficient to confirm the ransomware-destruction pattern.
+
