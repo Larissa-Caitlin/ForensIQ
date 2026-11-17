@@ -17,9 +17,11 @@ works in browsers that block cross-port localhost requests.
 import functools
 import http.client
 import http.server
+import socket
 import subprocess
 import sys
 import threading
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -28,6 +30,12 @@ PYTHON = sys.executable
 APP_PORT = 8000
 API_HOST, API_PORT = "localhost", 5001
 API_PREFIX = "/api/"
+DASHBOARD_URL = f"http://localhost:{APP_PORT}/#/dashboard"
+READY_TIMEOUT_SECONDS = 90
+
+# Child startup banners that would advertise the API port; request log lines are kept.
+STARTUP_NOISE = ("Running on http", "Serving Flask app", "Debug mode:", "Press CTRL+C to quit",
+                 "WARNING: This is a development server", "ForensIQ live API starting", "Endpoints: /api/")
 
 # Hop-by-hop headers (RFC 7230 6.1) are per-connection and must not be forwarded.
 HOP_BY_HOP = {
@@ -125,21 +133,34 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
 def serve_app(port=APP_PORT):
     handler = functools.partial(AppHandler, directory=str(ROOT / "app"))
     with http.server.ThreadingHTTPServer(("", port), handler) as httpd:
-        print(f"Serving phase10/app on http://localhost:{port} "
-              f"(proxying {API_PREFIX} -> http://{API_HOST}:{API_PORT})", flush=True)
         httpd.serve_forever()
 
 
 def stream(proc, name):
     for line in iter(proc.stdout.readline, ""):
-        if line:
-            print(f"[{name}] {line.rstrip()}")
+        if line and not any(s in line for s in STARTUP_NOISE):
+            print(f"[{name}] {line.rstrip()}", flush=True)
+
+
+def wait_until_ready(procs):
+    deadline = time.monotonic() + READY_TIMEOUT_SECONDS
+    while time.monotonic() < deadline:
+        if any(proc.poll() is not None for proc in procs):
+            return False
+        try:
+            for port in (APP_PORT, API_PORT):
+                socket.create_connection(("localhost", port), timeout=1).close()
+            return True
+        except OSError:
+            time.sleep(0.3)
+    return False
 
 
 def main():
     procs = []
     threads = []
     try:
+        print("Starting ForensIQ...", flush=True)
         for p in PROCS:
             proc = subprocess.Popen(
                 p["cmd"], cwd=str(p["cwd"]), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -149,8 +170,10 @@ def main():
             t = threading.Thread(target=stream, args=(proc, p["name"]), daemon=True)
             t.start()
             threads.append(t)
-        print("Both processes started. API: http://localhost:5001  Frontend: http://localhost:8000")
-        print("Press Ctrl+C to stop both.")
+        if wait_until_ready(procs):
+            print(f"\n  Ready. Open the dashboard:  {DASHBOARD_URL}\n  Press Ctrl+C to stop.\n", flush=True)
+        else:
+            print("ForensIQ did not start; see the output above.", flush=True)
         for proc in procs:
             proc.wait()
     except KeyboardInterrupt:

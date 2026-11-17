@@ -22,7 +22,7 @@ import time
 import traceback
 from pathlib import Path
 
-from flask import Flask, Response, jsonify, request, stream_with_context
+from flask import Flask, Response, abort, jsonify, redirect, request, stream_with_context
 from werkzeug.exceptions import HTTPException
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -147,6 +147,18 @@ def api_stats():
 @app.route("/api/health")
 def api_health():
     return jsonify({"ok": True, "time": time.time()})
+
+
+DASHBOARD_PORT = 8000
+
+
+@app.route("/", defaults={"path": ""})
+@app.route("/<path:path>")
+def page_visit(path):
+    if path == "api" or path.startswith("api/"):
+        abort(404)
+    host = request.host.rsplit(":", 1)[0]
+    return redirect(f"http://{host}:{DASHBOARD_PORT}/#/dashboard", code=302)
 
 
 REPO_ROOT = Path(sources.REPO_ROOT)
