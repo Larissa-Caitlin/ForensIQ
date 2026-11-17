@@ -1058,11 +1058,11 @@ async function renderDetailPage(root, shortId, live) {
     const note = document.createElement('div');
     note.className = 'live-run-note';
     note.innerHTML = `<span class="status-badge tone-ok"><span class="dot"></span>Live pipeline run</span>
-      Rebuilt from raw CloudTrail logs at ${when} in ${r.total_seconds.toFixed(1)}s &middot;
+      <span>Rebuilt from raw CloudTrail logs at ${when} in ${r.total_seconds.toFixed(1)}s &middot;
       ${r.timeline_events} events, ${r.technique_resolved} technique-resolved &middot;
       ${r.llm.llm_calls} LLM calls (${r.llm.rag_cache_hits}/${r.llm.rag_lookups} MITRE lookups from cache) &middot;
-      sha256 <code>${r.output_sha256.slice(0, 16)}</code>`;
-    document.querySelector('.banner .sub').after(note);
+      sha256&nbsp;<code>${r.output_sha256.slice(0, 16)}</code></span>`;
+    document.getElementById('evidentiary-summary').before(note);
   }
 
   renderEvidentiarySummary(document.getElementById('evidentiary-summary'), shortId, data, manifestEntry);

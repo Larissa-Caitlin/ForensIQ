@@ -796,5 +796,5 @@ body.theme-exhibit { background: var(--exhibit-bg); }
 @media (max-width: 640px) { .ld-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .ld-stage.is-running .ld-mark { animation: none; border-right-color: var(--accent); } }
 
-.live-run-note { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 12px; color: var(--ink-secondary); }
-.live-run-note code { font-family: var(--font-mono); font-size: 11px; color: var(--ink); }
+.live-run-note { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 0 18px 10px; font-size: 12px; color: var(--ink-secondary); }
+.live-run-note code { font-family: var(--font-mono); font-size: 11px; color: var(--ink); white-space: nowrap; }
