@@ -80,3 +80,6 @@ phase10/forensiq_attack_graph_3abf44d8.html
 
 # Leftover listing artifact
 project_files.txt
+
+# End-to-end runner output (run_pipeline.py)
+runs/

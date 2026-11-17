@@ -10,15 +10,20 @@ Phase 1-9 artifact; the only file this whole change ever writes to is
 its own process's stdout/log.
 
 Run:
-    D:\\forensiq\\venv\\Scripts\\python.exe D:\\forensiq\\phase10\\api\\server.py
+    venv\\Scripts\\python.exe phase10\\api\\server.py
 Serves on http://localhost:5001 by default (see PORT below).
 """
+import json
+import os
+import subprocess
 import sys
+import threading
 import time
 import traceback
 from pathlib import Path
 
-from flask import Flask, jsonify, request
+from flask import Flask, Response, jsonify, request, stream_with_context
+from werkzeug.exceptions import HTTPException
 
 sys.path.insert(0, str(Path(__file__).parent))
 import sources    # noqa: E402
@@ -42,6 +47,8 @@ def add_cors_headers(resp):
 
 @app.errorhandler(Exception)
 def handle_error(err):
+    if isinstance(err, HTTPException):
+        return jsonify({"error": err.description, "type": type(err).__name__}), err.code
     # A forensic tool's API should never fail silently or return a bare
     # 500 with no context -- report what broke so the frontend's error
     # state (and a human reading the response) can tell "backend not
@@ -140,6 +147,134 @@ def api_stats():
 @app.route("/api/health")
 def api_health():
     return jsonify({"ok": True, "time": time.time()})
+
+
+REPO_ROOT = Path(sources.REPO_ROOT)
+RUNNER = REPO_ROOT / "run_pipeline.py"
+RUNS_DIR = REPO_ROOT / "runs"
+SSE_KEEPALIVE_SECONDS = 15
+
+_demo_cond = threading.Condition()
+_demo = {"run_id": 0, "running": False, "short_id": None, "events": [],
+         "started_at": None, "finished_at": None, "exit_code": None}
+
+
+def _held_out_short_ids():
+    return sorted({p[:8] for p in sources.held_out_pass_id_set()})
+
+
+def _demo_snapshot():
+    return {k: _demo[k] for k in ("run_id", "running", "short_id", "started_at", "finished_at", "exit_code")} | {
+        "event_count": len(_demo["events"]), "held_out_incidents": _held_out_short_ids()}
+
+
+def _pump_runner(proc, run_id):
+    for line in proc.stdout:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            event = {"event": "log", "line": line}
+        with _demo_cond:
+            if _demo["run_id"] == run_id:
+                _demo["events"].append(event)
+                _demo_cond.notify_all()
+    code = proc.wait()
+    with _demo_cond:
+        if _demo["run_id"] == run_id:
+            _demo["events"].append({"event": "exit", "exit_code": code})
+            _demo.update(running=False, finished_at=time.time(), exit_code=code)
+            _demo_cond.notify_all()
+
+
+@app.route("/api/demo/run/<short_id>", methods=["POST"])
+def api_demo_run(short_id):
+    if short_id not in _held_out_short_ids():
+        return jsonify({"error": f"{short_id!r} is not a held-out incident; live runs are limited to "
+                                 f"{_held_out_short_ids()}"}), 400
+    with _demo_cond:
+        if _demo["running"]:
+            return jsonify({"error": f"a pipeline run for {_demo['short_id']} is already in progress",
+                            **_demo_snapshot()}), 409
+        _demo.update(run_id=_demo["run_id"] + 1, running=True, short_id=short_id, events=[],
+                     started_at=time.time(), finished_at=None, exit_code=None)
+        run_id = _demo["run_id"]
+    # Fixed argv: --allow-paid is never passed from here, whatever the request contains,
+    # and an inherited FORENSIQ_ALLOW_PAID is stripped so paid LLM calls stay blocked.
+    env = {k: v for k, v in os.environ.items() if k not in ("FORENSIQ_ALLOW_PAID", "FORENSIQ_ROOT")}
+    env["PYTHONIOENCODING"] = "utf-8"
+    try:
+        proc = subprocess.Popen([sys.executable, str(RUNNER), short_id, "--json-events"],
+                                cwd=str(REPO_ROOT), env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                text=True, encoding="utf-8", errors="replace", bufsize=1)
+    except OSError as e:
+        with _demo_cond:
+            _demo.update(running=False, finished_at=time.time(), exit_code=-1)
+            _demo["events"].append({"event": "exit", "exit_code": -1, "error": str(e)})
+            _demo_cond.notify_all()
+        return jsonify({"error": f"could not start pipeline: {e}"}), 500
+    threading.Thread(target=_pump_runner, args=(proc, run_id), daemon=True).start()
+    with _demo_cond:
+        return jsonify(_demo_snapshot()), 202
+
+
+@app.route("/api/demo/status")
+def api_demo_status():
+    with _demo_cond:
+        return jsonify(_demo_snapshot())
+
+
+@app.route("/api/demo/stream")
+def api_demo_stream():
+    start = request.headers.get("Last-Event-ID") or request.args.get("from") or 0
+    try:
+        start = max(0, int(start))
+    except ValueError:
+        start = 0
+
+    def generate():
+        i = start
+        with _demo_cond:
+            run_id = _demo["run_id"]
+        yield f"event: run\ndata: {json.dumps({'run_id': run_id})}\n\n"
+        while True:
+            with _demo_cond:
+                _demo_cond.wait_for(lambda: _demo["run_id"] != run_id or len(_demo["events"]) > i
+                                    or not _demo["running"], timeout=SSE_KEEPALIVE_SECONDS)
+                superseded = _demo["run_id"] != run_id
+                batch = [] if superseded else _demo["events"][i:]
+                finished = not _demo["running"]
+            if superseded:
+                yield "event: end\ndata: {}\n\n"
+                return
+            for ev in batch:
+                i += 1
+                yield f"id: {i}\ndata: {json.dumps(ev)}\n\n"
+            if finished and i >= len(_demo["events"]):
+                yield "event: end\ndata: {}\n\n"
+                return
+            if not batch:
+                yield ": keepalive\n\n"
+
+    return Response(stream_with_context(generate()), mimetype="text/event-stream",
+                    headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+@app.route("/api/demo/result/<short_id>")
+def api_demo_result(short_id):
+    if short_id not in _held_out_short_ids():
+        return jsonify({"error": f"{short_id!r} is not a held-out incident"}), 400
+    incident_path = RUNS_DIR / short_id / f"incident_{short_id}.json"
+    summary_path = RUNS_DIR / short_id / "summary.json"
+    if not incident_path.exists() or not summary_path.exists():
+        return jsonify({"error": f"no completed live run for {short_id} yet"}), 404
+    with open(incident_path, encoding="utf-8") as f:
+        data = json.load(f)
+    with open(summary_path, encoding="utf-8") as f:
+        data["live_run"] = json.load(f)
+    return jsonify(data)
 
 
 if __name__ == "__main__":

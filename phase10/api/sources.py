@@ -29,16 +29,19 @@ graph.pt, ground_truth.jsonl, the custody ledger, or any Phase 1-9
 pipeline artifact.
 """
 import json
+import os
 import sys
 import threading
 from pathlib import Path
 
-sys.path.insert(0, r"D:\forensiq\phase2")
-sys.path.insert(0, r"D:\forensiq\phase3")
-sys.path.insert(0, r"D:\forensiq\phase5")
-sys.path.insert(0, r"D:\forensiq\phase6")
-sys.path.insert(0, r"D:\forensiq\phase7\forensiq_phase7")
-sys.path.insert(0, r"D:\forensiq\phase10")
+REPO_ROOT = os.environ.get("FORENSIQ_ROOT") or str(Path(__file__).resolve().parents[2])
+
+sys.path.insert(0, REPO_ROOT + r"\phase2")
+sys.path.insert(0, REPO_ROOT + r"\phase3")
+sys.path.insert(0, REPO_ROOT + r"\phase5")
+sys.path.insert(0, REPO_ROOT + r"\phase6")
+sys.path.insert(0, REPO_ROOT + r"\phase7\forensiq_phase7")
+sys.path.insert(0, REPO_ROOT + r"\phase10")
 
 from ground_truth_guard import GroundTruthGuard          # noqa: E402
 from held_out_guard import compute_held_out_node_ids      # noqa: E402
@@ -47,17 +50,17 @@ from normalize import build_global_ordering_index          # noqa: E402
 from timeline_merge import build_unified_timeline, apply_timeline_positions  # noqa: E402
 import verify as custody_verify                             # noqa: E402
 
-PHASE1_CT_LOGS_DIR = Path(r"D:\forensiq\phase1\ct-logs-final")
+PHASE1_CT_LOGS_DIR = Path(REPO_ROOT + r"\phase1\ct-logs-final")
 FORMAL_PASS_IDS_PATH = PHASE1_CT_LOGS_DIR / "formal-pass-ids.json"
-HELD_OUT_INCIDENTS_PATH = Path(r"D:\forensiq\phase4\held_out_incidents.json")
-GROUND_TRUTH_PATH = Path(r"D:\forensiq\phase2\normalized\ground_truth.jsonl")
-MITRE_RESULTS_PATH = Path(r"D:\forensiq\phase6\mitre_mapping_results_final.jsonl")
-HELDOUT_RESULTS_PATH = Path(r"D:\forensiq\phase8\_heldout_hgnn_results.jsonl")
-NODES_API_ACTION_PATH = Path(r"D:\forensiq\phase2\normalized\nodes_api_action.jsonl")
-EDGES_PATH = Path(r"D:\forensiq\phase2\normalized\edges.jsonl")
-CUSTODY_LEDGER_PATH = Path(r"D:\forensiq\phase7\forensiq_phase7\custody_ledger.jsonl")
-TRIAGE_PATH = Path(r"D:\forensiq\phase7\forensiq_phase7\_stage2_training_triage_decisions.jsonl")
-GRAPH_PT_PATH = Path(r"D:\forensiq\phase3\graph\graph.pt")
+HELD_OUT_INCIDENTS_PATH = Path(REPO_ROOT + r"\phase4\held_out_incidents.json")
+GROUND_TRUTH_PATH = Path(REPO_ROOT + r"\phase2\normalized\ground_truth.jsonl")
+MITRE_RESULTS_PATH = Path(REPO_ROOT + r"\phase6\mitre_mapping_results_final.jsonl")
+HELDOUT_RESULTS_PATH = Path(REPO_ROOT + r"\phase8\_heldout_hgnn_results.jsonl")
+NODES_API_ACTION_PATH = Path(REPO_ROOT + r"\phase2\normalized\nodes_api_action.jsonl")
+EDGES_PATH = Path(REPO_ROOT + r"\phase2\normalized\edges.jsonl")
+CUSTODY_LEDGER_PATH = Path(REPO_ROOT + r"\phase7\forensiq_phase7\custody_ledger.jsonl")
+TRIAGE_PATH = Path(REPO_ROOT + r"\phase7\forensiq_phase7\_stage2_training_triage_decisions.jsonl")
+GRAPH_PT_PATH = Path(REPO_ROOT + r"\phase3\graph\graph.pt")
 
 ENTITY_FILES = {
     "iam_principal": ("nodes_iam_principal.jsonl", ["principal_type", "account_id", "name"]),
@@ -174,7 +177,7 @@ def entity_records():
     """node_type -> ({node_id: record}, field_list)."""
     out = {}
     for node_type, (fname, fields) in ENTITY_FILES.items():
-        path = Path(r"D:\forensiq\phase2\normalized") / fname
+        path = Path(REPO_ROOT + r"\phase2\normalized") / fname
         rows = _cached(path, _load_jsonl)
         out[node_type] = ({r["node_id"]: r for r in rows}, fields)
     return out

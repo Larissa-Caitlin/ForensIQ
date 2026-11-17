@@ -223,8 +223,13 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .btn-outline { background: transparent; color: var(--paper); border-color: var(--border); }
 .btn-outline:hover { border-color: var(--paper-faint); }
 
-.hero-status { display: flex; gap: 22px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 12.5px; color: var(--paper-faint); }
+.hero-status { display: flex; flex-direction: column; gap: 14px; font-family: var(--font-mono); font-size: 12.5px; color: var(--paper-faint); }
 .hero-status b { color: var(--paper-dim); font-weight: 600; }
+.hero-status .stat-group { padding-left: 12px; border-left: 2px solid var(--hairline); }
+.hero-status .stat-group.is-demo { border-left-color: var(--trace); }
+.hero-status .stat-scope { font-family: var(--font-body); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--paper-faint); margin-bottom: 5px; }
+.hero-status .is-demo .stat-scope { color: var(--trace); }
+.hero-status .stat-row { display: flex; gap: 6px 22px; flex-wrap: wrap; }
 
 /* ---- Signature visual: graph -> ordered timeline -> cryptographic seal ---- */
 .chain-figure { width: 100%; height: auto; }
@@ -364,6 +369,10 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .pipeline-figure .stage-sub { font-family: var(--font-mono); font-size: 8.5px; fill: var(--paper-faint); }
 .pipeline-figure .stage-link { stroke: var(--paper-faint); stroke-width: 1.3; }
 .stage-link-glyph .ring { fill: none; stroke: var(--paper-faint); stroke-width: 1.3; }
+.pipeline-figure .stage-box.is-branch { stroke-dasharray: 5 4; }
+.pipeline-figure .branch-link { fill: none; stroke: var(--paper-faint); stroke-width: 1.3; stroke-dasharray: 4 4; }
+.pipeline-figure .branch-arrow { fill: var(--paper-faint); }
+.pipeline-figure .branch-note { font-family: var(--font-mono); font-size: 9px; fill: var(--paper-faint); }
 .stage-link-glyph.is-custody-link .ring { stroke: var(--seal); stroke-width: 1.5; }
 
 .pipeline-notes { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }

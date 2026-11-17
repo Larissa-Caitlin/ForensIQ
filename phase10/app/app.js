@@ -182,12 +182,14 @@ function computeStepGroups(apiActionNodes) {
 // static-export reads. See phase10/api/README.md for how to run it and
 // phase10/app/README.md for the fallback if it isn't running.
 // ===========================================================================
-const API_BASE = 'http://localhost:5001';
+const API_BASE = '';
+// Same-origin: run_dev.py's :8000 server proxies /api/ to the API on :5001.
+const API_DISPLAY = API_BASE || `${window.location.origin}/api (proxied to :5001)`;
 
 class ApiUnavailableError extends Error {
   constructor(cause) {
-    super(`Can't reach the live API at ${API_BASE}. Is it running? ` +
-          `(${'D:\\forensiq\\venv\\Scripts\\python.exe D:\\forensiq\\phase10\\api\\server.py'})`);
+    super(`Can't reach the live API at ${API_DISPLAY}. Is it running? ` +
+          `(${'venv\\Scripts\\python.exe phase10\\api\\server.py'})`);
     this.name = 'ApiUnavailableError';
     this.cause = cause;
   }
@@ -204,6 +206,11 @@ async function fetchJSON(path) {
     res = await fetch(API_BASE + path);
   } catch (networkErr) {
     throw new ApiUnavailableError(networkErr);
+  }
+  // Behind the same-origin proxy, "API down" arrives as a proxy-generated 502
+  // rather than a fetch() network error -- keep showing the can't-reach state.
+  if (res.status === 502 && res.headers.get('X-ForensIQ-Proxy-Error')) {
+    throw new ApiUnavailableError(new Error('API proxy: upstream unreachable'));
   }
   if (!res.ok) {
     let body = null;
@@ -249,6 +256,7 @@ function parseHash() {
   const h = location.hash.replace(/^#\/?/, '');
   const parts = h.split('/').filter(Boolean);
   if (parts[0] === 'incident' && parts[1] && parts[2] === 'report') return { view: 'report', shortId: parts[1] };
+  if (parts[0] === 'incident' && parts[1] && parts[2] === 'live') return { view: 'incident', shortId: parts[1], live: true };
   if (parts[0] === 'incident' && parts[1]) return { view: 'incident', shortId: parts[1] };
   if (parts[0] === 'heatmap') return { view: 'heatmap' };
   // 'list' kept as an accepted alias so any previously-bookmarked/shared
@@ -281,6 +289,14 @@ async function router() {
     clearInterval(window.__activeLiveIndicatorTimer);
     window.__activeLiveIndicatorTimer = null;
   }
+  if (window.__demoStream) {
+    window.__demoStream.close();
+    window.__demoStream = null;
+  }
+  if (window.__demoTimer) {
+    clearInterval(window.__demoTimer);
+    window.__demoTimer = null;
+  }
   // The report page is the one view styled as a light, formal "exhibit"
   // theme (see styles.css) -- toggled on <body> rather than scoped
   // purely to .report-page so the dark app shell can't peek in around a
@@ -289,7 +305,7 @@ async function router() {
   document.body.classList.remove('theme-exhibit');
   try {
     if (route.view === 'incident') {
-      await renderDetailPage(root, route.shortId);
+      await renderDetailPage(root, route.shortId, !!route.live);
     } else if (route.view === 'report') {
       await renderReportPage(root, route.shortId);
     } else if (route.view === 'heatmap') {
@@ -414,10 +430,10 @@ function renderApiUnavailable(root, err, onRetry) {
         <div class="api-unavailable-icon">&#8942;&#9888;&#8942;</div>
         <h2>${isApiError ? "Can't reach the live API" : 'Something went wrong loading live data'}</h2>
         <p>${isApiError
-          ? `No response from <code>${API_BASE}</code>. The dashboard reads live from
+          ? `No response from <code>${API_DISPLAY}</code>. The dashboard reads live from
              <code>phase10/api/server.py</code> -- start it and retry:`
           : err.message}</p>
-        ${isApiError ? `<pre class="api-unavailable-cmd">D:\\forensiq\\venv\\Scripts\\python.exe D:\\forensiq\\phase10\\api\\server.py</pre>` : ''}
+        ${isApiError ? `<pre class="api-unavailable-cmd">venv\\Scripts\\python.exe phase10\\api\\server.py</pre>` : ''}
         <button class="btn btn-primary" id="api-retry-btn">Retry</button>
       </div>
     </div>
@@ -633,6 +649,8 @@ async function renderDashboardPage(root) {
 
       <div id="custody-summary-slot"></div>
 
+      <div id="live-demo-slot"></div>
+
       <div class="stat-cards" id="stat-cards"></div>
 
       <div class="dash-toolbar">
@@ -684,6 +702,7 @@ async function renderDashboardPage(root) {
 
   renderStatCards(document.getElementById('stat-cards'), incidents, stats, sealedCount);
   renderCustodySummary(document.getElementById('custody-summary-slot'), ledgerStats);
+  renderLiveDemoPanel(document.getElementById('live-demo-slot'), incidents.filter(i => i.held_out));
 
   // Live indicator + poll (item 2): the dot/timestamp ticks every second
   // off `lastFetchedAt`; `refresh()` (manual button click or the 30s
@@ -705,6 +724,7 @@ async function renderDashboardPage(root) {
       indicatorEl.title = err.message;
       return;
     }
+    if (!document.body.contains(indicatorEl)) return;
     indicatorEl.classList.remove('live-offline');
     indicatorEl.title = '';
     const freshStats = computeDatasetStats(incidents);
@@ -789,6 +809,149 @@ async function renderDashboardPage(root) {
   renderDashTable();
 }
 
+const DEMO_STAGES = [
+  { key: 'workspace', label: 'Workspace', sub: 'isolated copy; sealed artifacts untouched' },
+  { key: 'ingest', label: 'Ingestion', sub: 'raw CloudTrail logs normalized' },
+  { key: 'graph', label: 'Graph build', sub: 'heterogeneous graph, 5 node types' },
+  { key: 'triage', label: 'RL triage', sub: 'PPO policy admit / defer / discard' },
+  { key: 'hgnn', label: 'HGNN', sub: 'classification + MITRE mapping + ordering' },
+  { key: 'export', label: 'D3 export', sub: 'reconstructed timeline for this incident' },
+];
+let demoSelected = null;
+
+function renderLiveDemoPanel(container, heldOut) {
+  if (!heldOut.length) { container.innerHTML = ''; return; }
+  const ids = heldOut.map(i => i.short_id).sort();
+  if (!ids.includes(demoSelected)) demoSelected = ids.includes('c03bae7d') ? 'c03bae7d' : ids[0];
+  const tierOf = Object.fromEntries(heldOut.map(i => [i.short_id, i.tier]));
+  container.innerHTML = `
+    <section class="live-demo">
+      <div class="ld-head">
+        <div>
+          <h2>Live pipeline run</h2>
+          <p>Re-runs the whole pipeline from raw CloudTrail logs for one held-out incident and opens the reconstructed graph it produces. MITRE lookups come from the cache; paid LLM calls are blocked.</p>
+        </div>
+        <div class="ld-controls">
+          <label for="ld-incident">Held-out incident</label>
+          <select id="ld-incident">
+            ${ids.map(id => `<option value="${id}" ${id === demoSelected ? 'selected' : ''}>${id} &middot; ${TIER_LABEL[tierOf[id]] || ''}</option>`).join('')}
+          </select>
+          <button class="btn btn-primary" id="ld-run">Run pipeline</button>
+        </div>
+      </div>
+      <ol class="ld-stages" id="ld-stages">
+        ${DEMO_STAGES.map(s => `
+          <li class="ld-stage" data-stage="${s.key}">
+            <span class="ld-mark"></span>
+            <span class="ld-label">${s.label}<span class="ld-sub">${s.sub}</span></span>
+            <span class="ld-time"></span>
+          </li>`).join('')}
+      </ol>
+      <div class="ld-status" id="ld-status" role="status" aria-live="polite">Pick an incident and run it.</div>
+    </section>`;
+
+  const select = container.querySelector('#ld-incident');
+  const button = container.querySelector('#ld-run');
+  const statusEl = container.querySelector('#ld-status');
+  select.addEventListener('change', () => { demoSelected = select.value; });
+
+  function setStage(key, state, seconds) {
+    const li = container.querySelector(`.ld-stage[data-stage="${key}"]`);
+    if (!li) return;
+    li.className = `ld-stage is-${state}`;
+    li.querySelector('.ld-time').textContent = seconds != null ? `${seconds.toFixed(1)}s` : '';
+  }
+  function resetStages() { DEMO_STAGES.forEach(s => setStage(s.key, 'pending')); }
+  function setBusy(busy) {
+    button.disabled = busy;
+    select.disabled = busy;
+    button.textContent = busy ? 'Running…' : 'Run pipeline';
+  }
+
+  function attach(shortId, startedAt) {
+    if (window.__demoStream) window.__demoStream.close();
+    if (window.__demoTimer) clearInterval(window.__demoTimer);
+    resetStages();
+    setBusy(true);
+    select.value = shortId;
+    let running = null;
+    let failed = false;
+    const t0 = startedAt ? startedAt * 1000 : Date.now();
+    const tick = () => {
+      const secs = ((Date.now() - t0) / 1000).toFixed(0);
+      statusEl.textContent = running
+        ? `Running ${shortId}: ${DEMO_STAGES.find(s => s.key === running).label}… ${secs}s elapsed`
+        : `Starting ${shortId}…`;
+    };
+    tick();
+    window.__demoTimer = setInterval(tick, 500);
+
+    const es = new EventSource(API_BASE + '/api/demo/stream');
+    window.__demoStream = es;
+    const finish = () => {
+      es.close();
+      window.__demoStream = null;
+      clearInterval(window.__demoTimer);
+      window.__demoTimer = null;
+      setBusy(false);
+    };
+    es.onmessage = (msg) => {
+      const ev = JSON.parse(msg.data);
+      if (ev.event === 'stage_start') { running = ev.stage; setStage(ev.stage, 'running'); }
+      else if (ev.event === 'stage_done') { setStage(ev.stage, 'done', ev.seconds); }
+      else if (ev.event === 'stage_failed') {
+        failed = true;
+        setStage(ev.stage, 'failed', ev.seconds);
+        finish();
+        statusEl.innerHTML = `<span class="ld-error">${DEMO_STAGES.find(s => s.key === ev.stage).label} failed (exit ${ev.exit_code}).</span>
+          <pre class="ld-log">${(ev.log_tail || []).join('\n').replace(/</g, '&lt;')}</pre>`;
+      } else if (ev.event === 'busy') {
+        failed = true;
+        finish();
+        statusEl.innerHTML = '<span class="ld-error">Another pipeline run (started outside the dashboard) is in progress. Try again when it finishes.</span>';
+      } else if (ev.event === 'run_done') {
+        const s = ev.summary;
+        finish();
+        statusEl.innerHTML = `<b>Done in ${s.total_seconds.toFixed(1)}s.</b> ${s.timeline_events} events, ${s.technique_resolved} technique-resolved,
+          ${s.llm.llm_calls} LLM calls. Opening the reconstructed graph…`;
+        setTimeout(() => {
+          if (parseHash().view === 'dashboard') location.hash = `#/incident/${shortId}/live`;
+        }, 1200);
+      } else if (ev.event === 'exit' && ev.exit_code !== 0 && !failed) {
+        finish();
+        statusEl.innerHTML = `<span class="ld-error">Pipeline exited with code ${ev.exit_code}.</span>`;
+      }
+    };
+    es.addEventListener('end', finish);
+  }
+
+  button.addEventListener('click', async () => {
+    const shortId = select.value;
+    setBusy(true);
+    let res, body;
+    try {
+      res = await fetch(API_BASE + '/api/demo/run/' + shortId, { method: 'POST' });
+      body = await res.json();
+    } catch (e) {
+      setBusy(false);
+      statusEl.innerHTML = `<span class="ld-error">Couldn't reach the API to start the run.</span>`;
+      return;
+    }
+    if (res.status === 202) attach(shortId, body.started_at);
+    else if (res.status === 409) {
+      attach(body.short_id, body.started_at);
+      statusEl.textContent = `A run for ${body.short_id} is already in progress; showing its progress.`;
+    } else {
+      setBusy(false);
+      statusEl.innerHTML = `<span class="ld-error">${body.error || 'Could not start the run.'}</span>`;
+    }
+  });
+
+  fetchJSON('/api/demo/status').then(st => {
+    if (st.running && document.body.contains(container)) attach(st.short_id, st.started_at);
+  }).catch(() => {});
+}
+
 function renderStatCards(container, incidents, stats, sealedCount) {
   const tierCounts = { full: 0, contained: 0, recon: 0 };
   incidents.forEach(i => { if (i.tier && tierCounts[i.tier] !== undefined) tierCounts[i.tier]++; });
@@ -840,9 +1003,12 @@ function renderCustodySummary(container, ledgerStats) {
 // ===========================================================================
 // Detail page
 // ===========================================================================
-async function renderDetailPage(root, shortId) {
+async function renderDetailPage(root, shortId, live) {
   root.innerHTML = `<div class="detail-page"><div class="loading-view"><div class="spinner"></div><div class="loading-label">Loading incident ${shortId}&hellip;</div></div></div>`;
-  const [data, manifest] = await Promise.all([loadIncident(shortId), loadManifest()]);
+  const [data, manifest] = await Promise.all([
+    live ? fetchJSON('/api/demo/result/' + shortId) : loadIncident(shortId),
+    loadManifest(),
+  ]);
   const manifestEntry = manifest.incidents.find(i => i.short_id === shortId) || {};
 
   root.innerHTML = `
@@ -884,6 +1050,19 @@ async function renderDetailPage(root, shortId) {
     const badge = document.getElementById('dataset-badge');
     badge.classList.add('held-out-badge');
     badge.innerHTML = '<span class="dot"></span>Held-out — Phase 8 Step 3b evaluation set';
+  }
+
+  if (data.live_run) {
+    const r = data.live_run;
+    const when = new Date(r.finished_at * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    const note = document.createElement('div');
+    note.className = 'live-run-note';
+    note.innerHTML = `<span class="status-badge tone-ok"><span class="dot"></span>Live pipeline run</span>
+      Rebuilt from raw CloudTrail logs at ${when} in ${r.total_seconds.toFixed(1)}s &middot;
+      ${r.timeline_events} events, ${r.technique_resolved} technique-resolved &middot;
+      ${r.llm.llm_calls} LLM calls (${r.llm.rag_cache_hits}/${r.llm.rag_lookups} MITRE lookups from cache) &middot;
+      sha256 <code>${r.output_sha256.slice(0, 16)}</code>`;
+    document.querySelector('.banner .sub').after(note);
   }
 
   renderEvidentiarySummary(document.getElementById('evidentiary-summary'), shortId, data, manifestEntry);
@@ -1147,7 +1326,7 @@ async function renderReportPage(root, shortId) {
         ${custody.map(c => `<tr><td>${c.stage_name}</td><td class="mono">${c.chain_hash.slice(0, 16)}...</td><td class="mono">${c.signature.slice(0, 16)}...</td></tr>`).join('')}
       </tbody>
     </table>
-    <p class="legend-note">Sealed in <code>D:\\forensiq\\phase7\\forensiq_phase7\\custody_ledger.jsonl</code>
+    <p class="legend-note">Sealed in <code>phase7\\forensiq_phase7\\custody_ledger.jsonl</code>
     (Ed25519-signed, hash-chained). ${custody.length} covering stage${custody.length > 1 ? 's' : ''} shown above.</p>
   ` : '<p class="legend-note">No custody seal recorded for this incident\'s artifacts.</p>';
 
