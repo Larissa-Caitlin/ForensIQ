@@ -57,6 +57,10 @@ free-form text output is accepted as the decision; a short rationale
 field is retained for audit only and never used to derive
 technique_id/technique_confidence.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 from typing import Optional
 
 # ==========================================================================
@@ -440,8 +444,8 @@ PER_CALL_MAX_BUDGET_USD = 0.20  # circuit breaker; comfortably above the
 MAX_RETRIES = 3
 CALL_TIMEOUT_SECONDS = 60
 
-CACHE_PATH = Path(r"D:\forensiq\phase6\rag_cache.json")
-FAILURE_LOG_PATH = Path(r"D:\forensiq\phase6\rag_failures.jsonl")
+CACHE_PATH = Path(str(FORENSIQ_ROOT / "phase6/rag_cache.json"))
+FAILURE_LOG_PATH = Path(str(FORENSIQ_ROOT / "phase6/rag_failures.jsonl"))
 
 # Fields excluded from the content-addressed cache key: eventTime (timing
 # shouldn't affect classification, and including it would make almost every

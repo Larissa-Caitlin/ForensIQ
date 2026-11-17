@@ -1,6 +1,9 @@
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 
-MANIFEST_PATH = r"D:\forensiq\phase1\campaign-manifest.jsonl"
+MANIFEST_PATH = str(FORENSIQ_ROOT / "phase1/campaign-manifest.jsonl")
 
 with open(MANIFEST_PATH) as f:
     lines = f.readlines()
@@ -47,6 +50,6 @@ for t in TARGETS:
     for pid in formal_pass_ids[t]:
         print(f"{t}: {pid}")
 
-with open(r"D:\forensiq\phase1\ct-logs-final\formal-pass-ids.json", "w") as f:
+with open(str(FORENSIQ_ROOT / "phase1/ct-logs-final/formal-pass-ids.json"), "w") as f:
     json.dump(formal_pass_ids, f, indent=2)
-print("\nSaved to D:\\forensiq\\phase1\\ct-logs-final\\formal-pass-ids.json")
+print("\nSaved to phase1\\ct-logs-final\\formal-pass-ids.json")

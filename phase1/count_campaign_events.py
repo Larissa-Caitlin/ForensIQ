@@ -1,3 +1,6 @@
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import gzip
 import json
 import glob
@@ -5,8 +8,8 @@ import os
 from datetime import datetime
 from collections import Counter, defaultdict
 
-MANIFEST_PATH = r"D:\forensiq\phase1\campaign-manifest.jsonl"
-LOG_DIRS = [r"D:\forensiq\phase1\ct-logs-final"]
+MANIFEST_PATH = str(FORENSIQ_ROOT / "phase1/campaign-manifest.jsonl")
+LOG_DIRS = [str(FORENSIQ_ROOT / "phase1/ct-logs-final")]
 CAMPAIGN_START = "2026-08-10T04:38:00Z"
 CAMPAIGN_END = "2026-08-12T04:37:00Z"
 
@@ -32,7 +35,7 @@ for line in manifest_lines:
     if rec.get("event") == "pass_end" and rec.get("incident_type") in ("full", "contained", "recon"):
         pass_ends.append(rec)
 
-with open(r"D:\forensiq\phase1\ct-logs-final\formal-pass-ids.json") as f:
+with open(str(FORENSIQ_ROOT / "phase1/ct-logs-final/formal-pass-ids.json")) as f:
     FORMAL_PASS_IDS = json.load(f)
 ALL_FORMAL_IDS = set(FORMAL_PASS_IDS["full"]) | set(FORMAL_PASS_IDS["contained"]) | set(FORMAL_PASS_IDS["recon"])
 
@@ -120,6 +123,6 @@ out = {
     "by_incident_type_technique": {t: dict(c) for t, c in by_type_technique.items()},
     "by_incident_type_eventname": {t: dict(c) for t, c in by_type_eventname.items()},
 }
-with open(r"D:\forensiq\phase1\ct-logs-final\campaign-cloudtrail-summary-formal24.json", "w") as f:
+with open(str(FORENSIQ_ROOT / "phase1/ct-logs-final/campaign-cloudtrail-summary-formal24.json"), "w") as f:
     json.dump(out, f, indent=2)
-print("\nSaved to D:\\forensiq\\phase1\\ct-logs-final\\campaign-cloudtrail-summary-formal24.json")
+print("\nSaved to phase1\\ct-logs-final\\campaign-cloudtrail-summary-formal24.json")

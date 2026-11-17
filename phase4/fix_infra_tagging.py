@@ -14,20 +14,24 @@ real CloudTrail sessionContext -- i.e. none of its events are the source of
 an ISSUED_IN or CREATES edge in edges.jsonl. This is applied to ALL 253
 actor-groups, not just grp37.
 
-Updates D:\\forensiq\\phase4\\episode_assignment.json IN PLACE: episode_id is
+Updates phase4\\episode_assignment.json IN PLACE: episode_id is
 left exactly as computed in Phase 4 Step 1 (unchanged); only episode_type is
 recomputed. Purely a correction to a mislabeled property, not a
 re-segmentation.
 
 Ground truth is not touched anywhere in this script.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import re
 from collections import defaultdict
 from pathlib import Path
 
-NORM_DIR = Path(r"D:\forensiq\phase2\normalized")
-PHASE4_DIR = Path(r"D:\forensiq\phase4")
+NORM_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+PHASE4_DIR = Path(str(FORENSIQ_ROOT / "phase4"))
 EPISODE_PATH = PHASE4_DIR / "episode_assignment.json"
 
 STRATUS_TAG_RE = re.compile(r"stratus-red-team_")

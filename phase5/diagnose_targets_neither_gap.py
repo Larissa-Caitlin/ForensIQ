@@ -28,6 +28,10 @@ This script does three checks, in order:
   3. Error inspection: sample FPs/FNs in the held-out "targets_neither"
      subgroup, looking for a pattern in event_name / event_source.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import bisect
 import json
 import sys
@@ -40,16 +44,16 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch_geometric.nn import HeteroConv, SAGEConv, MessagePassing
 
-sys.path.insert(0, r"D:\forensiq\phase3")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase3"))
 from ground_truth_guard import GroundTruthGuard
 
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import compute_held_out_node_ids
 
-PHASE1_DIR = Path(r"D:\forensiq\phase1\ct-logs-final")
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
-PHASE3_GRAPH_DIR = Path(r"D:\forensiq\phase3\graph")
-PHASE5_DIR = Path(r"D:\forensiq\phase5")
+PHASE1_DIR = Path(str(FORENSIQ_ROOT / "phase1/ct-logs-final"))
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+PHASE3_GRAPH_DIR = Path(str(FORENSIQ_ROOT / "phase3/graph"))
+PHASE5_DIR = Path(str(FORENSIQ_ROOT / "phase5"))
 CHECKPOINT_FINAL_WITHOUT_PATH = PHASE5_DIR / "hgnn_checkpoint_final_without_triage.pt"
 
 HIDDEN_DIM = 32

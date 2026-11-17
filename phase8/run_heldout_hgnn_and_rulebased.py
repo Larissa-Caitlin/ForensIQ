@@ -25,6 +25,10 @@ Since RL triage's decision has zero effect on any metric reported here,
 it is NOT re-run for this evaluation (it would not change a single
 number) -- stated explicitly rather than silently skipped.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import gzip
 import json
 import re
@@ -39,26 +43,26 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch_geometric.nn import HeteroConv, SAGEConv, MessagePassing
 
-sys.path.insert(0, r"D:\forensiq\phase3")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase3"))
 from ground_truth_guard import GroundTruthGuard
 
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import HeldOutGuard, compute_held_out_node_ids
 
-sys.path.insert(0, r"D:\forensiq\phase6")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase6"))
 from mitre_lookup_table import LOOKUP_TABLE
 from fallback_trigger import resolve_technique, MitreMappingResult
 import rag_fallback
 from rag_fallback import _cache_key, _cache_lookup
 
-sys.path.insert(0, r"D:\forensiq\phase8")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase8"))
 from heuristic_node_classifier import classify_node_heuristic
 
-PHASE1_DIR = Path(r"D:\forensiq\phase1")
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
-PHASE3_GRAPH_DIR = Path(r"D:\forensiq\phase3\graph")
-PHASE5_DIR = Path(r"D:\forensiq\phase5")
-PHASE4_DIR = Path(r"D:\forensiq\phase4")
+PHASE1_DIR = Path(str(FORENSIQ_ROOT / "phase1"))
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+PHASE3_GRAPH_DIR = Path(str(FORENSIQ_ROOT / "phase3/graph"))
+PHASE5_DIR = Path(str(FORENSIQ_ROOT / "phase5"))
+PHASE4_DIR = Path(str(FORENSIQ_ROOT / "phase4"))
 
 RAG_ELIGIBLE_REASONS = {"known_ambiguous_family", "no_table_entry", "ambiguous_predicates"}
 NODE_FLAG_THRESHOLD = 0.5
@@ -321,7 +325,7 @@ print(f"Cache hits (free): {n_hit}   Cache misses (would need real spend): {n_mi
 est_cost = n_miss * 0.03  # ballpark real-call average from prior runs
 print(f"Projected new spend if all misses are called (~$0.03/call ballpark): ${est_cost:.2f}")
 
-with open(r"D:\forensiq\phase8\_heldout_setup_state.json", "w", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase8/_heldout_setup_state.json"), "w", encoding="utf-8") as f:
     json.dump({
         "held_out_node_count": len(held_out_node_ids),
         "hgnn_flagged": len(hgnn_flagged_ids),
@@ -500,11 +504,11 @@ def _dump(resolved_dict, path):
         for node_id in sorted(resolved_dict):
             f.write(json.dumps(dataclasses.asdict(resolved_dict[node_id]), default=str) + "\n")
 
-_dump(hgnn_resolved, r"D:\forensiq\phase8\_heldout_hgnn_results.jsonl")
-_dump(rb_resolved, r"D:\forensiq\phase8\_heldout_rulebased_results.jsonl")
+_dump(hgnn_resolved, str(FORENSIQ_ROOT / "phase8/_heldout_hgnn_results.jsonl"))
+_dump(rb_resolved, str(FORENSIQ_ROOT / "phase8/_heldout_rulebased_results.jsonl"))
 print(f"\nWrote held-out HGNN and rule-based results to disk.")
 
-with open(r"D:\forensiq\phase8\_heldout_true_label.json", "w", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase8/_heldout_true_label.json"), "w", encoding="utf-8") as f:
     json.dump({"true_label_by_node": true_label_by_node,
                "pass_id_by_node": pass_id_by_node,
                "held_out_node_ids": sorted(held_out_node_ids)}, f, indent=2, default=str)

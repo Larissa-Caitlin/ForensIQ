@@ -1,14 +1,17 @@
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import gzip
 import json
 import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, r"D:\forensiq\phase6")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase6"))
 from rag_fallback import classify_via_rag_detailed
 
-PHASE1_DIR = Path(r"D:\forensiq\phase1\ct-logs-final")
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
+PHASE1_DIR = Path(str(FORENSIQ_ROOT / "phase1/ct-logs-final"))
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
 
 TEST_NODE_IDS = [
     "4455cbc1-dac0-3195-a4eb-d4e6fa2e301a",

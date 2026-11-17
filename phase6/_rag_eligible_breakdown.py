@@ -2,6 +2,10 @@
 technique label (oracle), not just fallback_reason -- needed to design a
 sampling strategy for the ~200-event intermediate validation batch that
 actually covers all 5 techniques where possible. No LLM calls."""
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import gzip
 import json
 import re
@@ -15,19 +19,19 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch_geometric.nn import HeteroConv, SAGEConv, MessagePassing
 
-sys.path.insert(0, r"D:\forensiq\phase3")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase3"))
 from ground_truth_guard import GroundTruthGuard
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import HeldOutGuard, compute_held_out_node_ids
-sys.path.insert(0, r"D:\forensiq\phase6")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase6"))
 from mitre_lookup_table import LOOKUP_TABLE
 import fallback_trigger
 from fallback_trigger import resolve_technique
 
-PHASE1_DIR = Path(r"D:\forensiq\phase1")
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
-PHASE3_GRAPH_DIR = Path(r"D:\forensiq\phase3\graph")
-PHASE5_DIR = Path(r"D:\forensiq\phase5")
+PHASE1_DIR = Path(str(FORENSIQ_ROOT / "phase1"))
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+PHASE3_GRAPH_DIR = Path(str(FORENSIQ_ROOT / "phase3/graph"))
+PHASE5_DIR = Path(str(FORENSIQ_ROOT / "phase5"))
 CHECKPOINT_FINAL_WITHOUT_PATH = PHASE5_DIR / "hgnn_checkpoint_final_without_triage.pt"
 HIDDEN_DIM = 32
 NODE_FLAG_THRESHOLD = 0.5
@@ -206,6 +210,6 @@ by_label_reason = Counter((true_label.get(n, "UNLABELED"), resolved_step3[n].fal
 for (label, reason), count in sorted(by_label_reason.items(), key=lambda kv: -kv[1]):
     print(f"  {label:12s} / {reason:22s}: {count}")
 
-with open(r"D:\forensiq\phase6\_rag_eligible_by_true_label.json", "w", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase6/_rag_eligible_by_true_label.json"), "w", encoding="utf-8") as f:
     json.dump({n: true_label.get(n, "UNLABELED") for n in rag_eligible_ids}, f, indent=2)
 print("\nWritten: phase6/_rag_eligible_by_true_label.json (node_id -> true_label, for sampling)")

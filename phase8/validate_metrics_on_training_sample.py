@@ -14,6 +14,10 @@ than a representative case.
 
 NO THRESHOLD/GATE LOGIC. Reports measured values only.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import sys
 import time
@@ -21,26 +25,26 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
-sys.path.insert(0, r"D:\forensiq\phase8")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase8"))
 from node_identification_metrics import (
     build_ground_truth_technique_labels, compute_node_identification_metrics,
 )
 from ordering_agreement_metrics import compute_ordering_agreement_metrics
 
-sys.path.insert(0, r"D:\forensiq\phase4")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase4"))
 from state import StateBuilder, Action
 from reward import RewardComputer
 
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import HeldOutGuard, compute_held_out_node_ids
 
-sys.path.insert(0, r"D:\forensiq\phase6")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase6"))
 from mitre_lookup_table import lookup
 import fallback_trigger
 from fallback_trigger import resolve_technique
 
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
-PHASE6_FINAL_PATH = Path(r"D:\forensiq\phase6\mitre_mapping_results_final.jsonl")
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+PHASE6_FINAL_PATH = Path(str(FORENSIQ_ROOT / "phase6/mitre_mapping_results_final.jsonl"))
 
 SAMPLE_PASS_IDS = {
     "37d40043-3c26-4211-af02-5b5ea8884e1d",
@@ -271,7 +275,7 @@ def masked_logits(logits, mask_defer):
 
 
 sb = StateBuilder()
-ckpt = torch.load(r"D:\forensiq\phase4\policy_checkpoint_v2.pt", weights_only=False)
+ckpt = torch.load(str(FORENSIQ_ROOT / "phase4/policy_checkpoint_v2.pt"), weights_only=False)
 policy_net = ActorCritic(state_dim=ckpt["state_dim"], hidden_dim=ckpt["hidden_dim"])
 policy_net.load_state_dict(ckpt["model_state_dict"])
 policy_net.eval()
@@ -305,7 +309,7 @@ for nid, meta in event_meta.items():
     m = REF_PATTERN.match(meta["raw_event_ref"])
     refs_by_file[m.group("file")].append((nid, int(m.group("idx"))))
 for fname, entries in refs_by_file.items():
-    with gzip.open(r"D:\forensiq\phase1\ct-logs-final" / Path(fname), "rt", encoding="utf-8") as f:
+    with gzip.open(str(FORENSIQ_ROOT / "phase1/ct-logs-final") / Path(fname), "rt", encoding="utf-8") as f:
         records = json.load(f)["Records"]
     for nid, rec_idx in entries:
         raw_event_by_node[nid] = records[rec_idx]
@@ -380,13 +384,13 @@ class HeteroConvV2(nn.Module):
         return self.classifier(h_dict["api_action"]).squeeze(-1)
 
 
-data = torch.load(r"D:\forensiq\phase3\graph\graph.pt", weights_only=False)
+data = torch.load(str(FORENSIQ_ROOT / "phase3/graph/graph.pt"), weights_only=False)
 x_dict_full = {ntype: data[ntype].x for ntype in FULL_NODE_TYPES}
 edge_index_dict_full = {rel: data[rel].edge_index for rel in FULL_RELATIONS}
 next_edge_attr_raw = data[("api_action", "NEXT", "api_action")].edge_attr
 next_edge_features = torch.cat([torch.log1p(next_edge_attr_raw.abs()), (next_edge_attr_raw < 0).float()], dim=1)
 edge_attr_dict_v2 = {("api_action", "NEXT", "api_action"): next_edge_features}
-hgnn_ckpt = torch.load(r"D:\forensiq\phase5\hgnn_checkpoint_final_without_triage.pt", weights_only=False)
+hgnn_ckpt = torch.load(str(FORENSIQ_ROOT / "phase5/hgnn_checkpoint_final_without_triage.pt"), weights_only=False)
 model = HeteroConvV2(hgnn_ckpt["in_dims"], hidden_dim=hgnn_ckpt["hidden_dim"], use_triage_feature=False)
 model.load_state_dict(hgnn_ckpt["model_state_dict"])
 model.eval()

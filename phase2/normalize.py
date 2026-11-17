@@ -61,10 +61,10 @@ within-pass cross-technique, across all 24 formal passes).
 
 Usage:
     python normalize.py \
-        --input-dir D:\\forensiq\\phase1\\ct-logs-final \
-        --manifest D:\\forensiq\\phase1\\campaign-manifest.jsonl \
-        --pass-ids D:\\forensiq\\phase1\\ct-logs-final\\formal-pass-ids.json \
-        --output-dir D:\\forensiq\\phase2\\normalized
+        --input-dir phase1\\ct-logs-final \
+        --manifest phase1\\campaign-manifest.jsonl \
+        --pass-ids phase1\\ct-logs-final\\formal-pass-ids.json \
+        --output-dir phase2\\normalized
 
 Fails loudly (raises, does not warn-and-continue) on:
   - missing/unreadable input files

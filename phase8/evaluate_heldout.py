@@ -5,21 +5,25 @@ rule-based results via node_identification_metrics.py and
 ordering_agreement_metrics.py. Reports aggregate AND per-incident
 breakdowns for every technique, per instruction.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import sys
 from collections import defaultdict
 
-sys.path.insert(0, r"D:\forensiq\phase8")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase8"))
 from node_identification_metrics import compute_node_identification_metrics
 from ordering_agreement_metrics import compute_ordering_agreement_metrics
 
-with open(r"D:\forensiq\phase8\_heldout_true_label.json", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase8/_heldout_true_label.json"), encoding="utf-8") as f:
     gt = json.load(f)
 true_label_by_node = gt["true_label_by_node"]
 pass_id_by_node = gt["pass_id_by_node"]
 held_out_node_ids = set(gt["held_out_node_ids"])
 
-with open(r"D:\forensiq\phase2\normalized\nodes_api_action.jsonl", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase2/normalized/nodes_api_action.jsonl"), encoding="utf-8") as f:
     event_time = {}
     for line in f:
         r = json.loads(line)
@@ -27,7 +31,7 @@ with open(r"D:\forensiq\phase2\normalized\nodes_api_action.jsonl", encoding="utf
             event_time[r["node_id"]] = r["event_time_utc"]
 
 TIER_BY_PASS = {}
-with open(r"D:\forensiq\phase4\held_out_incidents.json", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase4/held_out_incidents.json"), encoding="utf-8") as f:
     ho = json.load(f)
 for e in ho["held_out"]:
     TIER_BY_PASS[e["pass_id"]] = e["tier"]
@@ -105,8 +109,8 @@ def evaluate_system(label, path):
     return result, recs
 
 
-hgnn_result, hgnn_recs = evaluate_system("HGNN", r"D:\forensiq\phase8\_heldout_hgnn_results.jsonl")
-rb_result, rb_recs = evaluate_system("Rule-based", r"D:\forensiq\phase8\_heldout_rulebased_results.jsonl")
+hgnn_result, hgnn_recs = evaluate_system("HGNN", str(FORENSIQ_ROOT / "phase8/_heldout_hgnn_results.jsonl"))
+rb_result, rb_recs = evaluate_system("Rule-based", str(FORENSIQ_ROOT / "phase8/_heldout_rulebased_results.jsonl"))
 
 # ==========================================================================
 # ORDERING
@@ -144,7 +148,7 @@ def evaluate_ordering(label, recs):
 hgnn_ordering = evaluate_ordering("HGNN", hgnn_recs)
 rb_ordering = evaluate_ordering("Rule-based", rb_recs)
 
-with open(r"D:\forensiq\phase8\_heldout_evaluation_summary.json", "w", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase8/_heldout_evaluation_summary.json"), "w", encoding="utf-8") as f:
     json.dump({
         "hgnn_node_id": hgnn_result, "rb_node_id": rb_result,
         "hgnn_ordering": {"total_pairs": hgnn_ordering[0], "per_source": hgnn_ordering[1]},

@@ -35,20 +35,24 @@ mutated again after import completes.
 HELD-OUT BOUNDARY: reasserted fresh for the new pass_id_by_event/
 by_incident build, same as every prior script.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import sys
 from collections import Counter, defaultdict
 
-sys.path.insert(0, r"D:\forensiq\phase3")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase3"))
 from ground_truth_guard import GroundTruthGuard
 
-sys.path.insert(0, r"D:\forensiq\phase6")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase6"))
 from fallback_trigger import MitreMappingResult
 
-MERGED_PATH = r"D:\forensiq\phase6\mitre_mapping_results_merged.jsonl"
-PHASE1_DIR = r"D:\forensiq\phase1"
-PHASE2_DIR = r"D:\forensiq\phase2\normalized"
-FINAL_OUTPUT_PATH = r"D:\forensiq\phase6\mitre_mapping_results_final.jsonl"
+MERGED_PATH = str(FORENSIQ_ROOT / "phase6/mitre_mapping_results_merged.jsonl")
+PHASE1_DIR = str(FORENSIQ_ROOT / "phase1")
+PHASE2_DIR = str(FORENSIQ_ROOT / "phase2/normalized")
+FINAL_OUTPUT_PATH = str(FORENSIQ_ROOT / "phase6/mitre_mapping_results_final.jsonl")
 
 print("=" * 90)
 print("Importing assign_ordering_positions.py -- this executes its ORIGINAL "

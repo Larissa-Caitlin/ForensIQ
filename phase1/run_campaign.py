@@ -47,6 +47,10 @@ or cut short by the deadline), so progress can be read from the manifest
 without waiting for the whole chain to finish.
 """
 
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
+
 import argparse
 import json
 import os
@@ -57,7 +61,7 @@ import uuid
 from datetime import datetime, timezone
 
 STRATUS_BIN = r"D:\tools\gopath\bin\stratus.exe"
-MANIFEST_PATH = r"D:\forensiq\phase1\campaign-manifest.jsonl"
+MANIFEST_PATH = str(FORENSIQ_ROOT / "phase1/campaign-manifest.jsonl")
 
 ALL_TECHNIQUES = [
     "aws.initial-access.console-login-without-mfa",

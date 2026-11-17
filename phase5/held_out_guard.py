@@ -2,7 +2,7 @@
 held_out_guard.py -- hard enforcement of the fixed 5-incident held-out split
 during Phase 5 HGNN training, model selection, and early stopping.
 
-Same spirit as D:\\forensiq\\phase3\\ground_truth_guard.py (an explicit,
+Same spirit as phase3\\ground_truth_guard.py (an explicit,
 raising boundary, not a convention or a comment), but a different mechanism
 by necessity: ground_truth_guard.py intercepts builtins.open, because every
 file read in this project funnels through one universal primitive. There is
@@ -39,17 +39,21 @@ Usage:
     # only AFTER the blocking context has exited, for the one-time final eval:
     held_out_eval_ids = guard.get_held_out_node_ids(all_api_action_node_ids)
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import sys
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 
-sys.path.insert(0, r"D:\forensiq\phase3")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase3"))
 from ground_truth_guard import GroundTruthGuard
 
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
-PHASE4_DIR = Path(r"D:\forensiq\phase4")
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+PHASE4_DIR = Path(str(FORENSIQ_ROOT / "phase4"))
 HELD_OUT_INCIDENTS_PATH = PHASE4_DIR / "held_out_incidents.json"
 
 

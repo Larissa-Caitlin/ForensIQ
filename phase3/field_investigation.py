@@ -1,10 +1,13 @@
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json, gzip, random
 from pathlib import Path
 from collections import Counter
 
-NORM_PATH = r"D:\forensiq\phase2\normalized\nodes_api_action.jsonl"
-RAW_DIR = Path(r"D:\forensiq\phase1\ct-logs-final")
-OUT_PATH = r"D:\forensiq\phase3\PHASE3_FIELD_INVESTIGATION.md"
+NORM_PATH = str(FORENSIQ_ROOT / "phase2/normalized/nodes_api_action.jsonl")
+RAW_DIR = Path(str(FORENSIQ_ROOT / "phase1/ct-logs-final"))
+OUT_PATH = str(FORENSIQ_ROOT / "phase3/PHASE3_FIELD_INVESTIGATION.md")
 
 records = []
 with open(NORM_PATH, encoding="utf-8") as f:
@@ -17,7 +20,7 @@ lines.append("# Phase 3 Field Investigation: `user_agent` and `error_message`\n"
 lines.append(
     "Read-only inspection ahead of Phase 3 encoding decisions. Source file: "
     f"`nodes_api_action.jsonl` (`{NORM_PATH}`), confirmed as the exact API Action "
-    f"node file (verified against `D:\\forensiq\\phase2\\normalize.py`'s `APIAction` "
+    f"node file (verified against `phase2\\normalize.py`'s `APIAction` "
     f"dataclass and the Phase 2 summary's node-type table). Record count: {n}. "
     "`ground_truth.jsonl` and `campaign-manifest.jsonl` not touched. Investigation "
     "only — no encoding decisions or graph-construction code below.\n"

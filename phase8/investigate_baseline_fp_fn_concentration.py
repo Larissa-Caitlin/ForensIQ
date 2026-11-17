@@ -4,6 +4,10 @@ ForensIQ Phase 8, Step 2a follow-up - FP/FN concentration investigation
 for the rule-based baseline. Read-only, reuses the exact same universe/
 ground-truth construction as evaluate_baseline_rulebased.py.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import gzip
 import json
 import re
@@ -12,19 +16,19 @@ import bisect
 from collections import defaultdict, Counter
 from pathlib import Path
 
-sys.path.insert(0, r"D:\forensiq\phase8")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase8"))
 from node_identification_metrics import build_ground_truth_technique_labels
 from heuristic_node_classifier import classify_node_heuristic
 
-sys.path.insert(0, r"D:\forensiq\phase4")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase4"))
 from reward import RewardComputer
 
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import compute_held_out_node_ids
 
-PHASE1_DIR = Path(r"D:\forensiq\phase1")
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
-BASELINE_PATH = Path(r"D:\forensiq\phase8\_baseline_rulebased_results.jsonl")
+PHASE1_DIR = Path(str(FORENSIQ_ROOT / "phase1"))
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+BASELINE_PATH = Path(str(FORENSIQ_ROOT / "phase8/_baseline_rulebased_results.jsonl"))
 
 SAMPLE_PASS_IDS = {
     "37d40043-3c26-4211-af02-5b5ea8884e1d",

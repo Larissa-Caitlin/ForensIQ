@@ -18,19 +18,23 @@ reduced-fidelity, not presented as the full design.
 
 GROUND TRUTH BOUNDARY: labels are read ONLY inside
 GroundTruthGuard(allow=["ground_truth.jsonl"]) (reused from
-D:\\forensiq\\phase3\\ground_truth_guard.py, not reimplemented), and used
+phase3\\ground_truth_guard.py, not reimplemented), and used
 ONLY at loss computation. graph.pt, node features, and the forward pass
 never see a label.
 
 HELD-OUT BOUNDARY: the 5 fixed held-out incidents (from Phase 4's
 held_out_incidents.json, reused identically, never re-randomized) are
-hard-blocked from training via HeldOutGuard (D:\\forensiq\\phase5\\
+hard-blocked from training via HeldOutGuard (phase5\\
 held_out_guard.py) for this entire script's training loop. They are not
 touched at all in this Days 1-2 pass (no evaluation happens yet either) --
 final held-out evaluation is explicitly a Days 9-10 activity per the
 approved build sequence, run once, after architecture/hyperparameters are
 fully locked.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import random
 import sys
@@ -42,15 +46,15 @@ import torch.nn.functional as F
 from torch_geometric.data import HeteroData
 from torch_geometric.nn import HeteroConv, SAGEConv
 
-sys.path.insert(0, r"D:\forensiq\phase3")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase3"))
 from ground_truth_guard import GroundTruthGuard
 
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import HeldOutGuard, compute_held_out_node_ids
 
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
-PHASE3_GRAPH_DIR = Path(r"D:\forensiq\phase3\graph")
-PHASE5_DIR = Path(r"D:\forensiq\phase5")
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+PHASE3_GRAPH_DIR = Path(str(FORENSIQ_ROOT / "phase3/graph"))
+PHASE5_DIR = Path(str(FORENSIQ_ROOT / "phase5"))
 CHECKPOINT_V0_PATH = PHASE5_DIR / "hgnn_checkpoint_v0.pt"
 
 SEED = 42
@@ -676,11 +680,11 @@ class EdgeConditionedNEXT(MessagePassing):
 # --------------------------------------------------------------------------
 print("\nComputing Phase 4 triage-decision feature (inference only, frozen policy)...")
 
-sys.path.insert(0, r"D:\forensiq\phase4")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase4"))
 from state import StateBuilder as Phase4StateBuilder, Action as Phase4Action
 
-PHASE4_DIR = Path(r"D:\forensiq\phase4")
-PHASE1_DIR = Path(r"D:\forensiq\phase1\ct-logs-final")
+PHASE4_DIR = Path(str(FORENSIQ_ROOT / "phase4"))
+PHASE1_DIR = Path(str(FORENSIQ_ROOT / "phase1/ct-logs-final"))
 
 with open(PHASE1_DIR / "formal-pass-ids.json", encoding="utf-8") as f:
     _tier_map_raw = json.load(f)
@@ -1664,7 +1668,7 @@ print("=" * 78)
 
 # ==========================================================================================
 # === LIMITATIONS ADDENDUM: targets_neither held-out F1 reversal, diagnosed post-hoc      ===
-# === (D:\forensiq\phase5\diagnose_targets_neither_gap.py). Diagnostic-only pass -- did   ===
+# === (phase5\diagnose_targets_neither_gap.py). Diagnostic-only pass -- did   ===
 # === NOT retrain, reweight, or modify hgnn_checkpoint_final_without_triage.pt. Recorded  ===
 # === here, at the point the finding was reported, rather than as a vague open item.      ===
 # ==========================================================================================
@@ -1700,7 +1704,7 @@ print("=" * 78)
 #          DescribeInstanceInformation -- 12/35) and IAM-persistence-family events
 #          (AttachUserPolicy, CreateAccessKey, CreateUser, GetRolePolicy, ListRolePolicies --
 #          11/35), heavily concentrated in 794cee0d. A follow-up check
-#          (D:\forensiq\phase5\_diagnose_followup.py) tested and REJECTED the initial
+#          (phase5\_diagnose_followup.py) tested and REJECTED the initial
 #          hypothesis that the model learned "SSM calls = benign" from the training-set
 #          polling-artifact pass: these event names carry a near-coin-flip positive rate
 #          (45-68%) across essentially EVERY incident, not just the artifact pass, so they

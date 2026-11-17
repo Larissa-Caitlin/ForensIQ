@@ -31,9 +31,13 @@ sources) is treated as ONE retrieval chunk -- the entries are already
 short, single-topic, and non-overlapping (no sub-chunking needed or
 useful at this scale: 5 chunks total).
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import sys
 
-sys.path.insert(0, r"D:\forensiq\phase6")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase6"))
 from rag_fallback import TECHNIQUE_CORPUS, NO_MATCH_OPTION_WORDING, RAG_TECHNIQUE_IDS, RAG_NO_MATCH
 
 _STOPWORDS = {

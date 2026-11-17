@@ -32,6 +32,10 @@ contain held-out-window events; this is reported explicitly per stage
 below, not silently treated the same as stages 2-6 (which ARE checked and
 confirmed to exclude the 5 held-out incidents).
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[2])
 import json
 import sys
 from pathlib import Path
@@ -41,21 +45,21 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch_geometric.nn import HeteroConv, SAGEConv, MessagePassing
 
-sys.path.insert(0, r"D:\forensiq\phase7\forensiq_phase7")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase7/forensiq_phase7"))
 import custody
 from keys import keygen
 
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import HeldOutGuard, compute_held_out_node_ids
 
 from canonicalize_graph import canonicalize_graph
 from canonicalize_normalized_set import canonicalize_normalized_set
 
-LEDGER_PATH = r"D:\forensiq\phase7\forensiq_phase7\custody_ledger.jsonl"
-PHASE3_GRAPH_DIR = Path(r"D:\forensiq\phase3\graph")
-PHASE5_DIR = Path(r"D:\forensiq\phase5")
-PHASE6_FINAL_PATH = Path(r"D:\forensiq\phase6\mitre_mapping_results_final.jsonl")
-STAGE2_DECISIONS_PATH = Path(r"D:\forensiq\phase7\forensiq_phase7\_stage2_training_triage_decisions.jsonl")
+LEDGER_PATH = str(FORENSIQ_ROOT / "phase7/forensiq_phase7/custody_ledger.jsonl")
+PHASE3_GRAPH_DIR = Path(str(FORENSIQ_ROOT / "phase3/graph"))
+PHASE5_DIR = Path(str(FORENSIQ_ROOT / "phase5"))
+PHASE6_FINAL_PATH = Path(str(FORENSIQ_ROOT / "phase6/mitre_mapping_results_final.jsonl"))
+STAGE2_DECISIONS_PATH = Path(str(FORENSIQ_ROOT / "phase7/forensiq_phase7/_stage2_training_triage_decisions.jsonl"))
 
 HELD_OUT_PASS_PREFIXES = ["c03bae7d", "8bc379a5", "794cee0d", "4b50e67a", "b3797aa3"]
 

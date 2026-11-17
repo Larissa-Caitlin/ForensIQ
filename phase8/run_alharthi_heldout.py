@@ -10,11 +10,15 @@ finding that a single seed is not trustworthy for this baseline.
 No API cost -- pure local GNN/RL training and inference, same as every
 prior Alharthi run.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import statistics
 import sys
 
-sys.path.insert(0, r"D:\forensiq\phase8")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase8"))
 import alharthi_seed_sweep as sweep
 
 SEEDS = [42, 7, 123, 1, 2, 3, 99, 555, 777, 2024]
@@ -66,6 +70,6 @@ print(f"Recall:    mean={statistics.mean(recalls):.4f}  std={statistics.stdev(re
 print(f"F1:        mean={statistics.mean(f1s):.4f}  std={statistics.stdev(f1s):.4f}  "
       f"range=[{min(f1s):.4f}, {max(f1s):.4f}]")
 
-with open(r"D:\forensiq\phase8\_alharthi_heldout_results.json", "w", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase8/_alharthi_heldout_results.json"), "w", encoding="utf-8") as f:
     json.dump({str(s): r for s, r in results.items()}, f, indent=2)
 print("\nWrote results.")

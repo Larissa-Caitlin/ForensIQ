@@ -7,10 +7,14 @@ both episode_types, simulates a small admit/defer/discard decision
 sequence, and sanity-checks that state shapes/values and reward values are
 well-formed. Console output only.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import sys
 from datetime import timedelta
 
-sys.path.insert(0, r"D:\forensiq\phase4")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase4"))
 from state import StateBuilder, Action
 from reward import RewardComputer
 

@@ -1,10 +1,13 @@
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import pickle
 from collections import Counter
 from datetime import datetime
 
-MANIFEST_PATH = r"D:\forensiq\phase1\campaign-manifest.jsonl"
-FORMAL_IDS_PATH = r"D:\forensiq\phase1\ct-logs-final\formal-pass-ids.json"
+MANIFEST_PATH = str(FORENSIQ_ROOT / "phase1/campaign-manifest.jsonl")
+FORMAL_IDS_PATH = str(FORENSIQ_ROOT / "phase1/ct-logs-final/formal-pass-ids.json")
 
 
 def parse_ts(ts):
@@ -36,7 +39,7 @@ def lookup_window(et):
     return None  # falls outside any known detonate window (dwell delay / inter-pass gap / background)
 
 
-with open(r"D:\forensiq\phase2\_events_cache.pkl", "rb") as f:
+with open(str(FORENSIQ_ROOT / "phase2/_events_cache.pkl"), "rb") as f:
     events = pickle.load(f)  # (file_ts_rank, fname, idx, eventTime_dt, rec)
 
 # Known SSM-polling burst window for pass c6e353d0 (from Phase 1 collapse)

@@ -3,34 +3,38 @@ Phase 10b, Part 2 data prep. Generalizes extract_incident_data.py to the
 top-7 training incidents selected by combined diversity score (technique
 count + ordering-mechanism diversity + resolution-path mix), reusing the
 exact same real-data sourcing as the single-incident build:
-  - D:\\forensiq\\phase6\\mitre_mapping_results_final.jsonl
-  - D:\\forensiq\\phase2\\normalized\\nodes_api_action.jsonl +
+  - phase6\\mitre_mapping_results_final.jsonl
+  - phase2\\normalized\\nodes_api_action.jsonl +
     nodes_{iam_principal,session,ec2_instance,s3_bucket}.jsonl
-  - D:\\forensiq\\phase2\\normalized\\edges.jsonl (NEXT excluded -- Phase 2/3
+  - phase2\\normalized\\edges.jsonl (NEXT excluded -- Phase 2/3
     raw-graph edge, not Phase 6 ordering; see Phase 10a docstring)
-  - D:\\forensiq\\phase7\\forensiq_phase7\\_stage2_training_triage_decisions.jsonl
+  - phase7\\forensiq_phase7\\_stage2_training_triage_decisions.jsonl
 
 Writes one JSON file per incident (app/data/<short>.json) plus a lightweight
 manifest.json (app/data/manifest.json) with the summary badges the list page
 needs, so the list page never has to fetch/parse all 7 full incident files.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import sys
 from collections import defaultdict
 from pathlib import Path
 
-sys.path.insert(0, r"D:\forensiq\phase3")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase3"))
 from ground_truth_guard import GroundTruthGuard
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import compute_held_out_node_ids
-sys.path.insert(0, r"D:\forensiq\phase6")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase6"))
 from fallback_trigger import AMBIGUOUS_EVENT_FAMILIES
-sys.path.insert(0, r"D:\forensiq\phase10")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase10"))
 from timeline_merge import build_unified_timeline, apply_timeline_positions
-sys.path.insert(0, r"D:\forensiq\phase2")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase2"))
 from normalize import build_global_ordering_index
 
-DATA_DIR = Path(r"D:\forensiq\phase10\app\data")
+DATA_DIR = Path(str(FORENSIQ_ROOT / "phase10/app/data"))
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 # Top 7 by combined score (technique_count + ordering_mechanism_diversity +
@@ -43,7 +47,7 @@ SELECTED_SHORT_IDS = [
 
 held_out_node_ids, held_out_pass_ids = compute_held_out_node_ids()
 
-with open(r"D:\forensiq\phase6\mitre_mapping_results_final.jsonl", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase6/mitre_mapping_results_final.jsonl"), encoding="utf-8") as f:
     all_recs = [json.loads(l) for l in f]
 # ALL flagged nodes (resolved AND unresolved) -- needed for the heatmap's
 # no_match row / unresolved column, not just the resolved subset the graph
@@ -55,7 +59,7 @@ all_flagged_ids = {r["event_id"] for r in all_recs}
 
 pass_id_by_node = {}
 with GroundTruthGuard(allow=["ground_truth.jsonl"]):
-    with open(r"D:\forensiq\phase2\normalized\ground_truth.jsonl", encoding="utf-8") as f:
+    with open(str(FORENSIQ_ROOT / "phase2/normalized/ground_truth.jsonl"), encoding="utf-8") as f:
         for line in f:
             r = json.loads(line)
             if r["event_id"] in all_flagged_ids and r["pass_id"] is not None and r["pass_id"] not in held_out_pass_ids:
@@ -72,7 +76,7 @@ for r in all_recs:
         by_incident[pid].append(r)
 
 CUSTODY_STAGES = {}
-with open(r"D:\forensiq\phase7\forensiq_phase7\custody_ledger.jsonl", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase7/forensiq_phase7/custody_ledger.jsonl"), encoding="utf-8") as f:
     for line in f:
         r = json.loads(line)
         CUSTODY_STAGES[r["stage_index"]] = {
@@ -93,7 +97,7 @@ for short in SELECTED_SHORT_IDS:
 event_time = {}
 event_name = {}
 raw_event_ref = {}
-with open(r"D:\forensiq\phase2\normalized\nodes_api_action.jsonl", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase2/normalized/nodes_api_action.jsonl"), encoding="utf-8") as f:
     for line in f:
         r = json.loads(line)
         if r["node_id"] in all_flagged_ids:
@@ -105,10 +109,10 @@ with open(r"D:\forensiq\phase2\normalized\nodes_api_action.jsonl", encoding="utf
 # pipeline itself (assign_ordering_positions.py uses this exact function for
 # its own delivery-order tie-breaking) rather than approximated by
 # event_name -- see timeline_merge.py's module docstring for why.
-global_order_index = build_global_ordering_index(Path(r"D:\forensiq\phase1\ct-logs-final"))
+global_order_index = build_global_ordering_index(Path(str(FORENSIQ_ROOT / "phase1/ct-logs-final")))
 
 triage_by_node = {}
-with open(r"D:\forensiq\phase7\forensiq_phase7\_stage2_training_triage_decisions.jsonl", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase7/forensiq_phase7/_stage2_training_triage_decisions.jsonl"), encoding="utf-8") as f:
     for line in f:
         r = json.loads(line)
         triage_by_node[r["node_id"]] = r
@@ -122,7 +126,7 @@ entity_files = {
 all_entity_records = {}  # node_type -> {node_id: record}
 for node_type, (fname, fields) in entity_files.items():
     recs = {}
-    with open(rf"D:\forensiq\phase2\normalized\{fname}", encoding="utf-8") as f:
+    with open(str(FORENSIQ_ROOT / f"phase2/normalized/{fname}"), encoding="utf-8") as f:
         for line in f:
             r = json.loads(line)
             recs[r["node_id"]] = r
@@ -174,7 +178,7 @@ for short in SELECTED_SHORT_IDS:
 
     context_edges = []
     connected_entity_ids = set()
-    with open(r"D:\forensiq\phase2\normalized\edges.jsonl", encoding="utf-8") as f:
+    with open(str(FORENSIQ_ROOT / "phase2/normalized/edges.jsonl"), encoding="utf-8") as f:
         for line in f:
             e = json.loads(line)
             if e["edge_type"] == "NEXT":

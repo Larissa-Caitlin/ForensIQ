@@ -16,20 +16,24 @@ sort diverges from the real merge whenever that jitter occurs -- 31,559 /
 32,819 positions differed in the first attempt. Not shipped; caught here
 before Step 4 used it.
 
-build_global_ordering_index() (D:\\forensiq\\phase2\\normalize.py) fixes
+build_global_ordering_index() (phase2\\normalize.py) fixes
 this by reusing load_records_in_order() directly (unmodified) and
 indexing its output -- so there's no "equivalence" left to prove, it IS
 that function's output. This script just sanity-checks the index is
 well-formed and internally consistent (covers every record exactly once,
 monotonically increasing) over the real corpus.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import sys
 from pathlib import Path
 
-sys.path.insert(0, r"D:\forensiq\phase2")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase2"))
 from normalize import build_global_ordering_index
 
-INPUT_DIR = Path(r"D:\forensiq\phase1\ct-logs-final")
+INPUT_DIR = Path(str(FORENSIQ_ROOT / "phase1/ct-logs-final"))
 
 print("Building global ordering index (discover_and_order_files + load_records_in_order, unmodified)...")
 index = build_global_ordering_index(INPUT_DIR)

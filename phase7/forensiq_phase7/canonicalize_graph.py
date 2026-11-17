@@ -32,10 +32,14 @@ edge_attr in this graph (confirmed against FULL_RELATIONS in every
 Phase 6 script) -- reordered by the same permutation as its edge_index
 so attribute-to-edge correspondence survives the sort.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[2])
 import json
 from pathlib import Path
 
-PHASE3_GRAPH_DIR = Path(r"D:\forensiq\phase3\graph")
+PHASE3_GRAPH_DIR = Path(str(FORENSIQ_ROOT / "phase3/graph"))
 
 FULL_NODE_TYPES = ["api_action", "iam_principal", "ec2_instance", "s3_bucket", "session"]
 FULL_RELATIONS = [

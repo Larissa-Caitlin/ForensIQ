@@ -23,6 +23,10 @@ inference-only rollouts against it, same as the original held-out eval did.
 Ground truth accessed only via reward.py's existing RewardComputer
 (GroundTruthGuard(allow=["ground_truth.jsonl"]) inside its __init__).
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import math
 import random
@@ -34,12 +38,12 @@ import torch
 import torch.nn as nn
 from torch.distributions import Categorical
 
-sys.path.insert(0, r"D:\forensiq\phase4")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase4"))
 from state import StateBuilder, Action
 from reward import RewardComputer
 
-PHASE1_DIR = Path(r"D:\forensiq\phase1\ct-logs-final")
-PHASE4_DIR = Path(r"D:\forensiq\phase4")
+PHASE1_DIR = Path(str(FORENSIQ_ROOT / "phase1/ct-logs-final"))
+PHASE4_DIR = Path(str(FORENSIQ_ROOT / "phase4"))
 HELD_OUT_PATH = PHASE4_DIR / "held_out_incidents.json"
 CHECKPOINT_PATH = PHASE4_DIR / "policy_checkpoint.pt"
 OUT_PATH = PHASE4_DIR / "held_out_eval_corrected.json"

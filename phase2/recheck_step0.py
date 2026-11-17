@@ -1,11 +1,14 @@
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import sys
-sys.path.insert(0, r"D:\forensiq\phase2")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase2"))
 import normalize
 from pathlib import Path
 from datetime import datetime
 
 TARGET_ARN = "arn:aws:iam::475554723963:user/forensiq-dev"
-INPUT_DIR = Path(r"D:\forensiq\phase1\ct-logs-final")
+INPUT_DIR = Path(str(FORENSIQ_ROOT / "phase1/ct-logs-final"))
 
 
 def parse_ts(ts):
@@ -82,6 +85,6 @@ else:
 
 # save cache for potential downstream use
 import pickle
-with open(r"D:\forensiq\phase2\_events_cache_v2.pkl", "wb") as f:
+with open(str(FORENSIQ_ROOT / "phase2/_events_cache_v2.pkl"), "wb") as f:
     pickle.dump(fd_events, f)
 print("\nSaved corrected events cache.")

@@ -6,7 +6,7 @@ GROUND TRUTH ACCESS: routed entirely through reward.py's existing
 RewardComputer (GroundTruthGuard(allow=["ground_truth.jsonl"]) inside its
 __init__). This file never opens ground_truth.jsonl or campaign-manifest.jsonl
 directly. Incident tier metadata comes from
-D:\\forensiq\\phase1\\ct-logs-final\\formal-pass-ids.json, which is neither
+phase1\\ct-logs-final\\formal-pass-ids.json, which is neither
 forbidden file -- it's a standalone pass_id->tier mapping with no
 event-level content.
 
@@ -23,6 +23,10 @@ window is a possible future refinement, not implemented here.
 This is a first training pass to get a working, honestly-evaluated
 baseline -- not a tuned final model. ALPHA/BETA/GAMMA are not touched here.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import math
 import random
@@ -35,12 +39,12 @@ import torch
 import torch.nn as nn
 from torch.distributions import Categorical
 
-sys.path.insert(0, r"D:\forensiq\phase4")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase4"))
 from state import StateBuilder, Action, QUEUE_SUMMARY_K
 from reward import RewardComputer, ALPHA, BETA, GAMMA
 
-PHASE1_DIR = Path(r"D:\forensiq\phase1\ct-logs-final")
-PHASE4_DIR = Path(r"D:\forensiq\phase4")
+PHASE1_DIR = Path(str(FORENSIQ_ROOT / "phase1/ct-logs-final"))
+PHASE4_DIR = Path(str(FORENSIQ_ROOT / "phase4"))
 HELD_OUT_PATH = PHASE4_DIR / "held_out_incidents.json"
 CHECKPOINT_PATH = PHASE4_DIR / "policy_checkpoint.pt"
 TRAINING_LOG_PATH = PHASE4_DIR / "training_log.json"

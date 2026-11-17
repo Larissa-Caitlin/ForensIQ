@@ -1,9 +1,12 @@
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import sys, json, gzip, re
-sys.path.insert(0, r"D:\forensiq\phase6")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase6"))
 from rag_fallback import build_classification_prompt
 
-PHASE1_DIR = r"D:\forensiq\phase1\ct-logs-final"
-PHASE2_DIR = r"D:\forensiq\phase2\normalized"
+PHASE1_DIR = str(FORENSIQ_ROOT / "phase1/ct-logs-final")
+PHASE2_DIR = str(FORENSIQ_ROOT / "phase2/normalized")
 
 target = None
 with open(PHASE2_DIR + r"\nodes_api_action.jsonl", encoding="utf-8") as f:

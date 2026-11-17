@@ -11,11 +11,15 @@ Consumes _next_negative_edges.json (produced by step 1, which never touches
 ground truth) and adds pass_id / is_synthetic_pass_event for each edge's
 source and target.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 
-NORM_DIR = r"D:\forensiq\phase2\normalized"
-IN_PATH = r"D:\forensiq\phase3\_next_negative_edges.json"
-OUT_PATH = r"D:\forensiq\phase3\_next_negative_edges_with_gt.json"
+NORM_DIR = str(FORENSIQ_ROOT / "phase2/normalized")
+IN_PATH = str(FORENSIQ_ROOT / "phase3/_next_negative_edges.json")
+OUT_PATH = str(FORENSIQ_ROOT / "phase3/_next_negative_edges_with_gt.json")
 
 with open(IN_PATH, encoding="utf-8") as f:
     rows = json.load(f)

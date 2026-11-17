@@ -59,9 +59,13 @@ fallback_reason=="low_node_confidence" case, unlike the real HGNN (which
 produced 284 such cases in the full population, because its confidence is
 a real continuous probability that sometimes falls in the 0.5-0.70 band).
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import sys
 
-sys.path.insert(0, r"D:\forensiq\phase6")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase6"))
 from mitre_lookup_table import LOOKUP_TABLE
 from fallback_trigger import AMBIGUOUS_EVENT_FAMILIES
 

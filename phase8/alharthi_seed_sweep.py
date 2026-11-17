@@ -8,6 +8,10 @@ top-level-executing script) -- graph/labels/universe built ONCE and shared
 across all seed runs for efficiency; only the two training stages vary by
 seed, exactly as in the original script.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import sys
 import bisect
@@ -19,16 +23,16 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch_geometric.nn import SAGEConv
 
-sys.path.insert(0, r"D:\forensiq\phase8")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase8"))
 from build_homogeneous_graph import build_homogeneous_graph
 
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import HeldOutGuard, compute_held_out_node_ids
 
-sys.path.insert(0, r"D:\forensiq\phase4")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase4"))
 from reward import RewardComputer
 
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
 HIDDEN_DIM = 32
 GNN_EPOCHS = 60
 GNN_LR = 1e-3
@@ -232,7 +236,7 @@ if __name__ == "__main__":
           f"std={statistics.stdev(f1s):.4f}  range=[{min(f1s):.4f}, {max(f1s):.4f}]")
     print(f"\nSorted precisions: {sorted(precisions)}")
 
-    with open(r"D:\forensiq\phase8\_alharthi_10seed_results.json", "w", encoding="utf-8") as f:
+    with open(str(FORENSIQ_ROOT / "phase8/_alharthi_10seed_results.json"), "w", encoding="utf-8") as f:
         json.dump({str(s): r for s, r in results_10.items()}, f, indent=2)
 
     # ======================================================================
@@ -289,7 +293,7 @@ if __name__ == "__main__":
     print(f"\nMild-weight precision: mean={statistics.mean(mp):.4f}  std={statistics.stdev(mp):.4f}  "
           f"range=[{min(mp):.4f}, {max(mp):.4f}]")
 
-    with open(r"D:\forensiq\phase8\_alharthi_diagnostics.json", "w", encoding="utf-8") as f:
+    with open(str(FORENSIQ_ROOT / "phase8/_alharthi_diagnostics.json"), "w", encoding="utf-8") as f:
         json.dump({
             "q_only_fixed_gnn": {str(s): r for s, r in q_only_results.items()},
             "gnn_only_fixed_q": {str(s): r for s, r in gnn_only_results.items()},

@@ -3,8 +3,8 @@
 ForensIQ Phase 4, Step 2 -- State Representation.
 
 NO GROUND TRUTH ACCESS IN THIS FILE. Reads only graph.pt,
-D:\\forensiq\\phase4\\episode_assignment.json, and node/edge JSONLs under
-D:\\forensiq\\phase2\\normalized\\. ground_truth.jsonl and
+phase4\\episode_assignment.json, and node/edge JSONLs under
+phase2\\normalized\\. ground_truth.jsonl and
 campaign-manifest.jsonl are never opened here -- that access is confined to
 reward.py, which is the only file in this step permitted to read
 ground_truth.jsonl (via GroundTruthGuard(allow=["ground_truth.jsonl"])).
@@ -12,6 +12,10 @@ Ground truth must never enter the state representation: no label, pass_id,
 or is_synthetic_pass_event value is read, stored, or derivable from
 anything in this module.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 from collections import OrderedDict
 from datetime import datetime
@@ -20,9 +24,9 @@ from pathlib import Path
 
 import torch
 
-GRAPH_DIR = Path(r"D:\forensiq\phase3\graph")
-NORM_DIR = Path(r"D:\forensiq\phase2\normalized")
-EPISODE_ASSIGNMENT_PATH = Path(r"D:\forensiq\phase4\episode_assignment.json")
+GRAPH_DIR = Path(str(FORENSIQ_ROOT / "phase3/graph"))
+NORM_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+EPISODE_ASSIGNMENT_PATH = Path(str(FORENSIQ_ROOT / "phase4/episode_assignment.json"))
 
 # Bounded queue-summary window -- tunable, defined once, not hardcoded inline.
 QUEUE_SUMMARY_K = 20

@@ -22,6 +22,10 @@ based pattern-match count only (no model inference); the true HGNN-flagged
 count requires actual inference and is deliberately deferred to the real
 Step 3b evaluation, not computed here.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import sys
 from collections import defaultdict, Counter
@@ -29,22 +33,22 @@ from datetime import datetime
 from pathlib import Path
 import bisect
 
-sys.path.insert(0, r"D:\forensiq\phase3")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase3"))
 from ground_truth_guard import GroundTruthGuard
 
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import compute_held_out_node_ids
 
-sys.path.insert(0, r"D:\forensiq\phase4")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase4"))
 from reward import RewardComputer
 
-sys.path.insert(0, r"D:\forensiq\phase6")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase6"))
 from mitre_lookup_table import LOOKUP_TABLE
 from fallback_trigger import AMBIGUOUS_EVENT_FAMILIES
 
-PHASE1_DIR = Path(r"D:\forensiq\phase1")
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
-PHASE4_DIR = Path(r"D:\forensiq\phase4")
+PHASE1_DIR = Path(str(FORENSIQ_ROOT / "phase1"))
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+PHASE4_DIR = Path(str(FORENSIQ_ROOT / "phase4"))
 
 RAG_TECHNIQUE_IDS = ("T1078.004", "T1580", "T1552.005", "T1136.003", "T1485")
 ADEDIRAN_RATE_PER_EVENT = 0.0492  # validated cached rate, Step 2c follow-up

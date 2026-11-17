@@ -8,7 +8,7 @@ load instead, consistent with how every script in this project always
 recomputes from source rather than caching), holds each in memory once,
 then times canonicalize / hash / sign as separate sub-steps plus the full
 seal_stage() call, repeated 20x per stage against a THROWAWAY temp
-ledger -- never D:\\forensiq\\phase7\\forensiq_phase7\\custody_ledger.jsonl.
+ledger -- never phase7\\forensiq_phase7\\custody_ledger.jsonl.
 
 Per-call fairness note: seal_stage() internally calls
 ledger.last_chain_hash(), which re-reads and re-parses the ENTIRE ledger
@@ -21,6 +21,10 @@ run" measurement (item 4) does NOT do this -- it seals all 7 stages in
 order into one continuously-growing temp ledger, exactly mirroring what
 a real pipeline run does.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[2])
 import hashlib
 import json
 import statistics
@@ -33,25 +37,25 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch_geometric.nn import HeteroConv, SAGEConv, MessagePassing
 
-sys.path.insert(0, r"D:\forensiq\phase7\forensiq_phase7")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase7/forensiq_phase7"))
 import custody
 import ledger as ledger_mod
 from keys import keygen
 
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import HeldOutGuard, compute_held_out_node_ids
 
 from canonicalize_graph import canonicalize_graph
 from canonicalize_normalized_set import canonicalize_normalized_set
 
-PHASE3_GRAPH_DIR = Path(r"D:\forensiq\phase3\graph")
-PHASE5_DIR = Path(r"D:\forensiq\phase5")
-PHASE6_FINAL_PATH = Path(r"D:\forensiq\phase6\mitre_mapping_results_final.jsonl")
-STAGE2_DECISIONS_PATH = Path(r"D:\forensiq\phase7\forensiq_phase7\_stage2_training_triage_decisions.jsonl")
+PHASE3_GRAPH_DIR = Path(str(FORENSIQ_ROOT / "phase3/graph"))
+PHASE5_DIR = Path(str(FORENSIQ_ROOT / "phase5"))
+PHASE6_FINAL_PATH = Path(str(FORENSIQ_ROOT / "phase6/mitre_mapping_results_final.jsonl"))
+STAGE2_DECISIONS_PATH = Path(str(FORENSIQ_ROOT / "phase7/forensiq_phase7/_stage2_training_triage_decisions.jsonl"))
 
-TEMP_LEDGER_PATH = Path(r"D:\forensiq\phase7\forensiq_phase7\_benchmark_temp_ledger.jsonl")
-TEMP_LEDGER_SINGLE_PATH = Path(r"D:\forensiq\phase7\forensiq_phase7\_benchmark_temp_ledger_singlerun.jsonl")
-REAL_LEDGER_PATH = r"D:\forensiq\phase7\forensiq_phase7\custody_ledger.jsonl"  # read-only reference, never written
+TEMP_LEDGER_PATH = Path(str(FORENSIQ_ROOT / "phase7/forensiq_phase7/_benchmark_temp_ledger.jsonl"))
+TEMP_LEDGER_SINGLE_PATH = Path(str(FORENSIQ_ROOT / "phase7/forensiq_phase7/_benchmark_temp_ledger_singlerun.jsonl"))
+REAL_LEDGER_PATH = str(FORENSIQ_ROOT / "phase7/forensiq_phase7/custody_ledger.jsonl")  # read-only reference, never written
 
 FULL_NODE_TYPES = ["api_action", "iam_principal", "ec2_instance", "s3_bucket", "session"]
 FULL_RELATIONS = [

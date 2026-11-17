@@ -1,3 +1,6 @@
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import gzip
 import json
 import re
@@ -5,10 +8,10 @@ import statistics
 from collections import Counter, defaultdict
 from pathlib import Path
 
-PHASE1_DIR = Path(r"D:\forensiq\phase1\ct-logs-final")
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
+PHASE1_DIR = Path(str(FORENSIQ_ROOT / "phase1/ct-logs-final"))
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
 
-with open(r"D:\forensiq\phase6\_rag_full_batch_checkpoint.jsonl", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase6/_rag_full_batch_checkpoint.jsonl"), encoding="utf-8") as f:
     lines = f.readlines()
 
 # Dedupe by node_id, keep-latest-by-file-position: the checkpoint is
@@ -77,5 +80,5 @@ for label, chunk in [("FIRST 3", real_rows[:3]),
         print(f"    create={r.get('cache_creation_tokens')}  read={r.get('cache_read_tokens')}  "
               f"cost=${r.get('cost_usd') or 0:.4f}")
 
-with open(r"D:\forensiq\phase6\_full_batch_by_label.json", "w", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase6/_full_batch_by_label.json"), "w", encoding="utf-8") as f:
     json.dump({k: len(v) for k, v in by_label.items()}, f)

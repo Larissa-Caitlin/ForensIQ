@@ -3,21 +3,25 @@
 as benchmark_sealing.py (canonicalize/hash/sign timed separately, N_REPEATS
 repeats against a throwaway temp ledger reset before each repeat -- never
 touches the real custody_ledger.jsonl)."""
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[2])
 import hashlib
 import statistics
 import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, r"D:\forensiq\phase7\forensiq_phase7")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase7/forensiq_phase7"))
 import custody
 from keys import keygen
 
-sys.path.insert(0, r"D:\forensiq\phase8")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase8"))
 
 from seal_phase8 import STAGES
 
-TEMP_LEDGER_PATH = Path(r"D:\forensiq\phase7\forensiq_phase7\_benchmark_phase8_temp_ledger.jsonl")
+TEMP_LEDGER_PATH = Path(str(FORENSIQ_ROOT / "phase7/forensiq_phase7/_benchmark_phase8_temp_ledger.jsonl"))
 N_REPEATS = 20
 private_key = keygen.load_private_key()
 

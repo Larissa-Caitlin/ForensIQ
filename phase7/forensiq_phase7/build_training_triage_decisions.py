@@ -29,6 +29,10 @@ training incidents, since which events get *seen* is a fixed property of
 the incident windows, not of the policy's decisions. If it doesn't match,
 this script stops and reports rather than producing sealable output.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[2])
 import json
 import math
 import random
@@ -41,17 +45,17 @@ import torch
 import torch.nn as nn
 from torch.distributions import Categorical
 
-sys.path.insert(0, r"D:\forensiq\phase4")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase4"))
 from state import StateBuilder, Action
 from reward import RewardComputer
 
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import HeldOutGuard, compute_held_out_node_ids
 
-PHASE4_DIR = Path(r"D:\forensiq\phase4")
+PHASE4_DIR = Path(str(FORENSIQ_ROOT / "phase4"))
 HELD_OUT_PATH = PHASE4_DIR / "held_out_incidents.json"
 CHECKPOINT_PATH = PHASE4_DIR / "policy_checkpoint_v2.pt"
-OUT_PATH = Path(r"D:\forensiq\phase7\forensiq_phase7\_stage2_training_triage_decisions.jsonl")
+OUT_PATH = Path(str(FORENSIQ_ROOT / "phase7/forensiq_phase7/_stage2_training_triage_decisions.jsonl"))
 
 SEED = 42
 random.seed(SEED)

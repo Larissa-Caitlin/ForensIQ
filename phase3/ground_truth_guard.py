@@ -17,10 +17,10 @@ Usage:
     # ground_truth.jsonl, but campaign-manifest.jsonl (or anything else
     # matched by SENSITIVE_FILENAMES) still raises.
     with GroundTruthGuard(allow=["ground_truth.jsonl"]):
-        with open(r"D:\\forensiq\\phase2\\normalized\\ground_truth.jsonl") as f:
+        with open(r"phase2\\normalized\\ground_truth.jsonl") as f:
             labels = [line for line in f]          # OK, allowlisted
 
-        with open(r"D:\\forensiq\\phase1\\campaign-manifest.jsonl") as f:
+        with open(r"phase1\\campaign-manifest.jsonl") as f:
             ...                                      # raises RuntimeError
 
     # Outside the `with` block, builtins.open is restored to normal --

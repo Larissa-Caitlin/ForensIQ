@@ -1,3 +1,6 @@
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import gzip
 import json
 import glob
@@ -5,7 +8,7 @@ import os
 from datetime import datetime
 from collections import Counter
 
-DIRS = [r"D:\forensiq\phase1\ct-logs", r"D:\forensiq\phase1\ct-logs-global"]
+DIRS = [str(FORENSIQ_ROOT / "phase1/ct-logs"), str(FORENSIQ_ROOT / "phase1/ct-logs-global")]
 
 
 def parse_ts(ts):
@@ -82,7 +85,7 @@ for technique, start_s, end_s, out_name in techniques:
         ],
     }
 
-    out_path = os.path.join(r"D:\forensiq\phase1", out_name)
+    out_path = os.path.join(str(FORENSIQ_ROOT / "phase1"), out_name)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(result, f, indent=2)
 

@@ -1,3 +1,6 @@
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import pickle
 import json
 import glob
@@ -8,9 +11,9 @@ from collections import Counter
 CT_FILENAME_RE = re.compile(
     r"^\d+_CloudTrail(?:-Digest)?_[a-z0-9-]+_(\d{8}T\d{4}Z)_[A-Za-z0-9]+\.json\.gz$"
 )
-LOG_DIR = r"D:\forensiq\phase1\ct-logs-final"
+LOG_DIR = str(FORENSIQ_ROOT / "phase1/ct-logs-final")
 
-with open(r"D:\forensiq\phase2\_events_cache.pkl", "rb") as f:
+with open(str(FORENSIQ_ROOT / "phase2/_events_cache.pkl"), "rb") as f:
     events = pickle.load(f)  # (file_ts_rank, fname, idx, eventTime_dt, rec), in delivery-order
 
 # --- baseline region distribution across all forensiq-dev events ---

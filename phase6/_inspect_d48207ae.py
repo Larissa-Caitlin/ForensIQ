@@ -1,8 +1,11 @@
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json, gzip, re
 
 node_id = "d48207ae-d199-48c1-8079-c9dac6411bcc"
-PHASE2_DIR = r"D:\forensiq\phase2\normalized"
-PHASE1_DIR = r"D:\forensiq\phase1\ct-logs-final"
+PHASE2_DIR = str(FORENSIQ_ROOT / "phase2/normalized")
+PHASE1_DIR = str(FORENSIQ_ROOT / "phase1/ct-logs-final")
 
 target = None
 with open(PHASE2_DIR + r"\nodes_api_action.jsonl", encoding="utf-8") as f:

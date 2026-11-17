@@ -3,8 +3,12 @@
 prompt (keyed by retrieved combination) actually produce cache hits across
 different events that retrieve the same top-3 combination? Small, cheap
 test before committing to the 100-event run."""
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import sys
-sys.path.insert(0, r"D:\forensiq\phase8")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase8"))
 import random
 from run_baseline_adediran import classify_event, raw_event_by_node, universe, true_label_by_node
 

@@ -13,19 +13,23 @@ this file structurally cannot contain held-out data) nodes:
       nodes.
 Read-only, no new predictions.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import sys
 from collections import defaultdict
 from pathlib import Path
 
-sys.path.insert(0, r"D:\forensiq\phase3")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase3"))
 from ground_truth_guard import GroundTruthGuard
 
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import compute_held_out_node_ids
 
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
-PHASE6_FINAL_PATH = Path(r"D:\forensiq\phase6\mitre_mapping_results_final.jsonl")
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+PHASE6_FINAL_PATH = Path(str(FORENSIQ_ROOT / "phase6/mitre_mapping_results_final.jsonl"))
 
 held_out_node_ids, held_out_pass_ids = compute_held_out_node_ids()
 

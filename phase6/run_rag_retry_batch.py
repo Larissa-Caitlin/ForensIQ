@@ -25,6 +25,10 @@ review), so a placeholder value is passed. fallback_reason/true_label/
 event_name are carried forward unchanged from each node's existing
 (failed) checkpoint record, since none of those change on retry.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import gzip
 import json
 import re
@@ -34,12 +38,12 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-sys.path.insert(0, r"D:\forensiq\phase6")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase6"))
 from rag_fallback import classify_via_rag_detailed
 
-PHASE1_DIR = Path(r"D:\forensiq\phase1\ct-logs-final")
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
-CHECKPOINT_FILE = Path(r"D:\forensiq\phase6\_rag_full_batch_checkpoint.jsonl")
+PHASE1_DIR = Path(str(FORENSIQ_ROOT / "phase1/ct-logs-final"))
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+CHECKPOINT_FILE = Path(str(FORENSIQ_ROOT / "phase6/_rag_full_batch_checkpoint.jsonl"))
 
 CONCURRENCY = 5
 TOTAL_BUDGET_USD = 8.00

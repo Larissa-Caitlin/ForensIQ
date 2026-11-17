@@ -53,6 +53,10 @@ Message passing itself necessarily traverses the WHOLE graph (GNNs need
 real connectivity), exactly mirroring how the project's own real HGNN was
 trained -- held-out nodes contribute no gradient, only structure.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import sys
 import bisect
@@ -64,17 +68,17 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch_geometric.nn import SAGEConv
 
-sys.path.insert(0, r"D:\forensiq\phase8")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase8"))
 from build_homogeneous_graph import build_homogeneous_graph
 
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import HeldOutGuard, compute_held_out_node_ids
 
-sys.path.insert(0, r"D:\forensiq\phase4")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase4"))
 from reward import RewardComputer
 
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
-HOMOGENEOUS_GRAPH_PATH = Path(r"D:\forensiq\phase8\homogeneous_graph.pt")
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+HOMOGENEOUS_GRAPH_PATH = Path(str(FORENSIQ_ROOT / "phase8/homogeneous_graph.pt"))
 
 HIDDEN_DIM = 32
 GNN_EPOCHS = 60
@@ -329,7 +333,7 @@ results = {
     "fp_node_ids": [nid for nid, action in zip(eval_node_ids, eval_actions.tolist())
                      if action == ACTION_FLAG_TP and not labels_by_node[nid]],
 }
-out_path = rf"D:\forensiq\phase8\_baseline_alharthi_results_seed{SEED}.json"
+out_path = str(FORENSIQ_ROOT / f"phase8/_baseline_alharthi_results_seed{SEED}.json")
 with open(out_path, "w", encoding="utf-8") as f:
     json.dump(results, f, indent=2)
 print(f"\nWrote results to {out_path}")

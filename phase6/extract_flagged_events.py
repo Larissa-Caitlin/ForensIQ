@@ -9,7 +9,7 @@ node (P > 0.5, the model's own binary decision boundary -- distinct from
 fallback_trigger.py's separate NODE_CONFIDENCE_FALLBACK_THRESHOLD=0.70,
 which is applied downstream, not here) back to its raw CloudTrail event
 dict, via nodes_api_action.jsonl's raw_event_ref pointer into
-D:\\forensiq\\phase1\\ct-logs-final\\*.json.gz.
+phase1\\ct-logs-final\\*.json.gz.
 
 SCOPE: training nodes only in this step (via HeldOutGuard, same pattern as
 Phases 4-5). The 5 held-out incidents are not touched here or in steps 2-4,
@@ -19,6 +19,10 @@ the full graph yet.
 This is READ-ONLY against hgnn_checkpoint_final_without_triage.pt (loaded,
 never re-saved) and against ct-logs-final (never modified).
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import re
 import sys
@@ -30,16 +34,16 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch_geometric.nn import HeteroConv, SAGEConv, MessagePassing
 
-sys.path.insert(0, r"D:\forensiq\phase3")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase3"))
 from ground_truth_guard import GroundTruthGuard
 
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import HeldOutGuard, compute_held_out_node_ids
 
-PHASE1_DIR = Path(r"D:\forensiq\phase1\ct-logs-final")
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
-PHASE3_GRAPH_DIR = Path(r"D:\forensiq\phase3\graph")
-PHASE5_DIR = Path(r"D:\forensiq\phase5")
+PHASE1_DIR = Path(str(FORENSIQ_ROOT / "phase1/ct-logs-final"))
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+PHASE3_GRAPH_DIR = Path(str(FORENSIQ_ROOT / "phase3/graph"))
+PHASE5_DIR = Path(str(FORENSIQ_ROOT / "phase5"))
 CHECKPOINT_FINAL_WITHOUT_PATH = PHASE5_DIR / "hgnn_checkpoint_final_without_triage.pt"
 
 HIDDEN_DIM = 32

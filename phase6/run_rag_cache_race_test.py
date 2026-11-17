@@ -22,6 +22,10 @@ simultaneous misses -- the invariant under test is "no lost writes", not
 genuinely simultaneous multi-way miss are an accepted, documented residual
 of this fix, not a failure).
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import gzip
 import json
 import re
@@ -37,20 +41,20 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch_geometric.nn import HeteroConv, SAGEConv, MessagePassing
 
-sys.path.insert(0, r"D:\forensiq\phase3")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase3"))
 from ground_truth_guard import GroundTruthGuard
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import HeldOutGuard, compute_held_out_node_ids
-sys.path.insert(0, r"D:\forensiq\phase6")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase6"))
 import fallback_trigger
 from fallback_trigger import resolve_technique
 import rag_fallback
 from rag_fallback import classify_via_rag_detailed, _cache_key, _load_cache
 
-PHASE1_DIR = Path(r"D:\forensiq\phase1")
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
-PHASE3_GRAPH_DIR = Path(r"D:\forensiq\phase3\graph")
-PHASE5_DIR = Path(r"D:\forensiq\phase5")
+PHASE1_DIR = Path(str(FORENSIQ_ROOT / "phase1"))
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+PHASE3_GRAPH_DIR = Path(str(FORENSIQ_ROOT / "phase3/graph"))
+PHASE5_DIR = Path(str(FORENSIQ_ROOT / "phase5"))
 CHECKPOINT_FINAL_WITHOUT_PATH = PHASE5_DIR / "hgnn_checkpoint_final_without_triage.pt"
 
 HIDDEN_DIM = 32
@@ -191,13 +195,13 @@ rag_eligible_ids = {n for n, r in resolved_step3.items()
 # ==========================================================================
 prior_used = set()
 for fname in ("_rag_validation_batch_results.json", "_rag_concurrency_test_results.json"):
-    p = Path(r"D:\forensiq\phase6") / fname
+    p = Path(str(FORENSIQ_ROOT / "phase6")) / fname
     if p.exists():
         with open(p, encoding="utf-8") as f:
             blob = json.load(f)
             ids = blob.keys() if isinstance(blob, dict) else [r["node_id"] for r in blob]
             prior_used.update(ids)
-p = Path(r"D:\forensiq\phase6\_rag_intermediate_batch_checkpoint.jsonl.full_backup")
+p = Path(str(FORENSIQ_ROOT / "phase6/_rag_intermediate_batch_checkpoint.jsonl.full_backup"))
 if p.exists():
     with open(p, encoding="utf-8") as f:
         prior_used.update(json.loads(line)["node_id"] for line in f)
@@ -325,7 +329,7 @@ if missing:
 else:
     print("\n*** FIX CONFIRMED: zero lost writes under deliberate clustered concurrent-miss stress. ***")
 
-with open(r"D:\forensiq\phase6\_rag_cache_race_test_results.json", "w", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase6/_rag_cache_race_test_results.json"), "w", encoding="utf-8") as f:
     json.dump({"results": results, "expected_distinct_keys": N_DISTINCT,
                "keys_present_after_run": len(present), "keys_missing": missing}, f, indent=2, default=str)
 print("\nFull results written to phase6/_rag_cache_race_test_results.json")

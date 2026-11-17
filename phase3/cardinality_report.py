@@ -1,8 +1,11 @@
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 from collections import Counter, defaultdict
 
-NORMALIZED_DIR = r"D:\forensiq\phase2\normalized"
-OUT_PATH = r"D:\forensiq\phase3\PHASE3_CARDINALITY_REPORT.md"
+NORMALIZED_DIR = str(FORENSIQ_ROOT / "phase2/normalized")
+OUT_PATH = str(FORENSIQ_ROOT / "phase3/PHASE3_CARDINALITY_REPORT.md")
 
 NODE_FILES = [
     ("IAM Principal", "nodes_iam_principal.jsonl"),
@@ -156,7 +159,7 @@ api_action_deep_dive = "\n".join(lines)
 with open(OUT_PATH, "w", encoding="utf-8") as f:
     f.write("# Phase 3 Cardinality Report\n\n")
     f.write("Data inspection only — no encoding decisions or graph-construction code. "
-            "Source: `D:\\forensiq\\phase2\\normalized\\` node JSONL files only "
+            "Source: `phase2\\normalized\\` node JSONL files only "
             "(`ground_truth.jsonl` and `campaign-manifest.jsonl` not touched).\n\n")
     f.write("---\n\n")
     f.write("\n\n---\n\n".join(report_sections))

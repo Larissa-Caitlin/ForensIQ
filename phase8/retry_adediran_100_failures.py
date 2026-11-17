@@ -4,15 +4,19 @@
 signature to the Phase 6 full RAG batch failure). Confirmed condition
 cleared via a 2-node test before running this. Total spend across pilot +
 100-batch + this retry tracked against the pre-approved $8 ceiling."""
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import sys
 
-sys.path.insert(0, r"D:\forensiq\phase8")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase8"))
 from run_baseline_adediran import classify_event, raw_event_by_node
 
 BUDGET_CEILING_USD = 8.00
 
-with open(r"D:\forensiq\phase8\_baseline_adediran_100_results.json", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase8/_baseline_adediran_100_results.json"), encoding="utf-8") as f:
     d = json.load(f)
 preds = d["predictions"]
 spend_so_far = d["total_cost_usd"] + 0.1346  # + the 2-node recovery test just run
@@ -43,6 +47,6 @@ d["predictions"] = preds
 d["retry_cost_usd"] = retry_cost
 d["total_cost_usd_after_retry"] = final_total
 d["n_still_failed_after_retry"] = n_still_failed
-with open(r"D:\forensiq\phase8\_baseline_adediran_100_results.json", "w", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase8/_baseline_adediran_100_results.json"), "w", encoding="utf-8") as f:
     json.dump(d, f, indent=2, default=str)
 print("\nUpdated results file written.")

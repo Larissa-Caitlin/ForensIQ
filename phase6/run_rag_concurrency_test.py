@@ -17,6 +17,10 @@ is a genuine worst-case mathematical bound, not just an expectation.
 $0.06 is still comfortably above the real measured per-call range from
 the 25-event batch ($0.018-0.052).
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import gzip
 import json
 import re
@@ -32,22 +36,22 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch_geometric.nn import HeteroConv, SAGEConv, MessagePassing
 
-sys.path.insert(0, r"D:\forensiq\phase3")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase3"))
 from ground_truth_guard import GroundTruthGuard
 
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import HeldOutGuard, compute_held_out_node_ids
 
-sys.path.insert(0, r"D:\forensiq\phase6")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase6"))
 import fallback_trigger
 from fallback_trigger import resolve_technique
 import rag_fallback
 from rag_fallback import classify_via_rag_detailed, _cache_key, _load_cache
 
-PHASE1_DIR = Path(r"D:\forensiq\phase1")
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
-PHASE3_GRAPH_DIR = Path(r"D:\forensiq\phase3\graph")
-PHASE5_DIR = Path(r"D:\forensiq\phase5")
+PHASE1_DIR = Path(str(FORENSIQ_ROOT / "phase1"))
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+PHASE3_GRAPH_DIR = Path(str(FORENSIQ_ROOT / "phase3/graph"))
+PHASE5_DIR = Path(str(FORENSIQ_ROOT / "phase5"))
 CHECKPOINT_FINAL_WITHOUT_PATH = PHASE5_DIR / "hgnn_checkpoint_final_without_triage.pt"
 
 HIDDEN_DIM = 32
@@ -195,7 +199,7 @@ rag_eligible_ids = {n for n, r in resolved_step3.items()
 # Select 5 events NOT already in rag_cache.json (genuinely fresh cache
 # writes) and NOT part of the 25-event batch.
 # ==========================================================================
-with open(r"D:\forensiq\phase6\_rag_validation_batch_results.json", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase6/_rag_validation_batch_results.json"), encoding="utf-8") as f:
     prior_batch_ids = {r["node_id"] for r in json.load(f)}
 
 existing_cache = _load_cache()
@@ -267,7 +271,7 @@ n_cache_read_hits = sum(1 for n in test_node_ids if (results[n]["detail"]["cache
 print(f"\nCalls showing cache_read_tokens > 0 despite concurrent/near-simultaneous launch: "
       f"{n_cache_read_hits} / {CONCURRENCY}")
 
-with open(r"D:\forensiq\phase6\_rag_concurrency_test_results.json", "w", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase6/_rag_concurrency_test_results.json"), "w", encoding="utf-8") as f:
     json.dump({n: {**results[n]["detail"], "wall_s": results[n]["wall_s"]} for n in test_node_ids},
                f, indent=2, default=str)
 print("\nFull results written to phase6/_rag_concurrency_test_results.json")

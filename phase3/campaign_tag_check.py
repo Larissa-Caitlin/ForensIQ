@@ -1,9 +1,12 @@
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json, re
 from pathlib import Path
 from collections import defaultdict, Counter
 
-NORM_DIR = Path(r"D:\forensiq\phase2\normalized")
-OUT_PATH = r"D:\forensiq\phase3\PHASE3_CAMPAIGN_TAG_CHECK.md"
+NORM_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+OUT_PATH = str(FORENSIQ_ROOT / "phase3/PHASE3_CAMPAIGN_TAG_CHECK.md")
 
 TAG_RE = re.compile(r"stratus-red-team_([0-9a-f-]{36})")
 
@@ -33,7 +36,7 @@ for a in actions:
 print(f"Total records with a stratus-red-team_<uuid> tag anywhere in user_agent: {len(tagged)}")
 
 # --- pass_id list (formal, all 24) ---
-formal_pass_ids = json.loads(Path(r"D:\forensiq\phase1\ct-logs-final\formal-pass-ids.json").read_text())
+formal_pass_ids = json.loads(Path(str(FORENSIQ_ROOT / "phase1/ct-logs-final/formal-pass-ids.json")).read_text())
 all_formal = set()
 for v in formal_pass_ids.values():
     all_formal.update(v)

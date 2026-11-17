@@ -1,3 +1,6 @@
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import gzip
 import json
 import glob
@@ -6,9 +9,9 @@ import re
 from collections import defaultdict, Counter
 from datetime import datetime
 
-LOG_DIR = r"D:\forensiq\phase1\ct-logs-final"
-MANIFEST_PATH = r"D:\forensiq\phase1\campaign-manifest.jsonl"
-FORMAL_IDS_PATH = r"D:\forensiq\phase1\ct-logs-final\formal-pass-ids.json"
+LOG_DIR = str(FORENSIQ_ROOT / "phase1/ct-logs-final")
+MANIFEST_PATH = str(FORENSIQ_ROOT / "phase1/campaign-manifest.jsonl")
+FORMAL_IDS_PATH = str(FORENSIQ_ROOT / "phase1/ct-logs-final/formal-pass-ids.json")
 TARGET_ARN = "arn:aws:iam::475554723963:user/forensiq-dev"
 
 CT_FILENAME_RE = re.compile(
@@ -121,7 +124,7 @@ for i in range(len(bins) - 1):
     bar = "#" * min(counts[i] // 20, 100)
     print(f"  [{lo:6}, {hi_label:>6}) s: {counts[i]:6d}  {bar}")
 
-with open(r"D:\forensiq\phase2\pseudo_session_gap_analysis.json", "w") as f:
+with open(str(FORENSIQ_ROOT / "phase2/pseudo_session_gap_analysis.json"), "w") as f:
     json.dump({
         "total_events": len(events),
         "total_gaps": len(gaps_abs),
@@ -134,6 +137,6 @@ with open(r"D:\forensiq\phase2\pseudo_session_gap_analysis.json", "w") as f:
 
 # stash events for next script
 import pickle
-with open(r"D:\forensiq\phase2\_events_cache.pkl", "wb") as f:
+with open(str(FORENSIQ_ROOT / "phase2/_events_cache.pkl"), "wb") as f:
     pickle.dump(events, f)
 print("\nCached events for threshold analysis.")

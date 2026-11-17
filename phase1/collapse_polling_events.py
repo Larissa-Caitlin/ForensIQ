@@ -1,3 +1,6 @@
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import gzip
 import json
 import glob
@@ -7,7 +10,7 @@ from datetime import datetime
 def parse_ts(ts):
     return datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ")
 
-LOG_DIR = r"D:\forensiq\phase1\ct-logs-final"
+LOG_DIR = str(FORENSIQ_ROOT / "phase1/ct-logs-final")
 PASS_ID = "c6e353d0-25cc-4aa4-b78d-fc4908958b9b"
 TECHNIQUE = "aws.discovery.ec2-enumerate-from-instance"
 start_dt = parse_ts("2026-08-12T03:14:47Z")
@@ -117,6 +120,6 @@ out = {
     ],
     "representative_events": [rep for _, rep in collapsed],
 }
-with open(r"D:\forensiq\phase1\ct-logs-final\c6e353d0-polling-collapse.json", "w") as f:
+with open(str(FORENSIQ_ROOT / "phase1/ct-logs-final/c6e353d0-polling-collapse.json"), "w") as f:
     json.dump(out, f, indent=2, default=str)
-print("\nSaved to D:\\forensiq\\phase1\\ct-logs-final\\c6e353d0-polling-collapse.json")
+print("\nSaved to phase1\\ct-logs-final\\c6e353d0-polling-collapse.json")

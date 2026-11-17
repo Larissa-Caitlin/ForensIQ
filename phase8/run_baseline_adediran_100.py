@@ -13,12 +13,16 @@ genuinely new evidence rather than re-scoring already-seen events.
 Spend tracked continuously; stops before exceeding $8 if the running total
 trends there, per instruction.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import random
 import sys
 from pathlib import Path
 
-sys.path.insert(0, r"D:\forensiq\phase8")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase8"))
 from run_baseline_adediran import (
     classify_event, raw_event_by_node, universe, true_label_by_node,
 )
@@ -28,7 +32,7 @@ BUDGET_CEILING_USD = 8.00
 TARGET_MALICIOUS = 61
 TARGET_BENIGN = 39
 
-with open(r"D:\forensiq\phase8\_baseline_adediran_results.json", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase8/_baseline_adediran_results.json"), encoding="utf-8") as f:
     pilot = json.load(f)
 pilot_ids = set(pilot["predictions"].keys())
 
@@ -95,7 +99,7 @@ print(f"\nClassification distribution (sanity check): {dict(classification_count
 n_cached_calls = sum(1 for r in results.values() if r.get("cache_read_tokens") and r["cache_read_tokens"] > 0)
 print(f"\nStage-2 calls with nonzero cache_read (warm): {n_cached_calls} / {len(results)}")
 
-with open(r"D:\forensiq\phase8\_baseline_adediran_100_results.json", "w", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase8/_baseline_adediran_100_results.json"), "w", encoding="utf-8") as f:
     json.dump({
         "sample_size": len(sample), "actual_run": len(results), "stopped_early": n_stopped_early,
         "n_malicious": n_actual_pos, "n_benign": n_actual_neg,
@@ -103,4 +107,4 @@ with open(r"D:\forensiq\phase8\_baseline_adediran_100_results.json", "w", encodi
         "predictions": {nid: r for nid, r in results.items()},
         "metrics": node_id_result,
     }, f, indent=2, default=str)
-print(f"\nWrote results to D:\\forensiq\\phase8\\_baseline_adediran_100_results.json")
+print(f"\nWrote results to phase8\\_baseline_adediran_100_results.json")

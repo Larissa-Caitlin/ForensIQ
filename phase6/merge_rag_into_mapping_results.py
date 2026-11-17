@@ -45,6 +45,10 @@ Phase 6 script. RAG only ever ran on already-flagged TRAINING nodes, so
 this merge cannot introduce a held-out leak that wasn't already excluded
 upstream -- reasserted anyway, same discipline as every prior step.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import copy
 import dataclasses
 import gzip
@@ -59,21 +63,21 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch_geometric.nn import HeteroConv, SAGEConv, MessagePassing
 
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import HeldOutGuard, compute_held_out_node_ids
 
-sys.path.insert(0, r"D:\forensiq\phase6")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase6"))
 from mitre_lookup_table import LOOKUP_TABLE
 import fallback_trigger
 from fallback_trigger import resolve_technique
 
-PHASE1_DIR = Path(r"D:\forensiq\phase1")
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
-PHASE3_GRAPH_DIR = Path(r"D:\forensiq\phase3\graph")
-PHASE5_DIR = Path(r"D:\forensiq\phase5")
+PHASE1_DIR = Path(str(FORENSIQ_ROOT / "phase1"))
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+PHASE3_GRAPH_DIR = Path(str(FORENSIQ_ROOT / "phase3/graph"))
+PHASE5_DIR = Path(str(FORENSIQ_ROOT / "phase5"))
 CHECKPOINT_FINAL_WITHOUT_PATH = PHASE5_DIR / "hgnn_checkpoint_final_without_triage.pt"
-RAG_CHECKPOINT_PATH = Path(r"D:\forensiq\phase6\_rag_full_batch_checkpoint.jsonl")
-OUTPUT_PATH = Path(r"D:\forensiq\phase6\mitre_mapping_results_merged.jsonl")
+RAG_CHECKPOINT_PATH = Path(str(FORENSIQ_ROOT / "phase6/_rag_full_batch_checkpoint.jsonl"))
+OUTPUT_PATH = Path(str(FORENSIQ_ROOT / "phase6/mitre_mapping_results_merged.jsonl"))
 
 HIDDEN_DIM = 32
 NODE_FLAG_THRESHOLD = 0.5

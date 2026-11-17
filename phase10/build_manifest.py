@@ -2,10 +2,14 @@
 by extract_multi_incident_data.py / extract_heldout_incident_data.py) into
 the single app/data/manifest.json the app reads. Run after both extraction
 scripts."""
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 from pathlib import Path
 
-DATA_DIR = Path(r"D:\forensiq\phase10\app\data")
+DATA_DIR = Path(str(FORENSIQ_ROOT / "phase10/app/data"))
 
 with open(DATA_DIR / "_manifest_training.json", encoding="utf-8") as f:
     training = json.load(f)

@@ -1,7 +1,10 @@
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 from collections import Counter
 
-with open(r"D:\forensiq\phase6\_rag_full_batch_checkpoint.jsonl", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase6/_rag_full_batch_checkpoint.jsonl"), encoding="utf-8") as f:
     results = [json.loads(line) for line in f]
 
 err_rows = [r for r in results if r.get("error")]

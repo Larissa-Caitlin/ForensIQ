@@ -20,17 +20,21 @@ generate a realistic, varied MIX of decisions and dwell times for
 measurement purposes -- it is not a trained policy and must not be mistaken
 for one.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import random
 import sys
 from pathlib import Path
 from collections import defaultdict
 
-sys.path.insert(0, r"D:\forensiq\phase4")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase4"))
 from state import StateBuilder, Action
 from reward import RewardComputer, ALPHA, BETA, GAMMA
 
-OUT_PATH = Path(r"D:\forensiq\phase4\reward_scale_diagnostic.json")
+OUT_PATH = Path(str(FORENSIQ_ROOT / "phase4/reward_scale_diagnostic.json"))
 random.seed(42)  # reproducible diagnostic run
 
 ACTIONS = list(Action)

@@ -8,6 +8,10 @@ campaign-manifest.jsonl. Enforced via ground_truth_guard.GroundTruthGuard()
 with an EMPTY allowlist, wrapping the entire main flow below -- not just
 documented, actually blocking both files if anything ever tries.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import math
 import sys
@@ -17,12 +21,12 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, r"D:\forensiq\phase3")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase3"))
 from ground_truth_guard import GroundTruthGuard
 
-GRAPH_DIR = Path(r"D:\forensiq\phase3\graph")
-NORM_DIR = Path(r"D:\forensiq\phase2\normalized")
-OUT_DIR = Path(r"D:\forensiq\phase4")
+GRAPH_DIR = Path(str(FORENSIQ_ROOT / "phase3/graph"))
+NORM_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+OUT_DIR = Path(str(FORENSIQ_ROOT / "phase4"))
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 

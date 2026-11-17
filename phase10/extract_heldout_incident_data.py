@@ -2,44 +2,48 @@
 Phase 10c data prep: real held-out incident JSON, same schema as the training
 extraction (extract_multi_incident_data.py), sourced from Phase 8's actual
 Step 3b headline run -- not re-run, not re-evaluated, just read:
-  - D:\\forensiq\\phase8\\_heldout_hgnn_results.jsonl (235 real flagged
+  - phase8\\_heldout_hgnn_results.jsonl (235 real flagged
     held-out nodes, technique_id/resolution_path/ordering_position/
     ordering_source already computed by the real held-out evaluation --
     ordering_position for held-out nodes was a genuine output of that run,
     not derived here)
-  - D:\\forensiq\\phase2\\normalized\\ground_truth.jsonl (event_id -> pass_id,
+  - phase2\\normalized\\ground_truth.jsonl (event_id -> pass_id,
     restricted to the 5 held-out pass_ids -- the same sanctioned
     GroundTruthGuard exception heldout_composition_check.py already used)
-  - D:\\forensiq\\phase2\\normalized\\edges.jsonl / nodes_api_action.jsonl /
+  - phase2\\normalized\\edges.jsonl / nodes_api_action.jsonl /
     entity node files
-  - D:\\forensiq\\phase7\\forensiq_phase7\\custody_ledger.jsonl (real seal
+  - phase7\\forensiq_phase7\\custody_ledger.jsonl (real seal
     covering the held-out evaluation: stage 12, phase8_heldout_evaluation)
 
 No RL triage replication exists for held-out (Phase 7's triage replication
 was training-only, see build_training_triage_decisions.py) -- rl_action_name
 is written as null for held-out nodes rather than fabricated.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import sys
 from collections import defaultdict
 from pathlib import Path
 
-sys.path.insert(0, r"D:\forensiq\phase3")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase3"))
 from ground_truth_guard import GroundTruthGuard
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import compute_held_out_node_ids
-sys.path.insert(0, r"D:\forensiq\phase10")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase10"))
 from timeline_merge import build_unified_timeline, apply_timeline_positions
-sys.path.insert(0, r"D:\forensiq\phase2")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase2"))
 from normalize import build_global_ordering_index
 
-DATA_DIR = Path(r"D:\forensiq\phase10\app\data")
+DATA_DIR = Path(str(FORENSIQ_ROOT / "phase10/app/data"))
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 held_out_node_ids, held_out_pass_ids = compute_held_out_node_ids()
 SHORT_IDS = sorted({p[:8] for p in held_out_pass_ids})  # c03bae7d, 8bc379a5, 794cee0d, 4b50e67a, b3797aa3
 
-with open(r"D:\forensiq\phase8\_heldout_hgnn_results.jsonl", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase8/_heldout_hgnn_results.jsonl"), encoding="utf-8") as f:
     all_recs = [json.loads(l) for l in f]
 resolved = [r for r in all_recs if r["technique_id"] is not None]
 resolved_ids = {r["event_id"] for r in resolved}
@@ -47,7 +51,7 @@ all_flagged_ids = {r["event_id"] for r in all_recs}
 
 pass_id_by_node = {}
 with GroundTruthGuard(allow=["ground_truth.jsonl"]):
-    with open(r"D:\forensiq\phase2\normalized\ground_truth.jsonl", encoding="utf-8") as f:
+    with open(str(FORENSIQ_ROOT / "phase2/normalized/ground_truth.jsonl"), encoding="utf-8") as f:
         for line in f:
             r = json.loads(line)
             if r["event_id"] in all_flagged_ids and r["pass_id"] in held_out_pass_ids:
@@ -72,7 +76,7 @@ for short in SHORT_IDS:
 event_time = {}
 event_name = {}
 raw_event_ref = {}
-with open(r"D:\forensiq\phase2\normalized\nodes_api_action.jsonl", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase2/normalized/nodes_api_action.jsonl"), encoding="utf-8") as f:
     for line in f:
         r = json.loads(line)
         if r["node_id"] in all_flagged_ids:
@@ -80,7 +84,7 @@ with open(r"D:\forensiq\phase2\normalized\nodes_api_action.jsonl", encoding="utf
             event_name[r["node_id"]] = r["event_name"]
             raw_event_ref[r["node_id"]] = r["raw_event_ref"]
 
-global_order_index = build_global_ordering_index(Path(r"D:\forensiq\phase1\ct-logs-final"))
+global_order_index = build_global_ordering_index(Path(str(FORENSIQ_ROOT / "phase1/ct-logs-final")))
 
 entity_files = {
     "iam_principal": ("nodes_iam_principal.jsonl", ["principal_type", "account_id", "name"]),
@@ -91,15 +95,15 @@ entity_files = {
 all_entity_records = {}
 for node_type, (fname, fields) in entity_files.items():
     recs = {}
-    with open(rf"D:\forensiq\phase2\normalized\{fname}", encoding="utf-8") as f:
+    with open(str(FORENSIQ_ROOT / f"phase2/normalized/{fname}"), encoding="utf-8") as f:
         for line in f:
             r = json.loads(line)
             recs[r["node_id"]] = r
     all_entity_records[node_type] = (recs, fields)
 
-with open(r"D:\forensiq\phase7\forensiq_phase7\custody_ledger.jsonl", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase7/forensiq_phase7/custody_ledger.jsonl"), encoding="utf-8") as f:
     CUSTODY_STAGES = {json.loads(l)["stage_index"]: json.loads(l) for l in open(
-        r"D:\forensiq\phase7\forensiq_phase7\custody_ledger.jsonl", encoding="utf-8")}
+        str(FORENSIQ_ROOT / "phase7/forensiq_phase7/custody_ledger.jsonl"), encoding="utf-8")}
 HELDOUT_CUSTODY = [{
     "stage_index": CUSTODY_STAGES[12]["stage_index"], "stage_name": CUSTODY_STAGES[12]["stage_name"],
     "chain_hash": CUSTODY_STAGES[12]["chain_hash"], "signature": CUSTODY_STAGES[12]["signature"],
@@ -147,7 +151,7 @@ for short in SHORT_IDS:
 
     context_edges = []
     connected_entity_ids = set()
-    with open(r"D:\forensiq\phase2\normalized\edges.jsonl", encoding="utf-8") as f:
+    with open(str(FORENSIQ_ROOT / "phase2/normalized/edges.jsonl"), encoding="utf-8") as f:
         for line in f:
             e = json.loads(line)
             if e["edge_type"] == "NEXT":

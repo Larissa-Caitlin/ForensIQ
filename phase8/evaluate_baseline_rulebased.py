@@ -5,26 +5,30 @@ ForensIQ Phase 8, Step 2a - evaluate the rule-based baseline's output
 modules and the SAME 7-incident universe/ground-truth as Step 1 Part 2,
 for direct ablation comparability.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import sys
 import bisect
 from collections import defaultdict
 from pathlib import Path
 
-sys.path.insert(0, r"D:\forensiq\phase8")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase8"))
 from node_identification_metrics import (
     build_ground_truth_technique_labels, compute_node_identification_metrics,
 )
 from ordering_agreement_metrics import compute_ordering_agreement_metrics
 
-sys.path.insert(0, r"D:\forensiq\phase4")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase4"))
 from reward import RewardComputer
 
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import compute_held_out_node_ids
 
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
-BASELINE_PATH = Path(r"D:\forensiq\phase8\_baseline_rulebased_results.jsonl")
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+BASELINE_PATH = Path(str(FORENSIQ_ROOT / "phase8/_baseline_rulebased_results.jsonl"))
 
 SAMPLE_PASS_IDS = {
     "37d40043-3c26-4211-af02-5b5ea8884e1d",

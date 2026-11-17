@@ -12,6 +12,10 @@ not to assume the fix is purely positive).
 Does NOT retrain. Does not modify train_ppo.py/state.py/reward.py.
 held_out_incidents.json is read, never modified.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import math
 import random
@@ -23,12 +27,12 @@ import torch
 import torch.nn as nn
 from torch.distributions import Categorical
 
-sys.path.insert(0, r"D:\forensiq\phase4")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase4"))
 from state import StateBuilder, Action
 from reward import RewardComputer
 
-PHASE1_DIR = Path(r"D:\forensiq\phase1\ct-logs-final")
-PHASE4_DIR = Path(r"D:\forensiq\phase4")
+PHASE1_DIR = Path(str(FORENSIQ_ROOT / "phase1/ct-logs-final"))
+PHASE4_DIR = Path(str(FORENSIQ_ROOT / "phase4"))
 HELD_OUT_PATH = PHASE4_DIR / "held_out_incidents.json"
 CHECKPOINT_PATH = PHASE4_DIR / "policy_checkpoint_v2.pt"
 OUT_PATH = PHASE4_DIR / "held_out_eval_v2.json"

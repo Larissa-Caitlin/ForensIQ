@@ -9,13 +9,17 @@ per the task's explicit isolation requirement.
 Writes the 159 negative-delta edges' details (node_ids, event times,
 regions, deltas) to _next_negative_edges.json for step 2 to consume.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import torch
 from torch_geometric.data import HeteroData
 
-GRAPH_DIR = r"D:\forensiq\phase3\graph"
-NORM_DIR = r"D:\forensiq\phase2\normalized"
-OUT_PATH = r"D:\forensiq\phase3\_next_negative_edges.json"
+GRAPH_DIR = str(FORENSIQ_ROOT / "phase3/graph")
+NORM_DIR = str(FORENSIQ_ROOT / "phase2/normalized")
+OUT_PATH = str(FORENSIQ_ROOT / "phase3/_next_negative_edges.json")
 
 data = torch.load(GRAPH_DIR + r"\graph.pt", weights_only=False)
 

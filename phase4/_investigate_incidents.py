@@ -2,22 +2,26 @@
 before proposing PPO architecture/training design. Uses only
 formal-pass-ids.json (tier metadata, not ground_truth.jsonl or
 campaign-manifest.jsonl) plus reward.py's existing guarded interface."""
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import sys
 from datetime import datetime
 from pathlib import Path
 
-sys.path.insert(0, r"D:\forensiq\phase4")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase4"))
 from reward import RewardComputer
 
-NORM_DIR = Path(r"D:\forensiq\phase2\normalized")
+NORM_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
 
 
 def parse_ts(ts):
     return datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ")
 
 
-with open(r"D:\forensiq\phase1\ct-logs-final\formal-pass-ids.json", encoding="utf-8") as f:
+with open(str(FORENSIQ_ROOT / "phase1/ct-logs-final/formal-pass-ids.json"), encoding="utf-8") as f:
     tier_map_raw = json.load(f)
 tier_by_pass = {}
 for tier, ids in tier_map_raw.items():

@@ -1,10 +1,13 @@
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json, gzip, re
 
 with open("_rag_validation_batch_results.json", encoding="utf-8") as f:
     results = json.load(f)
 
-PHASE2_DIR = r"D:\forensiq\phase2\normalized"
-PHASE1_DIR = r"D:\forensiq\phase1\ct-logs-final"
+PHASE2_DIR = str(FORENSIQ_ROOT / "phase2/normalized")
+PHASE1_DIR = str(FORENSIQ_ROOT / "phase1/ct-logs-final")
 
 event_meta = {}
 with open(PHASE2_DIR + r"\nodes_api_action.jsonl", encoding="utf-8") as f:

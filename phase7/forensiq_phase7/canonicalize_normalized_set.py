@@ -2,7 +2,7 @@
 ForensIQ Phase 7 - Phase 2 normalized-output canonicalization for custody
 sealing (stage_index 0).
 
-Seals the six real Phase 2 output files under D:\\forensiq\\phase2\\normalized\\:
+Seals the six real Phase 2 output files under phase2\\normalized\\:
   nodes_iam_principal.jsonl, nodes_s3_bucket.jsonl, nodes_ec2_instance.jsonl,
   nodes_session.jsonl, nodes_api_action.jsonl, edges.jsonl
 ground_truth.jsonl is deliberately excluded -- labels stay separate from
@@ -22,10 +22,14 @@ tiebreak so even fully-duplicate edges (confirmed to exist in this file,
 e.g. two identical TARGETS rows for the same source/target/attrs) sort
 into a stable, well-defined (if not individually distinguishable) order.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[2])
 import json
 from pathlib import Path
 
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
 
 NODE_TYPE_FILES = {
     "iam_principal": "nodes_iam_principal.jsonl",

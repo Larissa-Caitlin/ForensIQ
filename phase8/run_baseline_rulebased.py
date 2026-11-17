@@ -27,6 +27,10 @@ event_time_by_node / raw_event_by_node restricted to the 7 sample training
 incidents (identical set to Step 1 Part 2), and reasserts the held-out
 boundary explicitly below.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import gzip
 import json
 import re
@@ -35,24 +39,24 @@ import bisect
 from collections import defaultdict
 from pathlib import Path
 
-sys.path.insert(0, r"D:\forensiq\phase8")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase8"))
 from heuristic_node_classifier import classify_node_heuristic
 
-sys.path.insert(0, r"D:\forensiq\phase4")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase4"))
 from reward import RewardComputer
 
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import compute_held_out_node_ids
 
-sys.path.insert(0, r"D:\forensiq\phase6")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase6"))
 from fallback_trigger import resolve_technique, MitreMappingResult
 from mitre_lookup_table import LOOKUP_TABLE
 import rag_fallback
 from rag_fallback import _cache_key, _cache_lookup
 
-PHASE1_DIR = Path(r"D:\forensiq\phase1")
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
-OUTPUT_PATH = Path(r"D:\forensiq\phase8\_baseline_rulebased_results.jsonl")
+PHASE1_DIR = Path(str(FORENSIQ_ROOT / "phase1"))
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+OUTPUT_PATH = Path(str(FORENSIQ_ROOT / "phase8/_baseline_rulebased_results.jsonl"))
 
 SAMPLE_PASS_IDS = {
     "37d40043-3c26-4211-af02-5b5ea8884e1d",
@@ -219,7 +223,7 @@ print("Importing assign_ordering_positions.py (executes its own original 315-nod
       "baseline run as an import side effect -- only its reusable functions/globals "
       "are used below, its own baseline output is not used for this baseline).")
 print("=" * 90)
-sys.path.insert(0, r"D:\forensiq\phase6")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase6"))
 import assign_ordering_positions as step4
 
 only_resolved = {n: r for n, r in resolved.items() if r.technique_id is not None}

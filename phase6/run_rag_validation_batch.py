@@ -29,6 +29,10 @@ this project) for a reproducible sample.
 HELD-OUT BOUNDARY: identical hard exclusion as every prior Phase 6 script,
 asserted. This batch draws ONLY from training incidents.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import gzip
 import json
 import random
@@ -43,23 +47,23 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch_geometric.nn import HeteroConv, SAGEConv, MessagePassing
 
-sys.path.insert(0, r"D:\forensiq\phase3")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase3"))
 from ground_truth_guard import GroundTruthGuard
 
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import HeldOutGuard, compute_held_out_node_ids
 
-sys.path.insert(0, r"D:\forensiq\phase6")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase6"))
 from mitre_lookup_table import LOOKUP_TABLE
 import fallback_trigger
 from fallback_trigger import resolve_technique
 import rag_fallback
 from rag_fallback import classify_via_rag_detailed
 
-PHASE1_DIR = Path(r"D:\forensiq\phase1")
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
-PHASE3_GRAPH_DIR = Path(r"D:\forensiq\phase3\graph")
-PHASE5_DIR = Path(r"D:\forensiq\phase5")
+PHASE1_DIR = Path(str(FORENSIQ_ROOT / "phase1"))
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+PHASE3_GRAPH_DIR = Path(str(FORENSIQ_ROOT / "phase3/graph"))
+PHASE5_DIR = Path(str(FORENSIQ_ROOT / "phase5"))
 CHECKPOINT_FINAL_WITHOUT_PATH = PHASE5_DIR / "hgnn_checkpoint_final_without_triage.pt"
 
 HIDDEN_DIM = 32
@@ -325,6 +329,6 @@ for i, node_id in enumerate(batch_node_ids, 1):
 print(f"\n{'='*90}\nBATCH COMPLETE: {len(results)}/25 calls made. Total spend: ${running_total:.4f} "
       f"of ${TOTAL_BUDGET_USD:.2f} ceiling.\n{'='*90}")
 
-with open(Path(r"D:\forensiq\phase6\_rag_validation_batch_results.json"), "w", encoding="utf-8") as f:
+with open(Path(str(FORENSIQ_ROOT / "phase6/_rag_validation_batch_results.json")), "w", encoding="utf-8") as f:
     json.dump(results, f, indent=2, default=str)
 print("Full results written to phase6/_rag_validation_batch_results.json")

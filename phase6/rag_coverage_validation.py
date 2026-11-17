@@ -56,6 +56,10 @@ matching RAG's stated rationale exactly. More likely a gap in the
 ground-truth pass_id join for this specific event than a RAG error, but
 not confirmed at scale -- not investigated further here.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import gzip
 import json
 import re
@@ -69,22 +73,22 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch_geometric.nn import HeteroConv, SAGEConv, MessagePassing
 
-sys.path.insert(0, r"D:\forensiq\phase3")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase3"))
 from ground_truth_guard import GroundTruthGuard
 
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import HeldOutGuard, compute_held_out_node_ids
 
-sys.path.insert(0, r"D:\forensiq\phase6")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase6"))
 from mitre_lookup_table import LOOKUP_TABLE
 import fallback_trigger
 from fallback_trigger import resolve_technique
 from rag_fallback import RAG_TECHNIQUE_CONFIDENCE_FLOOR, RAG_TECHNIQUE_IDS, RAG_NO_MATCH
 
-PHASE1_DIR = Path(r"D:\forensiq\phase1")
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
-PHASE3_GRAPH_DIR = Path(r"D:\forensiq\phase3\graph")
-PHASE5_DIR = Path(r"D:\forensiq\phase5")
+PHASE1_DIR = Path(str(FORENSIQ_ROOT / "phase1"))
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+PHASE3_GRAPH_DIR = Path(str(FORENSIQ_ROOT / "phase3/graph"))
+PHASE5_DIR = Path(str(FORENSIQ_ROOT / "phase5"))
 CHECKPOINT_FINAL_WITHOUT_PATH = PHASE5_DIR / "hgnn_checkpoint_final_without_triage.pt"
 
 HIDDEN_DIM = 32
@@ -505,7 +509,7 @@ def report_identity_filtered_comparison(rag_node_ids: list, rag_results: dict) -
 
 # ==========================================================================================
 # DEMONSTRATION against the 25-event validation batch's ALREADY-COLLECTED
-# real results (D:\forensiq\phase6\_rag_validation_batch_results.json) --
+# real results (phase6\_rag_validation_batch_results.json) --
 # no new LLM calls made here. Shown to confirm the mechanism works
 # end-to-end, NOT presented as a scale-confirmed result: n=17 distinct real
 # decisions is the same small sample already reported, just re-scored with
@@ -516,7 +520,7 @@ print("IDENTITY-FILTERED VS. RAW METRIC -- demonstrated on the 25-event batch's 
       "(n=17 distinct decisions; NOT a scale-confirmed result)")
 print("=" * 90)
 
-_batch_results_path = Path(r"D:\forensiq\phase6\_rag_validation_batch_results.json")
+_batch_results_path = Path(str(FORENSIQ_ROOT / "phase6/_rag_validation_batch_results.json"))
 if _batch_results_path.exists():
     with open(_batch_results_path, encoding="utf-8") as f:
         _batch = json.load(f)

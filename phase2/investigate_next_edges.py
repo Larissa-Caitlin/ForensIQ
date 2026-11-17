@@ -1,3 +1,6 @@
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import gzip
 import json
 import glob
@@ -6,7 +9,7 @@ import re
 from collections import defaultdict, Counter
 from datetime import datetime
 
-LOG_DIR = r"D:\forensiq\phase1\ct-logs-final"
+LOG_DIR = str(FORENSIQ_ROOT / "phase1/ct-logs-final")
 
 CT_FILENAME_RE = re.compile(
     r"^\d+_CloudTrail(?:-Digest)?_[a-z0-9-]+_(\d{8}T\d{4}Z)_[A-Za-z0-9]+\.json\.gz$"

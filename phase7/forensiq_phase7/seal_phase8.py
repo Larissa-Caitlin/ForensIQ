@@ -2,7 +2,7 @@
 """
 ForensIQ Phase 7/8 integration - extend the existing 7-entry custody chain
 with Phase 8's real outputs. Appends stage_index 7-12 to the SAME ledger
-(D:\\forensiq\\phase7\\forensiq_phase7\\custody_ledger.jsonl) -- does not
+(phase7\\forensiq_phase7\\custody_ledger.jsonl) -- does not
 create a new ledger, does not touch entries 0-6.
 
 SEAL GRANULARITY (proposed and justified before sealing, per instruction):
@@ -37,15 +37,19 @@ final answer) -- preserving the real audit trail of the two bugs found and
 fixed, consistent with this project's standing discipline of never hiding
 a caught mistake.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[2])
 import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, r"D:\forensiq\phase7\forensiq_phase7")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase7/forensiq_phase7"))
 import custody
 
-PHASE8_DIR = Path(r"D:\forensiq\phase8")
-LEDGER_PATH = r"D:\forensiq\phase7\forensiq_phase7\custody_ledger.jsonl"
+PHASE8_DIR = Path(str(FORENSIQ_ROOT / "phase8"))
+LEDGER_PATH = str(FORENSIQ_ROOT / "phase7/forensiq_phase7/custody_ledger.jsonl")
 
 
 def _load_json_or_text(path: Path):
@@ -149,7 +153,7 @@ if __name__ == "__main__":
     print("\n" + "=" * 90)
     print("VERIFYING FULL EXTENDED CHAIN (original 7 + new 6 = 13 entries)")
     print("=" * 90)
-    sys.path.insert(0, r"D:\forensiq\phase7\forensiq_phase7")
+    sys.path.insert(0, str(FORENSIQ_ROOT / "phase7/forensiq_phase7"))
     import verify
     result = verify.verify_chain(LEDGER_PATH)
     verify.print_report(result)

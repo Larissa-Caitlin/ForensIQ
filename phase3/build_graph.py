@@ -3,7 +3,7 @@
 ForensIQ Phase 3 -- Heterogeneous Graph Construction
 =====================================================
 
-Converts D:\\forensiq\\phase2\\normalized\\ (five node-type JSONL files +
+Converts phase2\\normalized\\ (five node-type JSONL files +
 edges.jsonl) into a PyTorch Geometric HeteroData object for HGNN input.
 
 HARD GROUND-TRUTH BOUNDARY: this script must never read ground_truth.jsonl
@@ -16,6 +16,10 @@ instead of silently leaking ground truth into the graph.
 Scope ends at producing and validating the HeteroData object. No Phase 4/5,
 RL, or HGNN code here.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 
 import builtins
 import json
@@ -53,8 +57,8 @@ builtins.open = _guarded_open
 # --------------------------------------------------------------------------
 # Paths
 # --------------------------------------------------------------------------
-NORM_DIR = Path(r"D:\forensiq\phase2\normalized")
-OUT_DIR = Path(r"D:\forensiq\phase3\graph")
+NORM_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
+OUT_DIR = Path(str(FORENSIQ_ROOT / "phase3/graph"))
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 

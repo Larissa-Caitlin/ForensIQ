@@ -41,12 +41,16 @@ COLLAPSE:
     architecture. Duplicate/self edges are not deduplicated (a faithful
     concatenation of what already exists in graph.pt).
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import torch
 from pathlib import Path
 
-PHASE3_GRAPH_DIR = Path(r"D:\forensiq\phase3\graph")
-OUTPUT_PATH = Path(r"D:\forensiq\phase8\homogeneous_graph.pt")
+PHASE3_GRAPH_DIR = Path(str(FORENSIQ_ROOT / "phase3/graph"))
+OUTPUT_PATH = Path(str(FORENSIQ_ROOT / "phase8/homogeneous_graph.pt"))
 
 NODE_TYPE_ORDER = ["api_action", "iam_principal", "ec2_instance", "s3_bucket", "session"]
 FULL_RELATIONS = [

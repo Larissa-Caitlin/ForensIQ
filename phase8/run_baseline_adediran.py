@@ -25,6 +25,10 @@ cost of running the full raw-event population exceeds $5, this script
 STOPS and reports rather than spending further without confirmation (same
 precedent as Phase 6's escalating-scale validation discipline).
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import re
 import subprocess
@@ -33,24 +37,24 @@ import time
 import bisect
 from pathlib import Path
 
-sys.path.insert(0, r"D:\forensiq\phase8")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase8"))
 from adediran_knowledge_base import retrieve_top_k
 from node_identification_metrics import build_ground_truth_technique_labels, compute_node_identification_metrics
 
-sys.path.insert(0, r"D:\forensiq\phase6")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase6"))
 from rag_fallback import (
     TECHNIQUE_CORPUS, NO_MATCH_OPTION_WORDING, RAG_TECHNIQUE_IDS, RAG_NO_MATCH,
     EVENT_FIELDS_FOR_PROMPT, CLAUDE_CLI_PATH, RAG_MODEL, _assert_no_ground_truth_leakage,
 )
 
-sys.path.insert(0, r"D:\forensiq\phase4")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase4"))
 from reward import RewardComputer
 
-sys.path.insert(0, r"D:\forensiq\phase5")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase5"))
 from held_out_guard import compute_held_out_node_ids
 
-PHASE1_DIR = Path(r"D:\forensiq\phase1")
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
+PHASE1_DIR = Path(str(FORENSIQ_ROOT / "phase1"))
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
 
 SAMPLE_PASS_IDS = {
     "37d40043-3c26-4211-af02-5b5ea8884e1d", "02d11a1e-5f86-40fa-ace9-350218b1ed67",
@@ -422,11 +426,11 @@ if __name__ == "__main__":
         classification_counts[r["technique_id"] or "no_match"] += 1
     print(f"\nClassification distribution (sanity check): {dict(classification_counts)}")
 
-    with open(r"D:\forensiq\phase8\_baseline_adediran_results.json", "w", encoding="utf-8") as f:
+    with open(str(FORENSIQ_ROOT / "phase8/_baseline_adediran_results.json"), "w", encoding="utf-8") as f:
         json.dump({
             "test_batch_size": len(test_batch), "test_batch_cost_usd": batch_cost,
             "full_population_size": len(universe), "projected_full_cost_usd": projected_full_cost,
             "predictions": {nid: r for nid, r in final_predictions_source.items()},
             "metrics": node_id_result,
         }, f, indent=2, default=str)
-    print(f"\nWrote results to D:\\forensiq\\phase8\\_baseline_adediran_results.json")
+    print(f"\nWrote results to phase8\\_baseline_adediran_results.json")

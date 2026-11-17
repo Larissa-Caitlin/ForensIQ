@@ -1,12 +1,16 @@
 """Demo: render the actual prompt for one real RAG-eligible event, and
 confirm _assert_no_ground_truth_leakage() fires correctly. No LLM called."""
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import gzip
 import json
 import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, r"D:\forensiq\phase6")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase6"))
 from rag_fallback import (
     build_classification_prompt, classify_via_rag, TECHNIQUE_CORPUS,
     CLASSIFICATION_SCHEMA, _assert_no_ground_truth_leakage,
@@ -16,8 +20,8 @@ from rag_fallback import (
 # never even reaches lookup()) and one no_table_entry-style event, straight
 # from ct-logs-final via a fixed raw_event_ref already known from earlier
 # Phase 6 runs (734cee0d-style SSM node from Step 3's own logged examples).
-PHASE1_DIR = Path(r"D:\forensiq\phase1\ct-logs-final")
-PHASE2_DIR = Path(r"D:\forensiq\phase2\normalized")
+PHASE1_DIR = Path(str(FORENSIQ_ROOT / "phase1/ct-logs-final"))
+PHASE2_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
 
 # Grab the first flagged node whose eventName is GetCommandInvocation
 # (known_ambiguous_family) by scanning nodes_api_action.jsonl directly --

@@ -9,18 +9,22 @@ against events by node_id (== eventID) purely to compute the reward scalar;
 it is never written back into any state representation, node feature, or
 graph edge. state.py has no knowledge of this module or of any label.
 """
+
+import os as _fq_os
+from pathlib import Path as _FqPath
+FORENSIQ_ROOT = _FqPath(_fq_os.environ.get("FORENSIQ_ROOT") or _FqPath(__file__).resolve().parents[1])
 import json
 import math
 import sys
 from pathlib import Path
 
-sys.path.insert(0, r"D:\forensiq\phase3")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase3"))
 from ground_truth_guard import GroundTruthGuard
 
-sys.path.insert(0, r"D:\forensiq\phase4")
+sys.path.insert(0, str(FORENSIQ_ROOT / "phase4"))
 from state import Action
 
-NORM_DIR = Path(r"D:\forensiq\phase2\normalized")
+NORM_DIR = Path(str(FORENSIQ_ROOT / "phase2/normalized"))
 
 # --------------------------------------------------------------------------
 # R = alpha * TP_reconstruction - beta * FP_rate - gamma * log1p(latency)
